@@ -1147,6 +1147,22 @@ body::before,body::after{display:none!important}
 .dbar{height:7px;border-radius:4px;background:rgba(255,255,255,.06);margin:3px 0;overflow:hidden}.dbar i{display:block;height:100%;border-radius:4px}
 .cd-chosen{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cd-chip{background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.4);border-radius:20px;padding:5px 6px 5px 12px;font-size:13px;font-weight:700}.cd-chip b{margin-left:8px;cursor:pointer;opacity:.7;padding:0 4px}
 .pf-tiers{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}.pf-tiers>div{flex:1;min-width:58px;text-align:center;padding:6px 4px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid transparent;opacity:.55}.pf-tiers b{display:block;font-size:15px}.pf-tiers small{font-size:10px;color:var(--muted)}.pf-tiers .done{opacity:.85}.pf-tiers .on{opacity:1;border-color:var(--gold);background:rgba(251,191,36,.12)}
+
+.ls-item.rare{animation:lsRare 2.4s ease-in-out infinite;overflow:hidden}
+.ls-item.top.rare{animation:topGlow 2.6s ease-in-out infinite}
+@keyframes lsRare{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--rc) 30%,transparent)}50%{box-shadow:0 0 22px color-mix(in srgb,var(--rc) 85%,transparent),0 0 3px var(--rc)}}
+.ls-item.rare::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%);transform:translateX(-130%);animation:lsShine 3.2s ease-in-out infinite;pointer-events:none;z-index:3}
+@keyframes lsShine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.ls-item.ultra{border-color:#fff!important;animation:lsUltra 1.6s linear infinite}
+@keyframes lsUltra{0%{box-shadow:0 0 14px #ff4d6d}25%{box-shadow:0 0 18px #ffd23f}50%{box-shadow:0 0 14px #3be8b0}75%{box-shadow:0 0 18px #4d9bff}100%{box-shadow:0 0 14px #ff4d6d}}
+.ls-item.rare .ls-chance{animation:lsChip 1.2s ease-in-out infinite}
+@keyframes lsChip{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.ls-burst{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid var(--rc);pointer-events:none;z-index:4;animation:lsBurst 1.1s ease-out forwards}
+@keyframes lsBurst{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(9)}}
+.pm-inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;max-height:320px;overflow-y:auto}
+.pm-inv-i{position:relative;text-align:center;padding:8px 4px;border-radius:12px;border:1px solid color-mix(in srgb,var(--rc) 45%,transparent);background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--rc) 20%,transparent),rgba(10,16,30,.85) 72%)}
+.pm-ic{height:48px;display:flex;align-items:center;justify-content:center}.pm-nm{font-size:10px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pm-pr{font-size:10px;color:var(--muted)}
+.pm-n{position:absolute;right:4px;top:3px;font-size:10px;background:rgba(0,0,0,.6);border-radius:6px;padding:1px 4px}
 </style>
 </head>
 <body>
@@ -2190,6 +2206,7 @@ async function showProfile(pid, itemId, nameHint){
     <div class="profile-card"><div class="profile-card-title">⭐ ЛУЧШИЙ ДРОП</div>${best?`<div class="best-drop-item"><div class="result-ico">${itemIcon(best,80)}</div><div class="name">${esc(best.name)}</div><div class="price">${fmt(best.price)} ${coin(24)}</div></div>`:'<div class="empty-state" style="padding:16px">Пока нет</div>'}
       ${fav?`<div style="margin-top:12px;color:var(--muted);font-size:13px">Любимый кейс: <b style="color:#fff">${esc(fav.name)}</b> · открыт ${d.fav.count} раз</div>`:''}</div>
   </div>
+  ${d.inv&&d.inv.total?`<div class="profile-card" style="margin-top:14px"><div class="profile-card-title">🎒 ИНВЕНТАРЬ · ${d.inv.total} шт · ${coin(14)} ${fmt(d.inv.value)}</div><div class="pm-inv">${d.inv.items.map(x=>{const it=itemById(x.id);if(!it)return '';return `<div class="pm-inv-i" style="--rc:${(RARITY[it.rarity]||RARITY.common).color}">${x.n>1?`<b class="pm-n">×${x.n}</b>`:''}<div class="pm-ic">${itemIcon(it,46)}</div><div class="pm-nm">${esc(it.name)}</div><div class="pm-pr">${fmt(it.price)}</div></div>`;}).join('')}</div>${d.inv.total>d.inv.items.reduce((t,x)=>t+x.n,0)?`<div style="color:var(--muted);font-size:12px;margin-top:8px">Показаны самые ценные предметы</div>`:''}</div>`:`<div class="profile-card" style="margin-top:14px"><div class="profile-card-title">🎒 ИНВЕНТАРЬ</div><div style="color:var(--muted)">Пока пусто</div></div>`}
   <div class="profile-card" style="margin-top:14px"><div class="profile-card-title">🕘 ИСТОРИЯ ДРОПОВ</div>${dropHistoryHtml(d.drops)}</div>`;
 }
 
@@ -2461,16 +2478,31 @@ function renderLiveStrip(force){
   const rest = all.filter(d=>!top||key(d)!==key(top)).slice(0,60);
   const list = (top?[top]:[]).concat(rest);
   window.__stripDrops = list;
+  const __old={};el.querySelectorAll('.ls-item[data-k]').forEach(n=>{__old[n.dataset.k]=n.getBoundingClientRect();});
+  const __hadOld=Object.keys(__old).length>0;
   el.innerHTML = list.length ? list.map((d,i)=>{
     const it = itemById(d.itemId) || { name: d.itemName, icon: '🎁', price: d.price };
     const col = (RARITY[it.rarity] || RARITY.common).color;
     const isTop = top && i===0;
-    return '<div class="ls-item'+(isTop?' top':'')+'" style="--rc:'+col+'" onmouseenter="lsTip(this,'+i+')" onmouseleave="lsTipHide()" onclick="showProfile('+jq(d.pid||'')+','+jq(d.itemId)+','+jq(d.username)+')">'+
+    const rare=d.chance>0&&d.chance<10, ultra=d.chance>0&&d.chance<1;
+    return '<div class="ls-item'+(isTop?' top':'')+(rare?' rare':'')+(ultra?' ultra':'')+'" data-k="'+esc(key(d))+'" style="--rc:'+col+'" onmouseenter="lsTip(this,'+i+')" onmouseleave="lsTipHide()" onclick="showProfile('+jq(d.pid||'')+','+jq(d.itemId)+','+jq(d.username)+')">'+
       (isTop?'<span class="ls-top">🏆 ТОП ДНЯ</span>':'')+
-      (d.type==='upgrade'&&d.chance>0&&d.chance<10?'<span class="ls-chance">🎯 '+(d.chance<1?d.chance.toFixed(2):d.chance.toFixed(1))+'%</span>':'')+
+      (rare?'<span class="ls-chance">🎯 '+(d.chance<1?d.chance.toFixed(2):d.chance.toFixed(1))+'%</span>':'')+
       '<div class="ls-ico">'+itemIcon(it,58)+'</div><div class="ls-name">'+esc(it.name)+'</div></div>';
   }).join('') : '';
   el.insertAdjacentHTML('beforeend', '<div class="ls-ghosts">' + '<div class="ls-ghost"><i></i><b></b></div>'.repeat(Math.max(0,14-list.length)) + '</div>');
+  if(__hadOld&&el.animate){
+    el.querySelectorAll('.ls-item[data-k]').forEach(n=>{
+      const o=__old[n.dataset.k],r=n.getBoundingClientRect();
+      if(o){
+        const dx=o.left-r.left,dy=o.top-r.top;
+        if(Math.abs(dx)>1||Math.abs(dy)>1)n.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:750,easing:'cubic-bezier(.22,1,.36,1)'});
+      }else{
+        n.animate([{opacity:0,transform:'scale(.82) translateY(-18px)'},{opacity:1,transform:'none'}],{duration:650,easing:'cubic-bezier(.22,1,.36,1)'});
+        if(n.classList.contains('rare')){const b=document.createElement('i');b.className='ls-burst';n.appendChild(b);setTimeout(()=>b.remove(),1300);}
+      }
+    });
+  }
 }
 function lsTip(el,i){
   const d=(window.__stripDrops||[])[i];if(!d)return;
