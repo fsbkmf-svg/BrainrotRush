@@ -2281,9 +2281,7 @@ function dropletFor(c,actSel,key,cls,bar){
   __dp[key]={to,from,t:from.l!==to.l?t0:now};
 }
 function dropletInit(){
-  try{dropletFor(document.getElementById('nav'),'.nav-item.active','nav','blob-nav');
-  dropletFor(document.getElementById('mobileNav'),'.nav-item.active','mnav','blob-nav');
-  dropletFor(document.querySelector('.upg-mults'),'.upg-x.on','upx','blob-chip');
+  try{dropletFor(document.querySelector('.upg-mults'),'.upg-x.on','upx','blob-chip');
   dropletFor(document.querySelector('.pf-tabs'),'button.on','pft','blob-chip');
   dropletFor(document.querySelector('.cd-tabs'),'button.on','cdt','blob-bar',true);}catch(_){}
 }
