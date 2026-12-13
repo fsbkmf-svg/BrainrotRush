@@ -1757,7 +1757,7 @@ const state={
   vipMode:false,
   refCode:'USER'+Math.random().toString(36).slice(2,8).toUpperCase(),
   openingView:null,user:null,
-  settings:{multipliers:[2,5,10],percentages:[5,33,55],upgradeSound:true,spinType:'normal',upgSpin:'normal'},
+  settings:{multipliers:[2,5,10],percentages:[5,33,75],upgradeSound:true,spinType:'normal',upgSpin:'normal'},
   inventorySort:'price_desc',
   inventoryFilter:'all',
   deposit:{step:1,selected:new Map(),searchQuery:'',sort:'asc',minPrice:'',maxPrice:'',robloxUsername:'',promo:'',timer:null,timerLeft:0},
@@ -1983,6 +1983,7 @@ async function apiSync() {
     if (data.hideLive !== undefined) state.settings.hideLive = !!data.hideLive;
     if (data.beta !== undefined) state.beta = !!data.beta;
     if (data.site && JSON.stringify(data.site) !== JSON.stringify(SITE)) applySite(data.site);
+    if (data.cfg && data.cfg.upgMax>=10) UPG_MAX_CH=data.cfg.upgMax;
     if (data.age18) { state.age18 = true; try { localStorage.setItem('br_18', '1'); } catch (_) {} const ag = document.getElementById('ageGate'); if (ag) ag.remove(); }
     try {
       const hres = await secureFetch(`${SERVER_URL}/api/history`);
@@ -2049,13 +2050,10 @@ function sha256(ascii){function rightRotate(v,a){return(v>>>a)|(v<<(32-a));}var 
 
   /* ---------- апгрейд ---------- */
   // шанс = RTP * стоимость ставки / цена цели. Без нижних и верхних «подкруток».
-  // Джекпот: золотая зона ВСЕГДА занимает 5% круга и лежит в конце выигрышной дуги.
-  // Попал в неё — приз ×1.5…×3 от цены предмета (предмет + монеты на разницу).
-  // Множитель определяется вторым броском (cursor 1): ×1.5 (60%), ×2 (25%), ×2.5 (10%), ×3 (5%).
-  // Среднее «лишнее» = 0.8 от цены предмета, поэтому шанс уменьшен на 5% × 0.8 = 4 п.п.,
-  // и RTP остаётся ровно 90%. Если после этого шанс < 5%, джекпота нет (шанс по обычной формуле).
-  const JACKPOT_SHARE = 0.05;
-  const JACKPOT_MULTS = [{ m: 1.5, p: 0.60 }, { m: 2, p: 0.25 }, { m: 2.5, p: 0.10 }, { m: 3, p: 0.05 }];
+  // Джекпот: 20% выигрышей — джекпот (золотой конец выигрышной дуги), приз ×1.3…×5 от цены предмета.
+  // Множитель — второй бросок (cursor 1). Шанс победы уменьшен так, чтобы RTP не менялся.
+  const JACKPOT_SHARE = 0.20; // доля ВЫИГРЫШЕЙ, которые становятся джекпотом (золотая часть выигрышной дуги)
+  const JACKPOT_MULTS = [{ m: 1.3, p: 0.45 }, { m: 1.5, p: 0.25 }, { m: 2, p: 0.15 }, { m: 3, p: 0.10 }, { m: 5, p: 0.05 }];
   const JACKPOT_MEAN_EXTRA = JACKPOT_MULTS.reduce((s, x) => s + x.p * (x.m - 1), 0);
   function jackpotMultiplier(r) {
     let x = r;
@@ -2070,8 +2068,9 @@ function sha256(ascii){function rightRotate(v,a){return(v>>>a)|(v<<(32-a));}var 
     if (!(value > 0) || !(targetPrice > 0)) return { chance: 0, jp: 0 };
     const c0 = ((UPG_RTP === null ? RTP : UPG_RTP) * value) / targetPrice;
     if (!JP_ON) return { chance: c0, jp: 0 };
-    const cj = c0 - JACKPOT_SHARE * JACKPOT_MEAN_EXTRA;
-    return cj >= JACKPOT_SHARE ? { chance: cj, jp: JACKPOT_SHARE } : { chance: c0, jp: 0 };
+    // 20% выигрышей — джекпот: приз ×1.3…×5, шанс уменьшен так, чтобы RTP не менялся
+    const cj = c0 / (1 + JACKPOT_SHARE * JACKPOT_MEAN_EXTRA);
+    return { chance: cj, jp: cj * JACKPOT_SHARE };
   }
   function upgradeChance(value, targetPrice) { return upgradeParams(value, targetPrice).chance; }
   function isJackpot(roll, chance, jp) { return jp > 0 && roll < chance && roll >= chance - jp; }
@@ -2714,7 +2713,7 @@ let __liveSig = '';
 let __stripSig = '';
 function jackpotFx(bonus,item,mult){
   const MS=F.JACKPOT_MULTS.map(x=>x.m);
-  const COL={1.5:'#38bdf8',2:'#4ade80',2.5:'#c084fc',3:'#ffc94a'};
+  const COL={1.3:'#94a3b8',1.5:'#38bdf8',2:'#4ade80',2.5:'#c084fc',3:'#ffc94a',5:'#f43f5e'};
   const pool=ITEMS.filter(i=>!i.id.startsWith('coin_')&&i.price>0).sort((a,b)=>a.price-b.price);
   const iconFor=(m,salt)=>pool[Math.min(pool.length-1,Math.floor(((MS.indexOf(m)+1)/(MS.length+1)+((salt%5)-2)*0.03)*pool.length))];
   const N=48,WIN=38;let cards='';
@@ -3394,7 +3393,7 @@ function adminRefHtml(){
   <div class="admin-card" style="margin-top:16px"><h4>🏅 Топ приглашающих</h4><div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Игрок</th><th>Друзей</th><th>Их пополнения</th><th>Заработал</th></tr></thead><tbody>${d.top.map(x=>`<tr><td><b>${esc(x.name)}</b><br><small style="color:var(--muted)">${esc(x.id)}</small></td><td>${x.n}</td><td>${fmt(x.dep)}</td><td>${fmt(x.earned)}</td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--muted)">Пока никого</td></tr>'}</tbody></table></div></div>
   <div class="admin-card" style="margin-top:16px;color:var(--muted);font-size:13px;line-height:1.6">Ссылка игрока: <code>https://t.me/ИМЯ_БОТА?startapp=ref_ID</code>. Чтобы она открывала игру, в BotFather у бота должно быть настроено Mini App (Main App). Если у приложения есть short name — добавьте переменную <code>APP_SHORT_NAME</code> на сервере. Имя бота подтягивается само (или задайте <code>BOT_USERNAME</code>).</div>`;
 }
-function setAdminTab(t){state.adminTab=t;render(false);if(t==='tools')adminLoadTools();if(t==='dashboard'||t==='economy')adminLoadStats();if(t==='audit')adminLoadAudit();if(t==='queue')adminLoadQueue();if(t==='msg')adminBcStatus();if(t==='cases')adminLoadCases();if(t==='users')adminLoadUsers();if(t==='stats')adminLoadS2();if(t==='codes')adminLoadCodes();if(t==='ref')adminLoadRef();if(t==='site'){state.admin.site=null;}if(t==='gw')adminLoadGw();if(t==='more')adminLoadMore();}
+function setAdminTab(t){state.adminTab=t;render(false);if(t==='tools')adminLoadTools();if(t==='dashboard'||t==='economy')adminLoadStats();if(t==='audit')adminLoadAudit();if(t==='queue')adminLoadQueue();if(t==='msg')adminBcStatus();if(t==='cases')adminLoadCases();if(t==='users')adminLoadUsers();if(t==='stats')adminLoadS2();if(t==='codes')adminLoadCodes();if(t==='ref')adminLoadRef();if(t==='site'){state.admin.site=null;}if(t==='gw')adminLoadGw();if(t==='more')adminLoadMore();if(t==='params')adminLoadParams();if(t==='sched')adminLoadSched();}
 state.admin.requests=[];state.admin.pending=0;state.admin.reqFilter='pending';state.admin.bc=null;
 async function adminLoadQueue(){
   try{const d=await api('/api/admin/requests?status='+state.admin.reqFilter);state.admin.requests=d.requests||[];state.admin.pending=d.pending||0;if(state.tab==='admin')render(false);}catch(e){toast(esc(e.message),'err');}
@@ -3450,7 +3449,7 @@ function adminUlInner(){
   `<div class="ul-list">${d.users.map(u=>`<div class="ul-row${u.banned?' ban':''}" onclick="adminOpenUser('${esc(u.id)}')"><div class="ul-av">${esc((u.username||u.name||'?').charAt(0).toUpperCase())}</div><div class="ul-main"><b>${u.username?'@'+esc(u.username):'<span style="color:var(--muted)">без юзернейма</span>'}</b><small>${esc(u.name||'—')} · ID ${esc(u.id)}</small></div><div class="ul-r">${u.bot?'🤖 ':''}<b style="color:var(--gold)">${fmt(u.balance)}</b></div></div>`).join('')||'<div style="color:var(--muted)">Никого не найдено</div>'}</div>`;
 }
 function adminUsersListHtml(){return `<div class="admin-card" style="margin-top:24px"><h4>Все пользователи <button class="btn btn-ghost" style="float:right" onclick="adminLoadUsers()">↻ Обновить</button></h4><div id="adminUl">${adminUlInner()}</div></div>`;}
-async function adminOpenUser(id){try{const d=await api('/api/admin/user?q='+encodeURIComponent(id));state.admin.user=d.user;render(false);window.scrollTo({top:0,behavior:'smooth'});}catch(e){toast(esc(e.message),'err');}}
+async function adminOpenUser(id){state.adminTab='users';try{const d=await api('/api/admin/user?q='+encodeURIComponent(id));state.admin.user=d.user;render(false);window.scrollTo({top:0,behavior:'smooth'});}catch(e){toast(esc(e.message),'err');}}
 async function adminFreeReset(){
   const u=state.admin.user;if(!u)return;
   try{await api('/api/admin/free-reset',{userId:u.id});toast('Кулдаун фри-кейса сброшен','ok');if(state.user&&String(u.id)===String(state.user.id))loadFree();}catch(e){toast(esc(e.message),'err');}
@@ -3491,7 +3490,7 @@ function adminToggleBan(userId){
   const u=state.admin.user;if(!u)return;
   showConfirm(`Вы уверены, что хотите ${u.banned?'разбанить':'забанить'} пользователя ${userId}?`,async()=>{
     try{
-      const d=await api('/api/admin/ban',{userId,banned:!u.banned,reason:(document.getElementById('adminBanReason')||{}).value||''});
+      const d=await api('/api/admin/ban',{userId,banned:!u.banned,reason:(document.getElementById('adminBanReason')||{}).value||'',hours:Number((document.getElementById('adminBanHours')||{}).value)||0});
       toast(`Пользователь ${userId} ${d.user.banned?'забанен':'разбанен'}`,'ok');
       adminAfterUser(d);
     }catch(e){toast(esc(e.message),'err');}
@@ -3557,6 +3556,68 @@ setInterval(()=>{if(state.tab!=='weekly'||document.hidden)return;let exp=false;d
 setInterval(()=>{if(!state.isDemo&&!document.hidden)loadGw();},60000);
 /* ===== РОЗЫГРЫШИ и доп. инструменты (админ) ===== */
 const ADM=()=>state.admin;
+
+// ===== ⚙️ Параметры / 📅 Планировщик =====
+async function adminLoadParams(){
+  try{const [p,b,s]=await Promise.all([api('/api/admin/params'),api('/api/admin/banned'),api('/api/admin/suspicious')]);ADM().params=p.cfg;ADM().banned=b.list;ADM().susp=s;}catch(e){toast(esc(e.message),'err');ADM().params=ADM().params||{};ADM().banned=ADM().banned||[];ADM().susp=ADM().susp||{};}
+  if(state.tab==='admin'&&state.adminTab==='params')preserveScroll(()=>render(false));
+}
+async function adminSaveParams(){
+  const g=id=>document.getElementById(id).value;
+  try{const d=await api('/api/admin/params',{startBalance:g('prStart'),upgMaxChance:g('prUpg'),betaMaxGrant:g('prBeta')});ADM().params=d.cfg;toast('Параметры сохранены','ok');}catch(e){toast(esc(e.message),'err');}
+}
+async function adminUnbanId(id){try{await api('/api/admin/ban',{userId:id,banned:false});toast('Разбанен','ok');adminLoadParams();}catch(e){toast(esc(e.message),'err');}}
+function adminBan24(id,h){showConfirm('Забанить '+id+(h?' на '+h+' ч':' навсегда')+'?',async()=>{try{await api('/api/admin/ban',{userId:id,banned:true,hours:h,reason:'Подозрительная активность'});toast('Забанен','ok');adminLoadParams();}catch(e){toast(esc(e.message),'err');}});}
+function adminSuspTable(rows,mode){
+  if(!rows||!rows.length)return '<div class="admin-empty">Пусто</div>';
+  return '<div style="overflow:auto"><table class="admin-table"><tr><th>Игрок</th><th>Ставок</th><th>Выиграл</th><th>Профит</th><th>×</th><th>Депозит</th><th></th></tr>'+rows.map(r=>'<tr><td>'+esc(r.name)+'<br><small>'+esc(r.id)+'</small></td><td>'+fmt(r.wag)+'</td><td>'+fmt(r.won)+'</td><td style="color:'+(r.profit>0?'#4ade80':'#f87171')+'">'+fmt(r.profit)+'</td><td>'+r.ratio.toFixed(2)+'</td><td>'+fmt(r.dep)+'</td><td style="white-space:nowrap"><button class="btn btn-ghost" onclick=\'adminOpenUser('+jq(r.id)+')\'>👁</button> <button class="btn btn-danger" onclick=\'adminBan24('+jq(r.id)+',24)\'>24ч</button></td></tr>').join('')+'</table></div>';
+}
+function adminParamsHtml(){
+  const p=ADM().params,bn=ADM().banned,s=ADM().susp;
+  if(!p)return '<div class="admin-empty">Загрузка…</div>';
+  const fld=(id,l,v,h)=>'<label style="display:block;margin:8px 0"><div style="font-size:13px;color:var(--muted)">'+l+'</div><input type="number" id="'+id+'" class="bet-input" value="'+v+'" style="width:100%"><small style="color:var(--muted)">'+h+'</small></label>';
+  const now=Date.now();
+  return '<div class="admin-grid">'
+  +'<div class="admin-card"><h3>⚙️ Игровые параметры</h3>'
+  +fld('prStart','Стартовый баланс новых игроков',p.startBalance,'Сколько монет получает новый аккаунт (0 — ничего)')
+  +fld('prUpg','Максимальный шанс апгрейда, %',p.upgMaxChance,'От 10 до 95 (по умолчанию 75). Игроки не смогут поставить шанс выше')
+  +fld('prBeta','Максимум одной бета-выдачи',p.betaMaxGrant,'Лимит монет за один раз в бета-режиме')
+  +'<button class="btn btn-accent" onclick="adminSaveParams()">💾 Сохранить</button></div>'
+  +'<div class="admin-card"><h3>🚫 Забаненные ('+(bn||[]).length+')</h3>'+((bn||[]).length?(bn).map(u=>'<div class="adm-row" style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div><b>'+esc(u.name)+'</b> <small>'+esc(u.id)+'</small><br><small style="color:var(--muted)">'+(u.reason?esc(u.reason)+' · ':'')+(u.until?'до '+new Date(u.until).toLocaleString('ru-RU'):'навсегда')+'</small></div><button class="btn btn-primary" onclick=\'adminUnbanId('+jq(u.id)+')\'>✅ Разбан</button></div>').join(''):'<div class="admin-empty">Никто не забанен</div>')+'</div>'
+  +'<div class="admin-card" style="grid-column:1/-1"><h3>🕵️ Подозрительные игроки</h3><p style="color:var(--muted);font-size:13px">Только подсказки для проверки: у кого много выиграно или RTP выше нормы. Ставок от 500.</p>'
+  +'<h4>Самый большой профит</h4>'+adminSuspTable(s&&s.byProfit)
+  +'<h4>Высокий возврат (≥10 раундов)</h4>'+adminSuspTable(s&&s.byRatio)
+  +'<h4>Профит без единого депозита</h4>'+adminSuspTable(s&&s.noDeposit)+'</div></div>';
+}
+async function adminLoadSched(){
+  try{ADM().sched=(await api('/api/admin/sched')).list;if(!ADM().itemList)ADM().itemList=(await api('/api/admin/itemlist')).items;}catch(e){ADM().sched=ADM().sched||[];toast(esc(e.message),'err');}
+  if(state.tab==='admin'&&state.adminTab==='sched')preserveScroll(()=>render(false));
+}
+function schedTypeChange(){const t=document.getElementById('scType').value;['scAnn','scCoins','scGw'].forEach(i=>document.getElementById(i).style.display='none');document.getElementById({announce:'scAnn',coins:'scCoins',giveaway:'scGw'}[t]).style.display='block';}
+async function adminSchedAdd(){
+  const g=id=>(document.getElementById(id)||{}).value,type=g('scType'),at=new Date(g('scAt')).getTime();
+  if(!(at>0))return toast('Укажи дату и время','err');
+  const b={type,at};
+  if(type==='announce')b.text=g('scText');
+  else if(type==='coins'){b.amount=g('scAmt');b.audience=g('scAud');}
+  else{b.gw={title:g('scGTitle'),prizeType:g('scGType'),amount:g('scGAmt'),itemId:g('scGItem'),count:g('scGCnt'),winners:g('scGWin'),minutes:g('scGMin'),desc:g('scGDesc')};}
+  try{await api('/api/admin/sched',b);toast('Запланировано','ok');adminLoadSched();}catch(e){toast(esc(e.message),'err');}
+}
+async function adminSchedDel(id){try{await api('/api/admin/sched/delete',{id});adminLoadSched();}catch(e){toast(esc(e.message),'err');}}
+function adminSchedHtml(){
+  const L=ADM().sched;if(!L)return '<div class="admin-empty">Загрузка…</div>';
+  const d=new Date(Date.now()+3600e3);const pad=n=>String(n).padStart(2,'0');const def=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+  const nm={announce:'📢 Объявление',coins:'💰 Монеты всем',giveaway:'🎁 Розыгрыш'},st={wait:'⏳ ждёт',done:'✅ выполнено',error:'❌ ошибка'};
+  const desc=j=>j.type==='announce'?esc(j.text):j.type==='coins'?fmt(j.amount)+' · аудитория: '+esc(j.audience):esc(j.title||'');
+  return '<div class="admin-grid"><div class="admin-card"><h3>➕ Запланировать</h3>'
+  +'<label>Что<select id="scType" class="bet-input" style="width:100%" onchange="schedTypeChange()"><option value="announce">Объявление на сайте</option><option value="coins">Монеты всем</option><option value="giveaway">Розыгрыш</option></select></label>'
+  +'<label>Когда (по твоему времени)<input type="datetime-local" id="scAt" class="bet-input" style="width:100%" value="'+def+'"></label>'
+  +'<div id="scAnn"><label>Текст<input id="scText" class="bet-input" maxlength="200" style="width:100%"></label></div>'
+  +'<div id="scCoins" style="display:none"><label>Сумма каждому<input type="number" id="scAmt" class="bet-input" value="100" style="width:100%"></label><label>Кому<select id="scAud" class="bet-input" style="width:100%"><option value="all">Всем</option><option value="day">Активные за сутки</option><option value="week">Активные за неделю</option><option value="new">Новые (7 дней)</option><option value="rich">С балансом ≥1000</option></select></label></div>'
+  +'<div id="scGw" style="display:none"><label>Название<input id="scGTitle" class="bet-input" maxlength="60" style="width:100%"></label><label>Описание<input id="scGDesc" class="bet-input" maxlength="200" style="width:100%"></label><label>Приз<select id="scGType" class="bet-input" style="width:100%"><option value="coins">Монеты</option><option value="item">Браинрот</option></select></label><label>Монет<input type="number" id="scGAmt" class="bet-input" value="1000" style="width:100%"></label><label>Предмет<select id="scGItem" class="bet-input" style="width:100%">'+admItemOpts('')+'</select></label><label>Кол-во предметов<input type="number" id="scGCnt" class="bet-input" value="1" style="width:100%"></label><label>Победителей<input type="number" id="scGWin" class="bet-input" value="1" style="width:100%"></label><label>Длительность, мин (с момента старта)<input type="number" id="scGMin" class="bet-input" value="60" style="width:100%"></label></div>'
+  +'<button class="btn btn-accent" style="margin-top:8px" onclick="adminSchedAdd()">📅 Запланировать</button></div>'
+  +'<div class="admin-card"><h3>Очередь ('+L.length+')</h3>'+(L.length?L.map(j=>'<div style="display:flex;gap:8px;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div><b>'+nm[j.type]+'</b> · '+(st[j.status]||j.status)+'<br><small>'+new Date(j.at).toLocaleString('ru-RU')+' · '+desc(j)+(j.err?' · '+esc(j.err):'')+'</small></div>'+(j.status==='wait'?'<button class="btn btn-danger" onclick=\'adminSchedDel('+jq(j.id)+')\'>✕</button>':'<button class="btn btn-ghost" onclick=\'adminSchedDel('+jq(j.id)+')\'>🗑</button>')+'</div>').join(''):'<div class="admin-empty">Ничего не запланировано</div>')+'</div></div>';
+}
 async function adminLoadGw(){
   try{ADM().gw=(await api('/api/admin/giveaways')).giveaways;if(!ADM().itemList)ADM().itemList=(await api('/api/admin/itemlist')).items;}catch(e){ADM().gw=ADM().gw||[];toast(esc(e.message),'err');}
   if(state.tab==='admin'&&state.adminTab==='gw')preserveScroll(()=>render(false));
@@ -3709,6 +3770,8 @@ function renderAdmin(){
     <div class="admin-tab ${state.adminTab==='gw'?'active':''}" onclick="setAdminTab('gw')">🎉 Розыгрыши</div>
     <div class="admin-tab ${state.adminTab==='more'?'active':''}" onclick="setAdminTab('more')">🧪 Ещё</div>
     <div class="admin-tab ${state.adminTab==='site'?'active':''}" onclick="setAdminTab('site')">🎨 Сайт</div>
+    <div class="admin-tab ${state.adminTab==='params'?'active':''}" onclick="setAdminTab('params')">⚙️ Параметры</div>
+    <div class="admin-tab ${state.adminTab==='sched'?'active':''}" onclick="setAdminTab('sched')">📅 Планировщик</div>
     <div class="admin-tab ${state.adminTab==='tools'?'active':''}" onclick="setAdminTab('tools')">🛠 Инструменты</div>
     <div class="admin-tab ${state.adminTab==='audit'?'active':''}" onclick="setAdminTab('audit')">🧾 Журнал</div>
   </div>`;
@@ -3798,7 +3861,7 @@ function renderAdmin(){
           </div>
         </div>
         <div style="margin-top:24px;border-top:1px solid rgba(255,255,255,0.05);padding-top:24px;display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;">
-          ${isBanned?`<span style="color:var(--muted);align-self:center;font-size:13px;">${u.banReason?'Причина: '+esc(u.banReason):''}</span>`:`<input type="text" id="adminBanReason" class="bet-input" placeholder="Причина бана (необязательно)" maxlength="200" style="flex:1;min-width:160px;">`}
+          ${isBanned?`<span style="color:var(--muted);align-self:center;font-size:13px;">${u.banReason?'Причина: '+esc(u.banReason):''}</span>`:`<input type="text" id="adminBanReason" class="bet-input" placeholder="Причина бана (необязательно)" maxlength="200" style="flex:1;min-width:160px;"><input type="number" id="adminBanHours" class="bet-input" placeholder="часов (пусто = навсегда)" min="0" style="width:170px;">`}
           <button class="btn ${isBanned?'btn-primary':'btn-danger'}" onclick='adminToggleBan(${jq(u.id)})'>${isBanned?'✅ Разбанить':'🚫 Забанить'}</button>
         </div>
       </div>`;
@@ -3876,6 +3939,8 @@ function renderAdmin(){
   else if(state.adminTab==='gw'){c=adminGwHtml();}
   else if(state.adminTab==='more'){c=adminMoreHtml();}
   else if(state.adminTab==='site'){c=adminSiteHtml();}
+  else if(state.adminTab==='params'){c=adminParamsHtml();}
+  else if(state.adminTab==='sched'){c=adminSchedHtml();}
   else if(state.adminTab==='tools'){
     const x=state.admin.tools;
     if(!x)c='<div class="admin-card">Загрузка…</div>';
@@ -4812,8 +4877,16 @@ function cleanUpgradeSelection() {
 
 function upgTV(){return state.upgrade.froms.reduce((s,u)=>{const i=state.inventory.find(x=>x.uid===u);return i?s+itemById(i.itemId).price:s;},0);}
 
-const UPG_MAX_CH=60;
-function upgBalCap(){return Math.max(0,Math.min(Math.floor(state.balance),Math.floor(upgTV())));}
+let UPG_MAX_CH=75;
+function upgBalCap(){
+  const bal=Math.max(0,Math.floor(state.balance)),tv=upgTV(),tg=state.upgrade.target?itemById(state.upgrade.target):null;
+  if(!tg||state.upgrade.mystery)return bal;
+  // сколько можно добавить, пока шанс не превысит максимум (как в DinoDrop)
+  let lo=0,hi=Math.max(0,Math.ceil(tg.price));
+  if(calcUC(tv+hi,tg.price)<=UPG_MAX_CH+0.001)return Math.min(bal,hi);
+  while(hi-lo>1){const m=(lo+hi)>>1;if(calcUC(tv+m,tg.price)<=UPG_MAX_CH+0.001)lo=m;else hi=m;}
+  return Math.max(0,Math.min(bal,lo));
+}
 function upgTargetOk(i,t){return i.price>t&&!i.id.startsWith('coin_')&&calcUC(t,i.price)<=UPG_MAX_CH+0.001;}
 function upgSetCoins(v){
   if(state.upgrade.animating||!state.upgrade.froms.length)return;
@@ -5123,10 +5196,7 @@ function mysteryWinShow(d,it){
 
 function jackpotLegend(jp,hasTarget){
   if(!F.getUpgrade().jpOn)return '';
-  const th=((F.JACKPOT_SHARE*(1+F.JACKPOT_MEAN_EXTRA))*100).toFixed(0);
-  if(jp>0)return '<i></i><span><b>Джекпот</b>: стрелка в золотой зоне (5% круга) — гарантированно <b>×1.5</b>, может выпасть до <b>×3</b></span>';
-  if(hasTarget)return '<i style="opacity:.35"></i><span>Джекпот включается при шансе без него от '+th+'% (сейчас ниже)</span>';
-  return '<i></i><span><b>Джекпот ×1.5–×3</b>: золотая зона — 5% круга, работает при шансе от '+th+'%</span>';
+  return '<i></i><span><b>Джекпот</b>: каждая 5-я победа (20%) — приз умножается на <b>×1.3…×5</b></span>';
 }
 function calcUC(fromVal,toPrice){
   return Math.min(100,F.upgradeChance(fromVal,toPrice)*100);
@@ -5264,7 +5334,7 @@ function renderUpgrade(){
           <input type="range" id="upgSlider" min="0" max="${upgBalCap()}" value="${balAmount}" class="upg-slider" oninput="updateUpgBalance(this.value)" ${balDis} style="background:linear-gradient(to right,var(--accent) ${sliderPercent}%,#1e293b ${sliderPercent}%)">
           <div class="upg-coin-row"><input type="number" id="upgCoinInp" min="0" max="${upgBalCap()}" placeholder="монет" value="${balAmount||''}" ${balDis} onchange="upgSetCoins(this.value)"><button ${balDis} onclick="upgSetCoins(100)">100</button><button ${balDis} onclick="upgSetCoins(500)">500</button><button ${balDis} onclick="upgSetCoins(1000)">1000</button><button ${balDis} onclick="upgSetCoins(${upgBalCap()})">Макс</button><button ${balDis} onclick="upgSetCoins(0)">0</button></div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-            <span style="font-size:11px;color:#64748b;">Макс: ${fmt(upgBalCap())} <span style="opacity:.7">(не больше стоимости брейнрота)</span></span>
+            <span style="font-size:11px;color:#64748b;">Макс: ${fmt(upgBalCap())} <span style="opacity:.7">(до макс. шанса ${UPG_MAX_CH}%)</span></span>
             <div id="upgTotalText" style="font-size:14px;font-weight:900;color:#fff;">Итого: ${coin(14)} ${fmt(totalVal)}</div>
           </div>
         </div>
