@@ -746,17 +746,19 @@ body::after{background-image:radial-gradient(2.6px 2.6px at 40px 60px,rgba(255,2
 .btn-ctrl.spd{font-size:16px;min-width:40px}
 .btn-ctrl.spd.on{background:rgba(34,197,94,.2)!important;border-color:#22c55e!important;color:#4ade80!important;box-shadow:0 0 14px rgba(34,197,94,.45)}
 .upg-jp-arc{animation:jpPulse 1.6s ease-in-out infinite}
-.upg-jp-rays{position:absolute;left:50%;top:90%;width:62%;aspect-ratio:1;margin:-31% 0 0 -31%;border-radius:50%;pointer-events:none;z-index:24;
-  background:repeating-conic-gradient(from 0deg,rgba(255,214,90,.95) 0 2.5deg,rgba(255,214,90,0) 2.5deg 12deg);
+.upg-jp-fx{position:absolute;inset:0;z-index:24;pointer-events:none;opacity:0;transition:opacity .8s ease}
+.upg-dial-wrapper.jp-on .upg-jp-fx{opacity:1}
+.upg-jp-rays{position:absolute;left:50%;top:90%;width:62%;aspect-ratio:1;margin:-31% 0 0 -31%;border-radius:50%;pointer-events:none;z-index:2;
+  background:repeating-conic-gradient(from 0deg,rgba(255,214,90,.75) 0 4deg,rgba(255,214,90,0) 4deg 30deg);filter:blur(1.2px);
   -webkit-mask-image:radial-gradient(circle,#000 8%,rgba(0,0,0,.8) 30%,transparent 68%);mask-image:radial-gradient(circle,#000 8%,rgba(0,0,0,.8) 30%,transparent 68%);
-  animation:jpRaysSpin 12s linear infinite,jpRaysPulse 1.6s ease-in-out infinite}
-.upg-jp-rays.r2{background:repeating-conic-gradient(from 6deg,rgba(255,246,190,.8) 0 1.4deg,rgba(255,246,190,0) 1.4deg 12deg);animation:jpRaysSpin 19s linear infinite reverse,jpRaysPulse 2.2s ease-in-out infinite .5s}
-.upg-jp-glow{position:absolute;left:50%;top:90%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;pointer-events:none;z-index:23;background:radial-gradient(circle,rgba(255,236,150,.95) 0,rgba(255,190,50,.55) 22%,rgba(255,150,0,.18) 48%,transparent 70%);animation:jpRaysPulse 1.3s ease-in-out infinite}
-.upg-jp-box{position:absolute;left:50%;top:90%;width:13%;aspect-ratio:1.05;transform:translate(-50%,-50%);z-index:26;pointer-events:none;display:grid;place-items:center;font-weight:900;font-size:clamp(14px,2.4vw,24px);color:#2a1c00;
-  background:linear-gradient(180deg,#fff3b0,#ffc94a 55%,#d99100);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);filter:drop-shadow(0 0 10px #ffd45c) drop-shadow(0 0 22px #ff9d00);animation:jpBoxPulse 1.3s ease-in-out infinite}
+  animation:jpRaysSpin 28s linear infinite,jpRaysPulse 2.8s ease-in-out infinite}
+.upg-jp-rays.r2{background:repeating-conic-gradient(from 15deg,rgba(255,246,190,.45) 0 3deg,rgba(255,246,190,0) 3deg 30deg);animation:jpRaysSpin 40s linear infinite reverse,jpRaysPulse 3.4s ease-in-out infinite .8s}
+.upg-jp-glow{position:absolute;left:50%;top:90%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,236,150,.95) 0,rgba(255,190,50,.55) 22%,rgba(255,150,0,.18) 48%,transparent 70%);animation:jpRaysPulse 2.4s ease-in-out infinite}
+.upg-jp-box{position:absolute;left:50%;top:90%;width:13%;aspect-ratio:1.05;transform:translate(-50%,-50%);z-index:3;pointer-events:none;display:grid;place-items:center;font-weight:900;font-size:clamp(14px,2.4vw,24px);color:#2a1c00;
+  background:linear-gradient(180deg,#fff3b0,#ffc94a 55%,#d99100);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);filter:drop-shadow(0 0 10px #ffd45c) drop-shadow(0 0 22px #ff9d00);animation:jpBoxPulse 2.4s ease-in-out infinite}
 @keyframes jpRaysSpin{to{transform:rotate(360deg)}}
-@keyframes jpRaysPulse{0%,100%{opacity:.6}50%{opacity:1}}
-@keyframes jpBoxPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes jpRaysPulse{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes jpBoxPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
 html.lite .upg-jp-rays,html.lite .upg-jp-glow,html.lite .upg-jp-box{animation:none!important}
 @keyframes jpPulse{0%,100%{filter:drop-shadow(0 0 4px #ffc94a)}50%{filter:drop-shadow(0 0 14px #fff2a8)}}
 .jp-fx{position:fixed;inset:0;z-index:9500;background:radial-gradient(circle at 50% 50%,rgba(60,40,0,.78),rgba(0,0,0,.9));display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:jpIn .4s ease-out}
@@ -4942,7 +4944,7 @@ function updateUpgBalance(val){
   const circleEl=document.getElementById('upgDialCircle');
   if(circleEl){circleEl.setAttribute('stroke-dasharray',`${winLen.toFixed(2)} ${C.toFixed(2)}`);circleEl.style.transform=`rotate(${(90-ch*1.8).toFixed(2)}deg)`;}
   const jpEl=document.getElementById('upgJackpotArc');
-  if(jpEl){const jpv=targetItem?F.upgradeParams(totalVal,targetItem.price).jp:0;const jl=C*jpv;jpEl.setAttribute('stroke-dasharray',`${jl.toFixed(2)} ${C.toFixed(2)}`);jpEl.setAttribute('stroke-dashoffset',(-(winLen-jl)/2).toFixed(2));jpEl.style.transform=`rotate(${(90-ch*1.8).toFixed(2)}deg)`;jpEl.style.display=jpv>0?'':'none';{const st=document.getElementById('upgJpStar');if(st)st.style.display=jpv>0?'':'none';['upgJpGlow','upgJpRays1','upgJpRays2','upgJpBox'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=jpv>0?'':'none';});}const lg=document.querySelector('.upg-jp-legend');if(lg)lg.innerHTML=jackpotLegend(jpv,!!targetItem);}
+  if(jpEl){const jpv=targetItem?F.upgradeParams(totalVal,targetItem.price).jp:0;const jl=C*jpv;jpEl.setAttribute('stroke-dasharray',`${jl.toFixed(2)} ${C.toFixed(2)}`);jpEl.setAttribute('stroke-dashoffset',(-(winLen-jl)/2).toFixed(2));jpEl.style.transform=`rotate(${(90-ch*1.8).toFixed(2)}deg)`;jpEl.style.display=jpv>0?'':'none';{const st=document.getElementById('upgJpStar');if(st)st.style.display=jpv>0?'':'none';['upgJpFx'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=jpv>0?'':'none';});}const lg=document.querySelector('.upg-jp-legend');if(lg)lg.innerHTML=jackpotLegend(jpv,!!targetItem);}
   const slider=document.getElementById('upgSlider');
   if(slider){
     const pct=state.balance>0?(state.upgrade.balanceAmount/state.balance)*100:0;
@@ -5048,13 +5050,15 @@ function upgMarkerBack(fromT){
       const m=document.getElementById('ubarMarker');if(m)m.style.left=(p*100).toFixed(3)+'%';
       const r=document.getElementById('upgNeedleRotator');if(r)r.style.transform='rotate('+(p*360).toFixed(2)+'deg)';
       if(k<1)requestAnimationFrame(step);
-      else{state.upgrade.lastAngle=180;__upgCurT=180;}
+      else{state.upgrade.lastAngle=180;__upgCurT=180;upgJpSet(false);}
     };
     requestAnimationFrame(step);
   },1400);
 }
 function upgCurPos(){const a=(state.upgrade.lastAngle||0)%360;return (a<0?a+360:a)/360;}
+function upgJpSet(on){state.upgrade.jpOn=!!on;const w=document.querySelector('.upg-dial-wrapper');if(w)w.classList.toggle('jp-on',!!on);}
 function upgDrive(t0,total,dur){
+  const jpw=(state.upgrade.lastJp||0)/2;let wasOut=false;upgJpSet(false);
   const st=performance.now(),ease=upgFast()?upgBez([.05,.7,.15,1]):upgCurve();
   let lastTick=Math.floor(t0/10),lastAt=0;
   const snd=state.settings.upgradeSound!==false;
@@ -5062,6 +5066,7 @@ function upgDrive(t0,total,dur){
     if(!state.upgrade.animating)return;
     const k=Math.min(1,(n-st)/dur),t=t0+(total-t0)*ease(k);
     upgSetMarker(t);
+    if(jpw>0){const fr=(((t/360)%1)+1)%1,inz=Math.abs(fr-0.5)<jpw;if(!inz)wasOut=true;upgJpSet(inz&&wasOut);}
     const ti=Math.floor(t/10);
     if(snd&&ti!==lastTick){lastTick=ti;if(n-lastAt>38){lastAt=n;try{sndTick();}catch(_){}}}
     if(k<1)requestAnimationFrame(step);
@@ -5410,8 +5415,8 @@ function renderUpgrade(){
           </button>
         </div>
         ${my?'':`<div class="upg-jp-legend">${jackpotLegend(jp,!!ti)}</div>`}
-        <div class="upg-dial-wrapper${!state.upgrade.animating&&lrr==='lose'?' lose':!state.upgrade.animating&&(lrr==='win'||lrr==='mystery'&&((state.upgrade.lastMystery||{}).multiplier||0)>=1)?' won':''}">
-          ${my?'':`<div class="upg-jp-glow" id="upgJpGlow" style="${jp>0?'':'display:none'}"></div><div class="upg-jp-rays" id="upgJpRays1" style="${jp>0?'':'display:none'}"></div><div class="upg-jp-rays r2" id="upgJpRays2" style="${jp>0?'':'display:none'}"></div><div class="upg-jp-box" id="upgJpBox" style="${jp>0?'':'display:none'}">?</div>`}
+        <div class="upg-dial-wrapper${state.upgrade.jpOn&&!state.upgrade.animating?' jp-on':''}${!state.upgrade.animating&&lrr==='lose'?' lose':!state.upgrade.animating&&(lrr==='win'||lrr==='mystery'&&((state.upgrade.lastMystery||{}).multiplier||0)>=1)?' won':''}">
+          ${my?'':`<div class="upg-jp-fx" id="upgJpFx" style="${jp>0?'':'display:none'}"><div class="upg-jp-glow"></div><div class="upg-jp-rays"></div><div class="upg-jp-rays r2"></div><div class="upg-jp-box">?</div></div>`}
           <svg class="upg-dial-svg" viewBox="0 0 320 320">
             <defs><radialGradient id="upgWheelCore" cx="48%" cy="38%" r="72%"><stop offset="0%" stop-color="#17243a"/><stop offset="62%" stop-color="#0b1424"/><stop offset="100%" stop-color="#060b14"/></radialGradient></defs>
             <circle cx="160" cy="160" r="${R}" class="upg-dial-bg"/>
@@ -5687,6 +5692,7 @@ function finishUpgradeSpin(payload){
   state.upgrade.lastChance = cp;
   state.upgrade.lastRoll = roll;
   state.upgrade.lastItemId = toItem.id;
+  state.upgrade.jpOn = !!(win&&data.jackpot);
   state.upgrade.froms = [];
   if(win)state.upgrade.target = null;   // после проигрыша цель остаётся выбранной — пропадает, когда игрок ставит что-то новое
   state.upgrade.balanceAmount = 0;
