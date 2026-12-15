@@ -5011,6 +5011,24 @@ function upgSetMarker(t){
   const m=document.getElementById('ubarMarker');if(m)m.style.left=(upgBarPos(t)*100).toFixed(3)+'%';
   const r=document.getElementById('upgNeedleRotator');if(r)r.style.transform='rotate('+t+'deg)';
 }
+let __upgBackTok=0;
+function upgMarkerBack(fromT){
+  const tok=++__upgBackTok;
+  setTimeout(()=>{
+    if(tok!==__upgBackTok||state.upgrade.animating)return;
+    const p0=upgBarPos(fromT),st=performance.now(),dur=900+p0*700;
+    const step=n=>{
+      if(tok!==__upgBackTok||state.upgrade.animating)return;
+      const k=Math.min(1,(n-st)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,p=p0*(1-e);
+      state.upgrade.lastAngle=p*360;
+      const m=document.getElementById('ubarMarker');if(m)m.style.left=(p*100).toFixed(3)+'%';
+      const r=document.getElementById('upgNeedleRotator');if(r)r.style.transform='rotate('+(p*360).toFixed(2)+'deg)';
+      if(k<1)requestAnimationFrame(step);
+      else{state.upgrade.lastAngle=0;__upgCurT=0;}
+    };
+    requestAnimationFrame(step);
+  },1400);
+}
 function upgCurPos(){const a=(state.upgrade.lastAngle||0)%360;return (a<0?a+360:a)/360;}
 function upgDrive(t0,total,dur){
   const st=performance.now(),ease=upgFast()?upgBez([.05,.7,.15,1]):upgCurve();
@@ -5240,15 +5258,19 @@ function renderUpgrade(){
       pctText='<span class="kz-big" style="color:'+mc+';font-size:22px;">'+esc((lm.zone||{}).name||'')+'</span>';
       statusText='×'+Number(lm.multiplier||0).toFixed(2);statusColor=mc;
     } else {
-      pctText = '<span style="color:#ef4444;font-size:28px;font-weight:900;text-shadow:0 0 20px rgba(239,68,68,0.5);">ПРОВАЛ</span>';
-      statusText = 'ПРОИГРЫШ';
+      pctText = '<span style="color:#ef4444;font-size:34px;font-weight:900;text-shadow:0 0 20px rgba(239,68,68,0.5);">'+ch.toFixed(2)+'%</span>';
+      statusText = 'ПРОИГРАЛ';
       statusColor = '#ef4444';
     }
     needleTransform = `rotate(${state.upgrade.lastAngle % 360}deg)`;
   } else {
     ch = (ti && totalVal > 0) ? calcUC(totalVal, ti.price) : 0;
     pctText = `${ch.toFixed(2)}%`;
-    statusText = ch > 0 ? (ch>=40?'Победа':'Риск') : 'Победа';
+    if(ch>0){
+      if(ch<10){statusText='Риск';statusColor='#f87171';}
+      else if(ch<=50){statusText='Азарт';statusColor='#fbbf24';}
+      else{statusText='Уверенно';statusColor='#4ade80';}
+    }else statusText='Победа';
     needleTransform = `rotate(${(state.upgrade.lastAngle || 0) % 360}deg)`;
   }
   const my=!!state.upgrade.mystery;
@@ -5625,11 +5647,12 @@ function finishUpgradeSpin(payload){
   state.upgrade.lastRoll = roll;
   state.upgrade.lastItemId = toItem.id;
   state.upgrade.froms = [];
-  state.upgrade.target = null;
+  if(win)state.upgrade.target = null;   // после проигрыша цель остаётся выбранной — пропадает, когда игрок ставит что-то новое
   state.upgrade.balanceAmount = 0;
   preserveScroll(()=>render(false));
   renderHeader();
   saveLocalState();
+  upgMarkerBack(totalRotation);
   renderLiveStrip(true);updateLiveDrops();
   if(win&&data.jackpot){jackpotFx(data.bonus||0,toItem,data.jpMult||1.5);}
   else if(win&&cp<10)bigWinFx({color:(RARITY[toItem.rarity]||RARITY.common).color,title:'ВЕЗЕНИЕ!',sub:'шанс '+cp.toFixed(cp<1?2:1)+'% · '+toItem.name});
@@ -5650,7 +5673,7 @@ async function upgDo(){
   if (!document.getElementById('upgNeedleRotator')) return;
 
   // результат определяет сервер; анимация только показывает уже готовый бросок
-  state.upgrade.busy = true;
+  __upgBackTok++;state.upgrade.busy = true;
   let data;
   try{ data = await api('/api/upgrade', {uids: froms, balanceAmount: balToSpend, targetId: toItem.id}); }
   catch(e){ state.upgrade.busy = false; toast(esc(e.message || 'Ошибка апгрейда'), 'err'); haptic('error'); return; }
