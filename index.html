@@ -739,8 +739,8 @@ body::after{background-image:radial-gradient(2.6px 2.6px at 40px 60px,rgba(255,2
 }
 
 .upg-jp-legend{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:12px;color:#9db4d6;margin:0 0 8px}
-.upg-jp-legend i{width:12px;height:12px;border-radius:3px;background:#ffc94a;box-shadow:0 0 8px #ffc94a;flex-shrink:0}
-.upg-jp-legend b{color:#ffc94a}
+.upg-jp-legend i{width:12px;height:12px;border-radius:3px;background:#1d4ed8;box-shadow:0 0 8px #3b82f6;flex-shrink:0}
+.upg-jp-legend b{color:#3b82f6}
 
 .cd-fast.on{border-color:#22c55e!important;color:#4ade80!important;background:rgba(34,197,94,.16)!important;box-shadow:0 0 16px rgba(34,197,94,.45)!important}
 .btn-ctrl.spd{font-size:16px;min-width:40px}
@@ -749,41 +749,41 @@ body::after{background-image:radial-gradient(2.6px 2.6px at 40px 60px,rgba(255,2
 .upg-jp-fx{position:absolute;inset:0;z-index:19;pointer-events:none;opacity:0;transition:opacity .8s ease}
 .upg-dial-wrapper.jp-on .upg-jp-fx{opacity:1}
 .upg-jp-rays{position:absolute;left:50%;top:90%;width:62%;aspect-ratio:1;margin:-31% 0 0 -31%;border-radius:50%;pointer-events:none;z-index:2;
-  background:repeating-conic-gradient(from 0deg,rgba(255,214,90,.75) 0 4deg,rgba(255,214,90,0) 4deg 30deg);filter:blur(1.2px);
+  background:repeating-conic-gradient(from 0deg,rgba(59,130,246,.75) 0 4deg,rgba(59,130,246,0) 4deg 30deg);filter:blur(1.2px);
   -webkit-mask-image:radial-gradient(circle,#000 8%,rgba(0,0,0,.8) 30%,transparent 68%);mask-image:radial-gradient(circle,#000 8%,rgba(0,0,0,.8) 30%,transparent 68%);
   animation:jpRaysSpin 28s linear infinite,jpRaysPulse 2.8s ease-in-out infinite}
-.upg-jp-rays.r2{background:repeating-conic-gradient(from 15deg,rgba(255,246,190,.45) 0 3deg,rgba(255,246,190,0) 3deg 30deg);animation:jpRaysSpin 40s linear infinite reverse,jpRaysPulse 3.4s ease-in-out infinite .8s}
-.upg-jp-glow{position:absolute;left:50%;top:90%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,236,150,.95) 0,rgba(255,190,50,.55) 22%,rgba(255,150,0,.18) 48%,transparent 70%);animation:jpRaysPulse 2.4s ease-in-out infinite}
-.upg-jp-box{position:absolute;left:50%;top:90%;width:13%;aspect-ratio:1.05;transform:translate(-50%,-50%);z-index:3;pointer-events:none;display:grid;place-items:center;font-weight:900;font-size:clamp(14px,2.4vw,24px);color:#2a1c00;
-  background:linear-gradient(180deg,#fff3b0,#ffc94a 55%,#d99100);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);filter:drop-shadow(0 0 10px #ffd45c) drop-shadow(0 0 22px #ff9d00);animation:jpBoxPulse 2.4s ease-in-out infinite}
+.upg-jp-rays.r2{background:repeating-conic-gradient(from 15deg,rgba(147,197,253,.45) 0 3deg,rgba(147,197,253,0) 3deg 30deg);animation:jpRaysSpin 40s linear infinite reverse,jpRaysPulse 3.4s ease-in-out infinite .8s}
+.upg-jp-glow{position:absolute;left:50%;top:90%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(147,197,253,.95) 0,rgba(37,99,235,.65) 22%,rgba(29,78,216,.22) 48%,transparent 70%);animation:jpRaysPulse 2.4s ease-in-out infinite}
+.upg-jp-box{position:absolute;left:50%;top:90%;width:13%;aspect-ratio:1.05;transform:translate(-50%,-50%);z-index:3;pointer-events:none;display:grid;place-items:center;font-weight:900;font-size:clamp(14px,2.4vw,24px);color:#e0f2ff;
+  background:linear-gradient(180deg,#60a5fa,#1d4ed8 55%,#0b1e5b);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);filter:drop-shadow(0 0 10px #60a5fa) drop-shadow(0 0 22px #2563eb);animation:jpBoxPulse 2.4s ease-in-out infinite}
 @keyframes jpRaysSpin{to{transform:rotate(360deg)}}
 @keyframes jpRaysPulse{0%,100%{opacity:.7}50%{opacity:1}}
 @keyframes jpBoxPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
 html.lite .upg-jp-rays,html.lite .upg-jp-glow,html.lite .upg-jp-box{animation:none!important}
-@keyframes jpPulse{0%,100%{filter:drop-shadow(0 0 4px #ffc94a)}50%{filter:drop-shadow(0 0 14px #fff2a8)}}
-.jp-fx{position:fixed;inset:0;z-index:9500;background:radial-gradient(circle at 50% 50%,rgba(60,40,0,.78),rgba(0,0,0,.9));display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:jpIn .4s ease-out}
-.jp-rays{position:absolute;width:160vmax;height:160vmax;left:50%;top:50%;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,rgba(255,201,74,.22) 0 6deg,transparent 6deg 18deg);animation:kzspin 18s linear infinite;-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%);mask-image:radial-gradient(circle,#000 0,transparent 60%)}
-.jp-fx u{position:absolute;top:-60px;font-size:var(--sz);text-decoration:none;animation:jpFall var(--du) linear var(--dl) infinite;filter:drop-shadow(0 0 8px rgba(255,201,74,.8))}
+@keyframes jpPulse{0%,100%{filter:drop-shadow(0 0 5px #2563eb)}50%{filter:drop-shadow(0 0 15px #60a5fa)}}
+.jp-fx{position:fixed;inset:0;z-index:9500;background:radial-gradient(circle at 50% 50%,rgba(8,26,90,.82),rgba(0,4,20,.94));display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:jpIn .4s ease-out}
+.jp-rays{position:absolute;width:160vmax;height:160vmax;left:50%;top:50%;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,rgba(59,130,246,.22) 0 6deg,transparent 6deg 18deg);animation:kzspin 18s linear infinite;-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%);mask-image:radial-gradient(circle,#000 0,transparent 60%)}
+.jp-fx u{position:absolute;top:-60px;font-size:var(--sz);text-decoration:none;animation:jpFall var(--du) linear var(--dl) infinite;filter:drop-shadow(0 0 8px rgba(59,130,246,.8))}
 @keyframes jpFall{to{transform:translateY(115vh) rotate(540deg)}}
 @keyframes jpIn{from{opacity:0}to{opacity:1}}
 .jp-card{position:relative;text-align:center;animation:jpPop .9s var(--spring) both}
 @keyframes jpPop{0%{transform:scale(.2) rotate(-8deg);opacity:0}60%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:scale(1)}}
-.jp-cup{font-size:96px;line-height:1;filter:drop-shadow(0 0 30px #ffc94a)}
-.jp-title{font-size:clamp(44px,9vw,110px);font-weight:900;letter-spacing:.04em;line-height:1;background:linear-gradient(100deg,#fff2a8 20%,#ffc94a 40%,#fff 50%,#ffc94a 60%,#b8860b 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:jpShine 2s linear infinite;filter:drop-shadow(0 0 26px rgba(255,201,74,.7))}
+.jp-cup{font-size:96px;line-height:1;filter:drop-shadow(0 0 30px #3b82f6)}
+.jp-title{font-size:clamp(44px,9vw,110px);font-weight:900;letter-spacing:.04em;line-height:1;background:linear-gradient(100deg,#dbeafe 20%,#60a5fa 40%,#fff 50%,#60a5fa 60%,#1e40af 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:jpShine 2s linear infinite;filter:drop-shadow(0 0 26px rgba(59,130,246,.7))}
 @keyframes jpShine{to{background-position:-200% 0}}
-.jp-x{font-size:clamp(30px,5vw,60px);font-weight:900;color:#fff;text-shadow:0 0 24px #ffc94a;margin-top:2px}
-.jp-bonus{margin-top:12px;font-size:clamp(24px,4vw,44px);font-weight:900;color:#ffd35c;text-shadow:0 0 20px rgba(255,201,74,.8)}
-.jp-item{display:inline-flex;align-items:center;gap:12px;margin-top:16px;padding:10px 20px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,201,74,.5);font-weight:800;font-size:20px;color:#fff}
+.jp-x{font-size:clamp(30px,5vw,60px);font-weight:900;color:#fff;text-shadow:0 0 24px #3b82f6;margin-top:2px}
+.jp-bonus{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;font-size:clamp(24px,4vw,44px);font-weight:900;color:#93c5fd;text-shadow:0 0 20px rgba(59,130,246,.8)}
+.jp-item{display:inline-flex;align-items:center;gap:12px;margin-top:16px;padding:10px 20px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(59,130,246,.5);font-weight:800;font-size:20px;color:#fff}
 .jp-hint{margin-top:18px;font-size:12px;color:rgba(255,255,255,.5)}
 body.jp-shake{animation:jpShake .9s}
 @keyframes jpShake{0%,100%{transform:none}10%{transform:translate(-8px,4px)}20%{transform:translate(8px,-5px)}30%{transform:translate(-6px,-4px)}40%{transform:translate(6px,5px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-2px)}}
 
-.jp-sub{font-size:18px;font-weight:800;color:#ffd35c;margin:8px 0 14px;min-height:22px;letter-spacing:.05em}
-.jp-reel{position:relative;width:min(900px,92vw);margin:0 auto;overflow:hidden;padding:14px 0;border-top:2px solid rgba(255,201,74,.6);border-bottom:2px solid rgba(255,201,74,.6);background:rgba(0,0,0,.45);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.jp-mark{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 16px #ffc94a,0 0 30px #ffc94a;z-index:3}
+.jp-sub{font-size:18px;font-weight:800;color:#93c5fd;margin:8px 0 14px;min-height:22px;letter-spacing:.05em}
+.jp-reel{position:relative;width:min(900px,92vw);margin:0 auto;overflow:hidden;padding:14px 0;border-top:2px solid rgba(59,130,246,.6);border-bottom:2px solid rgba(59,130,246,.6);background:rgba(0,0,0,.45);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.jp-mark{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 16px #3b82f6,0 0 30px #3b82f6;z-index:3}
 .jp-track{display:flex;gap:10px;width:max-content;padding:0 10px;will-change:transform}
-.jp-c{width:130px;flex-shrink:0;padding:8px 6px 10px;text-align:center;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.04),color-mix(in srgb,var(--c) 30%,transparent));border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
-.jp-ci{height:76px;display:flex;align-items:center;justify-content:center}
+.jp-c{width:140px;flex-shrink:0;padding:8px 6px 10px;text-align:center;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.04),color-mix(in srgb,var(--c) 30%,transparent));border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.jp-ci{height:96px;display:flex;align-items:center;justify-content:center}
 .jp-c b{display:block;font-size:26px;font-weight:900;color:var(--c);text-shadow:0 0 14px var(--c)}
 .jp-c.hit{transform:scale(1.12);box-shadow:0 0 34px var(--c);border-color:#fff;transition:all .4s var(--spring)}
 .jp-res{display:none}.jp-res.show{display:block;animation:jpPop .8s var(--spring) both}
@@ -1132,7 +1132,7 @@ body::before,body::after{display:none!important}
 .ubar-track{position:relative;height:46px;border-radius:14px;background:linear-gradient(180deg,#2a1218,#1c0d12);border:1px solid #3b1a22;overflow:visible;box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
 .ubar-track>i{position:absolute;top:0;bottom:0;display:block}
 .ubar-win{left:0;background:linear-gradient(180deg,#34d399,#16a34a);border-radius:13px 0 0 13px;transition:width .7s cubic-bezier(.22,1,.36,1);box-shadow:0 0 18px rgba(34,197,94,.35)}
-.ubar-jp{background:linear-gradient(180deg,#ffd76a,#f59e0b);box-shadow:0 0 14px rgba(255,201,74,.7);transition:left .7s cubic-bezier(.22,1,.36,1),width .7s cubic-bezier(.22,1,.36,1)}
+.ubar-jp{background:linear-gradient(180deg,#3b82f6,#1d4ed8);box-shadow:0 0 14px rgba(59,130,246,.7);transition:left .7s cubic-bezier(.22,1,.36,1),width .7s cubic-bezier(.22,1,.36,1)}
 .ubar-z{border-right:2px solid rgba(8,12,20,.85)}
 .ubar-z:first-of-type{border-radius:13px 0 0 13px}
 .ubar-z:last-of-type{border-right:0;border-radius:0 13px 13px 0}
@@ -1437,6 +1437,34 @@ html.lite .myw-card{animation:none;box-shadow:none}
 .rkp-exc.lock{opacity:.55;cursor:default}.rkp-exc.lock .rkp-exi{filter:grayscale(.7)}.rkp-exi{height:80px;display:grid;place-items:center;font-size:44px}.rkp-exi img{max-height:80px;max-width:100%;object-fit:contain}.rkp-exc small{color:var(--rc);font-size:11px}
 .rk-faq{margin-top:28px}.rk-faq details{margin:8px 0;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:0 14px}.rk-faq summary{cursor:pointer;padding:13px 0;font-weight:700}.rk-faq p{color:var(--muted);font-size:13.5px;margin:0 0 13px;line-height:1.5}
 @media(max-width:700px){.rkp-hero{padding:16px;gap:8px;border-radius:20px}.rkp-hero h2{font-size:24px}.rkp-hero-ico{font-size:64px}.rkp-row{grid-template-columns:1fr}.rkp-cb{gap:10px}.rkp-cb .btn{margin:0;width:100%}.rkp-cb b{font-size:18px}}
+.rk-img{width:1.15em;height:1.15em;object-fit:contain;vertical-align:-0.2em}.rk-ico .rk-img,.rk-cur-ico .rk-img{width:1em;height:1em}.rkp-hero-ico .rk-img{width:1em;height:1em;vertical-align:middle}
+
+.coin-i{object-fit:contain;vertical-align:middle;display:inline-block;filter:brightness(1.35) drop-shadow(0 0 5px rgba(96,165,250,.8))}
+.coin-img{object-fit:contain;display:block;margin:0 auto;filter:brightness(1.4) drop-shadow(0 0 16px rgba(96,165,250,.9))}
+.coin-rain{position:fixed;inset:0;z-index:9400;pointer-events:none;overflow:hidden;perspective:700px}
+.jp-fx .coin-rain{position:absolute;z-index:0}
+.coin-rain i{position:absolute;top:-90px;animation:crFall var(--du) cubic-bezier(.35,.05,.75,.6) var(--dl) both}
+.coin-rain.loop i{animation-iteration-count:infinite}
+.coin-rain img{display:block;object-fit:contain;transform-style:preserve-3d;animation:crSpin var(--sp) linear var(--sd) infinite;filter:brightness(1.45) saturate(1.1) drop-shadow(0 0 7px #7cc4ff) drop-shadow(0 0 16px rgba(80,150,255,.9))}
+@keyframes crFall{0%{transform:translate(0,0)}50%{transform:translate(var(--sw),55vh)}100%{transform:translate(0,118vh)}}
+@keyframes crSpin{from{transform:rotateZ(var(--rz)) rotateY(0)}to{transform:rotateZ(var(--rz)) rotateY(360deg)}}
+html.lite .coin-rain img{filter:brightness(1.45)}
+.jp-bonus .coin-img{margin:0}
+
+.upg-left-body .upg-item-card{animation:none}
+.upg-left-body .upg-item-card.pop-new{animation:upgIn .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes upgIn{0%{opacity:0;translate:0 -34px;scale:.45;rotate:-8deg;filter:brightness(2.2)}55%{opacity:1;filter:brightness(1.4)}100%{opacity:1;translate:0 0;scale:1;rotate:0deg;filter:none}}
+.upg-left-body:has(.upg-solo){display:flex!important;align-items:center;justify-content:center;padding:10px!important}
+.upg-solo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;width:100%;height:100%;min-width:0}
+.upg-solo-glow{position:absolute;left:50%;top:44%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 42%,transparent),transparent 68%);pointer-events:none;animation:soloGlow 3.2s ease-in-out infinite}
+.upg-solo-img{position:relative;z-index:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55)) drop-shadow(0 0 18px color-mix(in srgb,var(--rc) 45%,transparent));animation:soloFloat 3.6s ease-in-out infinite}
+.upg-solo-name{position:relative;z-index:1;font-size:15px;font-weight:900;color:#fff;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 2px 6px #000}
+.upg-solo-price{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:#fbbf24;background:rgba(0,0,0,.38);padding:3px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--rc) 40%,transparent)}
+.upg-solo.pop-new{animation:soloIn .65s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes soloIn{0%{opacity:0;transform:translateY(-40px) scale(.4) rotate(-10deg);filter:brightness(2.4)}55%{opacity:1;filter:brightness(1.4)}100%{opacity:1;transform:none;filter:none}}
+@keyframes soloFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes soloGlow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+html.lite .upg-solo-img,html.lite .upg-solo-glow{animation:none}
 </style>
 </head>
 <body>
@@ -1487,7 +1515,7 @@ const ADMIN_TG_ID = '8921286864';
 // ВСТАВЬ СЮДА адрес сервера CodeSandbox (порт 8080), например https://abc123-8080.csb.app — без слэша на конце
 const SERVER_URL = 'https://brainrot-rush-production.up.railway.app'; 
 const BOT_ROBLOX_NAME = 'daveminioniscool';
-const MAX_UPG = 8; 
+const MAX_UPG = 6; 
 
 let sessionToken = null;
 let pendingRequests = 0;
@@ -1691,36 +1719,37 @@ document.addEventListener('click',e=>{
 const rc=it=>(RARITY[it&&it.rarity]||RARITY.common).color;
 const RARITY={common:{label:'Обычный',color:'#94a3b8'},rare:{label:'Редкий',color:'#38bdf8'},epic:{label:'Эпический',color:'#a78bfa'},legendary:{label:'Легендарный',color:'#fbbf24'},mythic:{label:'Мифический',color:'#f43f5e'},god:{label:'Божественный',color:'#2dd4bf'}};
 
+const COIN_SRC='data:image/webp;base64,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';
 const ITEMS = [
-  {"id":"coin_5","name":"5 Монет","icon":"🪙","rarity":"common","price":5,"img":"sab-coin.png"},
-  {"id":"coin_8","name":"8 Монет","icon":"🪙","rarity":"common","price":8,"img":"sab-coin.png"},
-  {"id":"coin_10","name":"10 Монет","icon":"🪙","rarity":"common","price":10,"img":"sab-coin.png"},
-  {"id":"coin_15","name":"15 Монет","icon":"🪙","rarity":"common","price":15,"img":"sab-coin.png"},
-  {"id":"coin_16","name":"16 Монет","icon":"🪙","rarity":"common","price":16,"img":"sab-coin.png"},
-  {"id":"coin_20","name":"20 Монет","icon":"🪙","rarity":"common","price":20,"img":"sab-coin.png"},
-  {"id":"coin_25","name":"25 Монет","icon":"🪙","rarity":"common","price":25,"img":"sab-coin.png"},
-  {"id":"coin_30","name":"30 Монет","icon":"🪙","rarity":"common","price":30,"img":"sab-coin.png"},
-  {"id":"coin_45","name":"45 Монет","icon":"🪙","rarity":"common","price":45,"img":"sab-coin.png"},
-  {"id":"coin_50","name":"50 Монет","icon":"🪙","rarity":"common","price":50,"img":"sab-coin.png"},
-  {"id":"coin_71","name":"71 Монет","icon":"🪙","rarity":"common","price":71,"img":"sab-coin.png"},
-  {"id":"coin_100","name":"100 Монет","icon":"🪙","rarity":"common","price":100,"img":"sab-coin.png"},
-  {"id":"coin_150","name":"150 Монет","icon":"🪙","rarity":"common","price":150,"img":"sab-coin.png"},
-  {"id":"coin_250","name":"250 Монет","icon":"🪙","rarity":"rare","price":250,"img":"sab-coin.png"},
-  {"id":"coin_350","name":"350 Монет","icon":"🪙","rarity":"rare","price":350,"img":"sab-coin.png"},
-  {"id":"coin_500","name":"500 Монет","icon":"🪙","rarity":"rare","price":500,"img":"sab-coin.png"},
-  {"id":"coin_700","name":"700 Монет","icon":"🪙","rarity":"epic","price":700,"img":"sab-coin.png"},
-  {"id":"coin_1000","name":"1000 Монет","icon":"🪙","rarity":"epic","price":1000,"img":"sab-coin.png"},
-  {"id":"coin_1500","name":"1500 Монет","icon":"🪙","rarity":"epic","price":1500,"img":"sab-coin.png"},
-  {"id":"coin_2000","name":"2000 Монет","icon":"🪙","rarity":"epic","price":2000,"img":"sab-coin.png"},
-  {"id":"coin_3000","name":"3000 Монет","icon":"🪙","rarity":"legendary","price":3000,"img":"sab-coin.png"},
-  {"id":"coin_4000","name":"4000 Монет","icon":"🪙","rarity":"legendary","price":4000,"img":"sab-coin.png"},
-  {"id":"coin_5000","name":"5000 Монет","icon":"🪙","rarity":"legendary","price":5000,"img":"sab-coin.png"},
-  {"id":"coin_7000","name":"7000 Монет","icon":"🪙","rarity":"legendary","price":7000,"img":"sab-coin.png"},
-  {"id":"coin_10000","name":"10000 Монет","icon":"🪙","rarity":"mythic","price":10000,"img":"sab-coin.png"},
-  {"id":"coin_15000","name":"15000 Монет","icon":"🪙","rarity":"mythic","price":15000,"img":"sab-coin.png"},
-  {"id":"coin_25000","name":"25000 Монет","icon":"🪙","rarity":"mythic","price":25000,"img":"sab-coin.png"},
-  {"id":"coin_30000","name":"30000 Монет","icon":"🪙","rarity":"mythic","price":30000,"img":"sab-coin.png"},
-  {"id":"coin_50000","name":"50000 Монет","icon":"🪙","rarity":"mythic","price":50000,"img":"sab-coin.png"},
+  {"id":"coin_5","name":"5 Монет","icon":"🪙","rarity":"common","price":5,"img":COIN_SRC},
+  {"id":"coin_8","name":"8 Монет","icon":"🪙","rarity":"common","price":8,"img":COIN_SRC},
+  {"id":"coin_10","name":"10 Монет","icon":"🪙","rarity":"common","price":10,"img":COIN_SRC},
+  {"id":"coin_15","name":"15 Монет","icon":"🪙","rarity":"common","price":15,"img":COIN_SRC},
+  {"id":"coin_16","name":"16 Монет","icon":"🪙","rarity":"common","price":16,"img":COIN_SRC},
+  {"id":"coin_20","name":"20 Монет","icon":"🪙","rarity":"common","price":20,"img":COIN_SRC},
+  {"id":"coin_25","name":"25 Монет","icon":"🪙","rarity":"common","price":25,"img":COIN_SRC},
+  {"id":"coin_30","name":"30 Монет","icon":"🪙","rarity":"common","price":30,"img":COIN_SRC},
+  {"id":"coin_45","name":"45 Монет","icon":"🪙","rarity":"common","price":45,"img":COIN_SRC},
+  {"id":"coin_50","name":"50 Монет","icon":"🪙","rarity":"common","price":50,"img":COIN_SRC},
+  {"id":"coin_71","name":"71 Монет","icon":"🪙","rarity":"common","price":71,"img":COIN_SRC},
+  {"id":"coin_100","name":"100 Монет","icon":"🪙","rarity":"common","price":100,"img":COIN_SRC},
+  {"id":"coin_150","name":"150 Монет","icon":"🪙","rarity":"common","price":150,"img":COIN_SRC},
+  {"id":"coin_250","name":"250 Монет","icon":"🪙","rarity":"rare","price":250,"img":COIN_SRC},
+  {"id":"coin_350","name":"350 Монет","icon":"🪙","rarity":"rare","price":350,"img":COIN_SRC},
+  {"id":"coin_500","name":"500 Монет","icon":"🪙","rarity":"rare","price":500,"img":COIN_SRC},
+  {"id":"coin_700","name":"700 Монет","icon":"🪙","rarity":"epic","price":700,"img":COIN_SRC},
+  {"id":"coin_1000","name":"1000 Монет","icon":"🪙","rarity":"epic","price":1000,"img":COIN_SRC},
+  {"id":"coin_1500","name":"1500 Монет","icon":"🪙","rarity":"epic","price":1500,"img":COIN_SRC},
+  {"id":"coin_2000","name":"2000 Монет","icon":"🪙","rarity":"epic","price":2000,"img":COIN_SRC},
+  {"id":"coin_3000","name":"3000 Монет","icon":"🪙","rarity":"legendary","price":3000,"img":COIN_SRC},
+  {"id":"coin_4000","name":"4000 Монет","icon":"🪙","rarity":"legendary","price":4000,"img":COIN_SRC},
+  {"id":"coin_5000","name":"5000 Монет","icon":"🪙","rarity":"legendary","price":5000,"img":COIN_SRC},
+  {"id":"coin_7000","name":"7000 Монет","icon":"🪙","rarity":"legendary","price":7000,"img":COIN_SRC},
+  {"id":"coin_10000","name":"10000 Монет","icon":"🪙","rarity":"mythic","price":10000,"img":COIN_SRC},
+  {"id":"coin_15000","name":"15000 Монет","icon":"🪙","rarity":"mythic","price":15000,"img":COIN_SRC},
+  {"id":"coin_25000","name":"25000 Монет","icon":"🪙","rarity":"mythic","price":25000,"img":COIN_SRC},
+  {"id":"coin_30000","name":"30000 Монет","icon":"🪙","rarity":"mythic","price":30000,"img":COIN_SRC},
+  {"id":"coin_50000","name":"50000 Монет","icon":"🪙","rarity":"mythic","price":50000,"img":COIN_SRC},
   {"id":"cashcard","name":"Cash or Card","icon":"💳","rarity":"common","price":45,"img":"brainrots/Cash_or_Card.png"},
   {"id":"garama","name":"Garama and Madundung","icon":"🐉","rarity":"common","price":45,"img":"brainrots/Garamadundung.png"},
   {"id":"la_secret","name":"La Secret Combinasion","icon":"🔒","rarity":"common","price":70,"img":"brainrots/La_Secret_Combinasion.png"},
@@ -2353,9 +2382,25 @@ function showPrompt(message, defaultValue, onConfirm) {
   document.getElementById('promptCancel').onclick = () => closeModal();
 }
 
+function coinImg(px){return '<img src="'+COIN_SRC+'" alt="coin" class="coin-img" style="width:'+Math.round(px*.78)+'px;height:'+px+'px">';}
 function coin(size=20){
-  const s=Math.round(size*1.15);
-  return `<img src="sab-coin.png" alt="coin" style="width:${s}px;height:${s}px;object-fit:contain;vertical-align:middle;display:inline-block;filter:drop-shadow(0 0 8px rgba(251,191,36,.6))" onerror="this.onerror=null; this.style.display='none'; this.insertAdjacentHTML('afterend','<span style=\\'font-size:${s}px;line-height:1;vertical-align:middle;display:inline-block;filter:drop-shadow(0 0 7px rgba(251,191,36,.55))\\'>🪙</span>');">`;
+  const h=Math.round(size*1.15);
+  return '<img src="'+COIN_SRC+'" alt="coin" class="coin-i" style="width:'+Math.round(h*.78)+'px;height:'+h+'px">';
+}
+function coinRainHtml(n,loop,big){
+  let h='<div class="coin-rain'+(loop?' loop':'')+'">';
+  for(let i=0;i<n;i++){
+    const sz=big?52+Math.round(Math.random()*52):32+Math.round(Math.random()*34);
+    h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;--dl:'+(Math.random()*(loop?1.6:1.2)).toFixed(2)+'s;--du:'+(1.7+Math.random()*1.5).toFixed(2)+'s;--sw:'+Math.round((Math.random()-.5)*90)+'px"><img src="'+COIN_SRC+'" alt="" style="width:'+Math.round(sz*.78)+'px;height:'+sz+'px;--sp:'+(.7+Math.random()*1.1).toFixed(2)+'s;--rz:'+Math.round((Math.random()-.5)*50)+'deg;--sd:'+(-Math.random()*1.5).toFixed(2)+'s"></i>';
+  }
+  return h+'</div>';
+}
+function coinRain(n){
+  try{
+    if(document.documentElement.classList.contains('lite'))n=Math.round(n/2.5);
+    const d=document.createElement('div');d.innerHTML=coinRainHtml(n,false);const el=d.firstChild;
+    document.body.appendChild(el);setTimeout(()=>el.remove(),5200);
+  }catch(_){}
 }
 document.getElementById('coinTop').innerHTML=coin(28);
 
@@ -2575,7 +2620,7 @@ async function showProfile(pid, itemId, nameHint){
   const st=d.stats||{},best=d.best&&itemById(d.best.itemId),fav=d.fav&&CASES.find(c=>c.id===d.fav.caseId);
   const jd=d.joined?new Date(d.joined).toLocaleDateString('ru-RU'):'—';
   $('#modal').innerHTML=`<div class="modal-head"><div class="modal-title">Профиль игрока</div><button class="modal-close" onclick="closeModal()">✕</button></div>
-  <div class="pm-head"><div class="profile-avatar-large" style="width:64px;height:64px;font-size:26px">${esc((d.name||'?')[0].toUpperCase())}</div><div><div class="pm-name">${esc(d.name)}${d.rank?'<span class="rk-badge" style="--rc:'+d.rank.color+'">'+d.rank.icon+' '+esc(d.rank.name)+'</span>':''}</div><div class="profile-joined">С нами с ${jd}</div></div></div>
+  <div class="pm-head"><div class="profile-avatar-large" style="width:64px;height:64px;font-size:26px">${esc((d.name||'?')[0].toUpperCase())}</div><div><div class="pm-name">${esc(d.name)}${d.rank?'<span class="rk-badge" style="--rc:'+d.rank.color+'">'+rkIco(d.rank)+' '+esc(d.rank.name)+'</span>':''}</div><div class="profile-joined">С нами с ${jd}</div></div></div>
   <div class="pm-grid">
     <div class="profile-card"><div class="profile-card-title">📊 СТАТИСТИКА</div><div class="profile-stats">${pfStatBox('📦',st.cases||0,'Кейсы')}${pfStatBox('📈',st.upgrades||0,'Апгрейды')}${pfStatBox('🎒',st.items||0,'Предметы')}${pfStatBox('📤',fmt(st.withdrawn||0)+' '+coin(16),'Выведено на сумму',true)}</div></div>
     <div class="profile-card"><div class="profile-card-title">⭐ ЛУЧШИЙ ДРОП</div>${best?`<div class="best-drop-item"><div class="result-ico">${itemIcon(best,80)}</div><div class="name">${esc(best.name)}</div><div class="price">${fmt(best.price)} ${coin(24)}</div></div>`:'<div class="empty-state" style="padding:16px">Пока нет</div>'}
@@ -2802,15 +2847,15 @@ let __liveSig = '';
 let __stripSig = '';
 function jackpotFx(tgItem,mult,prizeItem,coinsAmt){
   const MS=F.JACKPOT_MULTS.map(x=>x.m);
-  const COL={1.3:'#94a3b8',1.5:'#38bdf8',2:'#4ade80',2.5:'#c084fc',3:'#ffc94a',5:'#f43f5e'};
+  const COL={1.3:'#93c5fd',1.5:'#60a5fa',2:'#38bdf8',2.5:'#3b82f6',3:'#818cf8',5:'#c7d2fe'};
   // на каждом «X» нарисован браинрот, который выпадет при этом X (самый дорогой не дороже цены цели ×X)
   const prizeFor=m=>{const pk=F.pickItemAtMost(PRICE_LIST,Math.round(tgItem.price*m*100)/100);return pk?itemById(pk.id):null;};
   const cardHtml=(m,win)=>{const it=prizeFor(m);const ex=it?Math.max(0,Math.round((tgItem.price*m-it.price)*100)/100):Math.round(tgItem.price*m*100)/100;
-    return '<div class="jp-c'+(win?' jp-win':'')+'" style="--c:'+COL[m]+'"><div class="jp-ci">'+(it?itemIcon(it,70):'<span style="font-size:52px">🪙</span>')+'</div><b>×'+m+'</b>'+(ex>=1?'<small style="display:block;font-size:11px;color:#ffd35c">+'+fmt(Math.round(ex))+' 🪙</small>':'')+'</div>';};
+    return '<div class="jp-c'+(win?' jp-win':'')+'" style="--c:'+COL[m]+'"><div class="jp-ci">'+(it?itemIcon(it,70):coinImg(96))+'</div><b>×'+m+'</b>'+(ex>=1?'<small style="display:block;font-size:11px;color:#93c5fd">+'+fmt(Math.round(ex))+' '+coin(15)+'</small>':'')+'</div>';};
   const N=48,WIN=38;let cards='';
   for(let i=0;i<N;i++){const m=i===WIN?mult:MS[Math.floor(Math.random()*MS.length)];cards+=cardHtml(m,i===WIN);}
   const d=document.createElement('div');d.className='jp-fx';
-  d.innerHTML='<div class="jp-rays"></div><div class="jp-card"><div class="jp-cup">🏆</div><div class="jp-title">ДЖЕКПОТ</div><div class="jp-sub">Какой множитель выпадет?</div><div class="jp-reel"><div class="jp-mark"></div><div class="jp-track" id="jpTrack">'+cards+'</div></div><div class="jp-res" id="jpRes"><div class="jp-x">Выпал ×'+mult+'</div>'+(prizeItem?'<div class="jp-item">'+itemIcon(prizeItem,64)+'<span>'+esc(prizeItem.name)+'</span></div>':'')+(coinsAmt>0?'<div class="jp-bonus">+<span id="jpNum">0</span> монет</div>':'')+'</div><div class="jp-hint">нажми, чтобы закрыть</div></div>';
+  d.innerHTML='<div class="jp-rays"></div><div class="jp-card"><div class="jp-cup">🏆</div><div class="jp-title">ДЖЕКПОТ</div><div class="jp-sub">Какой множитель выпадет?</div><div class="jp-reel"><div class="jp-mark"></div><div class="jp-track" id="jpTrack">'+cards+'</div></div><div class="jp-res" id="jpRes"><div class="jp-x">Выпал ×'+mult+'</div>'+(prizeItem?'<div class="jp-item">'+itemIcon(prizeItem,64)+'<span>'+esc(prizeItem.name)+'</span></div>':'')+(coinsAmt>0?'<div class="jp-bonus">'+coinImg(64)+'<span>+<span id="jpNum">0</span> монет</span></div>':'')+'</div><div class="jp-hint">нажми, чтобы закрыть</div></div>';
   const bonus=coinsAmt;
   d.onclick=()=>{if(d.classList.contains('done'))d.remove();};document.body.appendChild(d);
   const track=d.querySelector('#jpTrack'),reel=d.querySelector('.jp-reel'),cs=track.children,wEl=cs[WIN];
@@ -2825,7 +2870,7 @@ function jackpotFx(tgItem,mult,prizeItem,coinsAmt){
     an.onfinish=()=>{
       cancelAnimationFrame(raf);track.style.transform='translateX('+target+'px)';wEl.classList.add('hit');d.classList.add('done');
       d.querySelector('#jpRes').classList.add('show');d.querySelector('.jp-sub').textContent='';
-      let coins='';for(let i=0;i<64;i++)coins+='<u style="left:'+(Math.random()*100).toFixed(1)+'%;--dl:'+(Math.random()*1.4).toFixed(2)+'s;--du:'+(1.8+Math.random()*1.6).toFixed(2)+'s;--sz:'+(20+Math.round(Math.random()*26))+'px">🪙</u>';
+      const coins=coinRainHtml(document.documentElement.classList.contains('lite')?26:64,true,true);
       d.insertAdjacentHTML('afterbegin',coins);document.body.classList.add('jp-shake');setTimeout(()=>document.body.classList.remove('jp-shake'),900);
       const num=d.querySelector('#jpNum');const t0=performance.now();
       if(num)(function tick(){if(!num.isConnected)return;const k=Math.min(1,(performance.now()-t0)/1400);num.textContent=fmt(Math.round(bonus*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick);})();
@@ -3020,6 +3065,7 @@ function bnSet(i,anim=true){
 }
 function bnGo(d){bnSet((state.bnIdx||0)+d);}
 let SUPPORT_URL='https://t.me/BrainrotRushSupportBot',CHANNEL_URL='https://t.me/BrainrotRush';
+function openChan(url){try{const tg=window.Telegram&&window.Telegram.WebApp;if(tg&&tg.openLink){tg.openLink(url,{try_instant_view:false});return;}}catch(_){}window.open(url,'_blank');}
 function openTg(url){try{const tg=window.Telegram&&window.Telegram.WebApp;if(tg&&tg.openTelegramLink&&/^https:\/\/t\.me\//.test(url)){tg.openTelegramLink(url);return;}}catch(_){}window.open(url,'_blank');}
 function renderHelp(){
   const faq=[
@@ -3039,7 +3085,7 @@ function renderHelp(){
   return `<div class="page-title">💬 Помощь</div><div class="page-sub">Ответы на частые вопросы и связь с поддержкой</div>
   <div class="help-sup"><div><h3>Остались вопросы?</h3><p>Напиши в поддержку в Telegram — тебе ответит живой оператор. Приложи ID профиля и скриншот, если что-то не так.</p></div><button class="btn btn-accent" onclick="openTg(SUPPORT_URL)">💬 Написать в поддержку</button></div>
   <div class="sec-title">Частые вопросы</div><div class="faq">${((SITE.faqReplace&&(SITE.faq||[]).length)?[]:faq).concat((SITE.faq||[]).map(f=>[f.q,f.a])).map(([q,a])=>`<details class="faq-i"><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('')}</div>
-  <div class="help-links"><a href="#" onclick="openTg(CHANNEL_URL);return false">📢 Telegram-канал</a><a href="#" onclick="openTg(SUPPORT_URL);return false">💬 Поддержка</a></div>`;
+  <div class="help-links"><a href="#" onclick="openChan(CHANNEL_URL);return false">📢 Telegram-канал</a><a href="#" onclick="openTg(SUPPORT_URL);return false">💬 Поддержка</a></div>`;
 }
 function bnOpen(e){
   e.preventDefault();const url='https://t.me/BrainrotRush';
@@ -3128,11 +3174,11 @@ async function loadRanks(){
 }
 async function claimRank(id){
   if(RK&&RK.demo)return toast('В демо-режиме награды за ранги недоступны','err');
-  try{const d=await api('/api/ranks/claim',{id});RK=d;state.balance=Number(d.balance);toast('+'+fmt(d.got)+' монет за ранг','ok');try{sndCash();}catch(_){}updateBalance(state.balance);render(false);}catch(e){toast(esc(e.message),'err');}
+  try{const d=await api('/api/ranks/claim',{id});RK=d;state.balance=Number(d.balance);toast('+'+fmt(d.got)+' монет за ранг','ok');coinRain(50);try{sndCash();}catch(_){}updateBalance(state.balance);render(false);}catch(e){toast(esc(e.message),'err');}
 }
 async function claimCashback(){
   if(RK&&RK.demo)return toast('В демо-режиме кэшбэк недоступен','err');
-  try{const d=await api('/api/ranks/cashback',{});RK=d;state.balance=Number(d.balance);toast('Кэшбэк +'+fmt(d.got)+' монет','ok');try{sndCash();}catch(_){}updateBalance(state.balance);render(false);}catch(e){toast(esc(e.message),'err');}
+  try{const d=await api('/api/ranks/cashback',{});RK=d;state.balance=Number(d.balance);toast('Кэшбэк +'+fmt(d.got)+' монет','ok');coinRain(40);try{sndCash();}catch(_){}updateBalance(state.balance);render(false);}catch(e){toast(esc(e.message),'err');}
 }
 function rkLocked(c){
   if(!c||!c.minRank||!RK||!RK.ranks)return null;
@@ -3157,12 +3203,12 @@ function renderRanksPage(){
   const pct=nx?Math.max(0,Math.min(100,(RK.wagered-cur.wager)/(nx.wager-cur.wager)*100)):100;
   const hero='<div class="rkp-hero" style="--rc:'+cur.color+'"><div class="rkp-hero-t"><h2>Из мусора<br><span>в бриллианты</span></h2><p>Повышайте ранг — получайте кэшбэк, награды и эксклюзивные кейсы.</p>'
    +'<div class="rkp-xp"><div class="rkp-xp-top"><b>'+fmt(RK.wagered)+' XP</b><span>'+(nx?'/ '+fmt(nx.wager)+' XP':'макс. ранг')+'</span><em>'+pct.toFixed(0)+'%</em></div><div class="rk-bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>'
-   +'<div class="rk-sub">Ваш ранг: <b style="color:'+cur.color+'">'+cur.icon+' '+esc(cur.name)+'</b>'+(nx?' · до «'+esc(nx.name)+'» ещё '+fmt(Math.max(0,nx.wager-RK.wagered))+' XP':'')+'</div>'
-   +'<button class="btn btn-accent" onclick="setTab(\'cases\')">＋ Получить XP</button></div></div><div class="rkp-hero-ico">'+cur.icon+'</div></div>';
+   +'<div class="rk-sub">Ваш ранг: <b style="color:'+cur.color+'">'+rkIco(cur)+' '+esc(cur.name)+'</b>'+(nx?' · до «'+esc(nx.name)+'» ещё '+fmt(Math.max(0,nx.wager-RK.wagered))+' XP':'')+'</div>'
+   +'<button class="btn btn-accent" onclick="setTab(\'cases\')">＋ Получить XP</button></div></div><div class="rkp-hero-ico">'+rkIco(cur)+'</div></div>';
   const cb=RK.cashback||{pct:0,avail:0};
   const cbBox='<div class="rkp-cb"><div><small>Кэшбэк вашего ранга</small><b>'+cb.pct+'%</b></div><div><small>Доступно к выводу</small><b>'+fmt(cb.avail)+' '+coin(16)+'</b></div><button class="btn btn-accent" '+(cb.avail>=1?'':'disabled')+' onclick="claimCashback()">Забрать кэшбэк</button></div>'
-    +(RK.vipUrl?'<a class="btn btn-ghost" style="margin-top:10px" href="'+esc(RK.vipUrl)+'" target="_blank" rel="noopener">💎 Перейти в VIP-канал</a>':'');
-  const cards=R.map((r,i)=>'<div class="rk-card rkp-card'+(i===RK.idx?' now':'')+(r.reached?'':' lock')+'" style="--rc:'+r.color+'"><div class="rkp-xpl">'+fmt(r.wager)+' XP</div><div class="rk-ico" style="font-size:46px">'+r.icon+'</div><b style="font-size:17px">'+esc(r.name)+'</b>'
+    +(RK.vipUrl?'<button class="btn btn-ghost" style="margin-top:10px" onclick="openChan(RK.vipUrl)">💎 Перейти в VIP-канал</button>':'');
+  const cards=R.map((r,i)=>'<div class="rk-card rkp-card'+(i===RK.idx?' now':'')+(r.reached?'':' lock')+'" style="--rc:'+r.color+'"><div class="rkp-xpl">'+fmt(r.wager)+' XP</div><div class="rk-ico" style="font-size:46px">'+rkIco(r)+'</div><b style="font-size:17px">'+esc(r.name)+'</b>'
     +'<div class="rkp-two"><div><small>Бонус за ранг</small><b>'+(r.reward>0?fmt(r.reward):'—')+'</b></div><div><small>Кэшбэк</small><b>'+r.cashback+'%</b></div></div>'
     +'<ul class="rkp-perks">'+rankPerks(r,i).map(p=>'<li class="'+(p[0]==='✅'?'on':'off')+'">'+p[0]+' '+p[1]+'</li>').join('')+'</ul>'
     +(r.reward>0?(r.claimed?'<div class="rk-done">✓ награда получена</div>':r.reached?'<button class="btn btn-accent rk-btn" onclick="claimRank(\''+r.id+'\')">Забрать награду</button>':'<div class="rk-lock">🔒 нужно '+fmt(r.wager)+' XP</div>'):'')+'</div>').join('');
@@ -3170,17 +3216,18 @@ function renderRanksPage(){
   const exBox=ex.length?'<div class="sec-title" style="margin-top:26px">🔒 Эксклюзивные кейсы</div><div class="page-sub">Открываются только с нужного ранга.</div><div class="rkp-ex">'+ex.map(r=>r.excl.map(c=>'<div class="rkp-exc'+(r.reached?'':' lock')+'" style="--rc:'+r.color+'" onclick="'+(r.reached?'openCase(\''+c.id+'\')':'')+'"><div class="rkp-exi">'+(c.img?'<img src="'+(c.img.charAt(0)==='/'?SERVER_URL+c.img:c.img)+'" alt="" loading="lazy">':'<span>'+esc(c.icon)+'</span>')+'</div><b>'+esc(c.name)+'</b><small>'+(r.reached?'доступен':'ранг «'+esc(r.name)+'»')+'</small></div>').join('')).join('')+'</div>':'';
   return '<div class="page-title">🏅 Ранги и привилегии</div>'+hero+cbBox+'<div class="sec-title" style="margin-top:26px">Ранги и привилегии</div><div class="rk-row rkp-row">'+cards+'</div>'+exBox+rankFaqHtml();
 }
+function rkIco(r){return r.img?'<img class="rk-img" src="'+(r.img.charAt(0)==="/"?SERVER_URL+r.img:r.img)+'" alt="">':r.icon;}
 function rankBadge(idx){
   const R=RK&&RK.ranks;if(!R)return '';const r=R[idx!=null?idx:RK.idx];if(!r)return '';
-  return '<span class="rk-badge" onclick="setTab(\'ranks\')" style="--rc:'+r.color+';cursor:pointer">'+r.icon+' '+esc(r.name)+'</span>';
+  return '<span class="rk-badge" onclick="setTab(\'ranks\')" style="--rc:'+r.color+';cursor:pointer">'+rkIco(r)+' '+esc(r.name)+'</span>';
 }
 function rankSectionHtml(){
   if(!RK)return '<div class="rk-box"><div class="sec-title">🏅 Ранги</div><div class="admin-empty">Загрузка…</div></div>';
   if(RK.err)return '';
   const R=RK.ranks,cur=R[RK.idx],nx=R[RK.idx+1];
   const pct=nx?Math.max(0,Math.min(100,(RK.wagered-cur.wager)/(nx.wager-cur.wager)*100)):100;
-  const top='<div class="rk-cur" style="--rc:'+cur.color+'"><div class="rk-cur-ico">'+cur.icon+'</div><div class="rk-cur-info"><small>Ваш ранг</small><b>'+esc(cur.name)+'</b><div class="rk-bar"><i style="width:'+pct.toFixed(1)+'%"></i></div><div class="rk-sub">'+(nx?'Поставлено '+fmt(RK.wagered)+' · до «'+esc(nx.name)+'» ещё '+fmt(Math.max(0,nx.wager-RK.wagered)):'Максимальный ранг! Поставлено '+fmt(RK.wagered))+'</div></div></div>';
-  const cards=R.map((r,i)=>'<div class="rk-card'+(i===RK.idx?' now':'')+(r.reached?'':' lock')+'" style="--rc:'+r.color+'"><div class="rk-ico">'+r.icon+'</div><b>'+esc(r.name)+'</b><small>от '+fmt(r.wager)+' ставок</small>'
+  const top='<div class="rk-cur" style="--rc:'+cur.color+'"><div class="rk-cur-ico">'+rkIco(cur)+'</div><div class="rk-cur-info"><small>Ваш ранг</small><b>'+esc(cur.name)+'</b><div class="rk-bar"><i style="width:'+pct.toFixed(1)+'%"></i></div><div class="rk-sub">'+(nx?'Поставлено '+fmt(RK.wagered)+' · до «'+esc(nx.name)+'» ещё '+fmt(Math.max(0,nx.wager-RK.wagered)):'Максимальный ранг! Поставлено '+fmt(RK.wagered))+'</div></div></div>';
+  const cards=R.map((r,i)=>'<div class="rk-card'+(i===RK.idx?' now':'')+(r.reached?'':' lock')+'" style="--rc:'+r.color+'"><div class="rk-ico">'+rkIco(r)+'</div><b>'+esc(r.name)+'</b><small>от '+fmt(r.wager)+' ставок</small>'
     +(r.reward>0?'<div class="rk-rw">+'+fmt(r.reward)+' '+coin(14)+'</div>':'<div class="rk-rw" style="opacity:.5">старт</div>')
     +(r.reward>0?(r.claimed?'<div class="rk-done">✓ получено</div>':r.reached?'<button class="btn btn-accent rk-btn" onclick="claimRank(\''+r.id+'\')">Забрать</button>':'<div class="rk-lock">🔒</div>'):'')+'</div>').join('');
   return '<div class="rk-box"><div class="sec-title">🏅 Ранги <button class="btn btn-ghost" style="margin-left:auto;font-size:12px;padding:6px 12px" onclick="setTab(\'ranks\')">Все привилегии →</button></div><div class="page-sub" style="margin-bottom:12px">Ранг растёт от суммы всех ваших ставок (XP). За ранг — награда, кэшбэк и эксклюзивные кейсы.</div>'+top+'<div class="rk-row">'+cards+'</div></div>';
@@ -3421,9 +3468,10 @@ async function redeemCode(){
   try{
     const d=await api('/api/redeem',{code});applyServerState(d);saveLocalState();renderHeader();
     const rw=d.reward||{};
+    if(rw.coins)coinRain(45);
     $('#modal').innerHTML=`<div class="modal-head"><div class="modal-title">🎉 Код активирован!</div><button class="modal-close" onclick="closeModal()">✕</button></div>
       <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0 18px">
-      ${rw.coins?`<div class="loot-card" style="--rc:#fbbf24"><div class="lc-ic" style="font-size:44px">🪙</div><div class="lc-n">Монеты</div><div class="lc-p">+${fmt(rw.coins)}</div></div>`:''}
+      ${rw.coins?`<div class="loot-card" style="--rc:#fbbf24"><div class="lc-ic">${coinImg(52)}</div><div class="lc-n">Монеты</div><div class="lc-p">+${fmt(rw.coins)}</div></div>`:''}
       ${(rw.items||[]).map(x=>{const it=itemById(x.id);return `<div class="loot-card" style="--rc:${it?(RARITY[it.rarity]||RARITY.common).color:'#94a3b8'}"><div class="lc-ic">${it?itemIcon(it,76):'🎁'}</div><div class="lc-n">${esc(x.name)}${x.count>1?' ×'+x.count:''}</div><div class="lc-p">${coin(14)} ${fmt(x.price)}</div></div>`;}).join('')}
       </div><button class="btn btn-accent" style="width:100%" onclick="closeModal()">Отлично</button>`;
     $('#overlay').classList.add('open');haptic('success');try{sndWinRarity('rare');}catch(_){}
@@ -3722,7 +3770,7 @@ const ADM=()=>state.admin;
 
 // ===== ⚙️ Параметры / 📅 Планировщик =====
 async function adminLoadParams(){
-  try{const [p,b,s,rk]=await Promise.all([api('/api/admin/params'),api('/api/admin/banned'),api('/api/admin/suspicious'),api('/api/admin/ranks')]);ADM().params=p.cfg;ADM().banned=b.list;ADM().susp=s;ADM().ranks=rk.ranks;ADM().ranksDef=rk.isDefault;ADM().vipUrl=rk.vipUrl||'';}catch(e){toast(esc(e.message),'err');ADM().params=ADM().params||{};ADM().banned=ADM().banned||[];ADM().susp=ADM().susp||{};}
+  try{const [p,b,s,rk]=await Promise.all([api('/api/admin/params'),api('/api/admin/banned'),api('/api/admin/suspicious'),api('/api/admin/ranks')]);ADM().params=p.cfg;ADM().banned=b.list;ADM().susp=s;ADM().ranks=rk.ranks.map(rkMap);ADM().ranksDef=rk.isDefault;ADM().vipUrl=rk.vipUrl||'';}catch(e){toast(esc(e.message),'err');ADM().params=ADM().params||{};ADM().banned=ADM().banned||[];ADM().susp=ADM().susp||{};}
   if(state.tab==='admin'&&state.adminTab==='params')preserveScroll(()=>render(false));
 }
 async function adminSaveParams(){
@@ -3747,18 +3795,33 @@ function adminParamsHtml(){
   +fld('prBeta','Максимум одной бета-выдачи',p.betaMaxGrant,'Лимит монет за один раз в бета-режиме')
   +'<button class="btn btn-accent" onclick="adminSaveParams()">💾 Сохранить</button></div>'
   +'<div class="admin-card"><h3>🚫 Забаненные ('+(bn||[]).length+')</h3>'+((bn||[]).length?(bn).map(u=>'<div class="adm-row" style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div><b>'+esc(u.name)+'</b> <small>'+esc(u.id)+'</small><br><small style="color:var(--muted)">'+(u.reason?esc(u.reason)+' · ':'')+(u.until?'до '+new Date(u.until).toLocaleString('ru-RU'):'навсегда')+'</small></div><button class="btn btn-primary" onclick=\'adminUnbanId('+jq(u.id)+')\'>✅ Разбан</button></div>').join(''):'<div class="admin-empty">Никто не забанен</div>')+'</div>'
-  +'<div class="admin-card" style="grid-column:1/-1"><h3>🏅 Ранги</h3><p style="color:var(--muted);font-size:13px">Ранг зависит от суммы всех ставок игрока. Награда выдаётся один раз за каждый ранг. '+(ADM().ranksDef?'Сейчас стоят стандартные ранги.':'Ранги изменены вами.')+'</p><div style="overflow:auto"><table class="admin-table" id="rkEd"><tr><th>#</th><th>Иконка</th><th>Название</th><th>Цвет</th><th>XP (ставок) от</th><th>Награда</th><th>Кэшбэк %</th><th>VIP</th><th></th></tr>'+(ADM().ranks||[]).map((r,i)=>'<tr data-id="'+esc(r.id||'')+'"><td>'+(i+1)+'</td><td><input class="bet-input" style="width:60px" value="'+esc(r.icon)+'" data-k="icon"></td><td><input class="bet-input" style="width:130px" value="'+esc(r.name)+'" data-k="name" maxlength="20"></td><td><input type="color" value="'+esc(r.color)+'" data-k="color"></td><td><input type="number" class="bet-input" style="width:130px" value="'+r.wager+'" data-k="wager" '+(i===0?'readonly':'')+'></td><td><input type="number" class="bet-input" style="width:110px" value="'+r.reward+'" data-k="reward"></td><td><input type="number" step="0.5" min="0" max="50" class="bet-input" style="width:80px" value="'+(r.cashback||0)+'" data-k="cashback"></td><td><input type="checkbox" data-k="vip" '+(r.vip?'checked':'')+'></td><td>'+(i>0&&(ADM().ranks||[]).length>2?'<button class="btn btn-danger" onclick="adminRankDel('+i+')">✕</button>':'')+'</td></tr>').join('')+'</table></div><label style="display:block;margin-top:10px"><div style="font-size:13px;color:var(--muted)">Ссылка на VIP-канал (https://t.me/…) — видна игрокам с рангом, где включён VIP</div><input id="rkVipUrl" class="bet-input" style="width:100%" value="'+esc(ADM().vipUrl||'')+'"></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-ghost" onclick="adminRankAdd()">＋ Ранг</button><button class="btn btn-accent" onclick="adminRankSave()">💾 Сохранить ранги</button><button class="btn btn-ghost" onclick="adminRankReset()">↺ Стандартные</button></div></div>'
+  +'<div class="admin-card" style="grid-column:1/-1"><h3>🏅 Ранги</h3><p style="color:var(--muted);font-size:13px">Ранг зависит от суммы всех ставок игрока. Награда выдаётся один раз за каждый ранг. '+(ADM().ranksDef?'Сейчас стоят стандартные ранги.':'Ранги изменены вами.')+'</p><div style="overflow:auto"><table class="admin-table" id="rkEd"><tr><th>#</th><th>Иконка</th><th>Название</th><th>Цвет</th><th>XP (ставок) от</th><th>Награда</th><th>Кэшбэк %</th><th>VIP</th><th></th></tr>'+(ADM().ranks||[]).map((r,i)=>'<tr data-id="'+esc(r.id||'')+'" data-img="'+esc(r.imgId||'')+'"><td>'+(i+1)+'</td><td style="white-space:nowrap"><input class="bet-input" style="width:54px" value="'+esc(r.icon)+'" data-k="icon"> <label class="btn btn-ghost" style="padding:6px 9px;cursor:pointer" title="Загрузить картинку вместо смайлика">'+(r.img?'<img src="'+SERVER_URL+esc(r.img)+'" style="height:22px;vertical-align:middle">':'🖼')+'<input type="file" accept="image/*" hidden onchange="adminRankImg(this,'+i+')"></label>'+(r.img?' <button class="btn btn-ghost" style="padding:6px 8px" onclick="adminRankImgDel('+i+')">✕</button>':'')+'</td><td><input class="bet-input" style="width:130px" value="'+esc(r.name)+'" data-k="name" maxlength="20"></td><td><input type="color" value="'+esc(r.color)+'" data-k="color"></td><td><input type="number" class="bet-input" style="width:130px" value="'+r.wager+'" data-k="wager" '+(i===0?'readonly':'')+'></td><td><input type="number" class="bet-input" style="width:110px" value="'+r.reward+'" data-k="reward"></td><td><input type="number" step="0.5" min="0" max="50" class="bet-input" style="width:80px" value="'+(r.cashback||0)+'" data-k="cashback"></td><td><input type="checkbox" data-k="vip" '+(r.vip?'checked':'')+'></td><td>'+(i>0&&(ADM().ranks||[]).length>2?'<button class="btn btn-danger" onclick="adminRankDel('+i+')">✕</button>':'')+'</td></tr>').join('')+'</table></div><label style="display:block;margin-top:10px"><div style="font-size:13px;color:var(--muted)">Ссылка на VIP-канал (https://t.me/…) — видна игрокам с рангом, где включён VIP</div><input id="rkVipUrl" class="bet-input" style="width:100%" value="'+esc(ADM().vipUrl||'')+'"></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-ghost" onclick="adminRankAdd()">＋ Ранг</button><button class="btn btn-accent" onclick="adminRankSave()">💾 Сохранить ранги</button><button class="btn btn-ghost" onclick="adminRankReset()">↺ Стандартные</button></div></div>'
   +'<div class="admin-card" style="grid-column:1/-1"><h3>🕵️ Подозрительные игроки</h3><p style="color:var(--muted);font-size:13px">Только подсказки для проверки: у кого много выиграно или RTP выше нормы. Ставок от 500.</p>'
   +'<h4>Самый большой профит</h4>'+adminSuspTable(s&&s.byProfit)
   +'<h4>Высокий возврат (≥10 раундов)</h4>'+adminSuspTable(s&&s.byRatio)
   +'<h4>Профит без единого депозита</h4>'+adminSuspTable(s&&s.noDeposit)+'</div></div>';
 }
 
-function adminRankRead(){return Array.from(document.querySelectorAll('#rkEd tr')).slice(1).map(tr=>{const g=k=>tr.querySelector('[data-k="'+k+'"]').value;return {id:tr.getAttribute('data-id')||'',icon:g('icon'),name:g('name'),color:g('color'),wager:g('wager'),reward:g('reward'),cashback:g('cashback'),vip:tr.querySelector('[data-k="vip"]').checked};});}
+function adminRankRead(){return Array.from(document.querySelectorAll('#rkEd tr')).slice(1).map(tr=>{const g=k=>tr.querySelector('[data-k="'+k+'"]').value;return {id:tr.getAttribute('data-id')||'',img:tr.getAttribute('data-img')||'',icon:g('icon'),name:g('name'),color:g('color'),wager:g('wager'),reward:g('reward'),cashback:g('cashback'),vip:tr.querySelector('[data-k="vip"]').checked};});}
 function adminRankAdd(){const L=adminRankRead();const last=L[L.length-1]||{wager:0};L.push({icon:'⭐',name:'Новый',color:'#a78bfa',wager:Number(last.wager)*2+1000,reward:0,cashback:0,vip:false});ADM().ranks=L;preserveScroll(()=>render(false));}
 function adminRankDel(i){const L=adminRankRead();L.splice(i,1);ADM().ranks=L;preserveScroll(()=>render(false));}
-async function adminRankSave(){try{const d=await api('/api/admin/ranks',{ranks:adminRankRead(),vipUrl:(document.getElementById('rkVipUrl')||{}).value||''});ADM().ranks=d.ranks;state.admin.rkList=null;ADM().ranksDef=d.isDefault;toast('Ранги сохранены','ok');preserveScroll(()=>render(false));}catch(e){toast(esc(e.message),'err');}}
-function adminRankReset(){showConfirm('Вернуть стандартные ранги?',async()=>{try{const d=await api('/api/admin/ranks',{reset:true});ADM().ranks=d.ranks;ADM().ranksDef=true;toast('Готово','ok');render(false);}catch(e){toast(esc(e.message),'err');}});}
+async function adminRankSave(){try{const d=await api('/api/admin/ranks',{ranks:adminRankRead(),vipUrl:(document.getElementById('rkVipUrl')||{}).value||''});ADM().ranks=d.ranks.map(rkMap);state.admin.rkList=null;ADM().ranksDef=d.isDefault;toast('Ранги сохранены','ok');preserveScroll(()=>render(false));}catch(e){toast(esc(e.message),'err');}}
+function adminRankReset(){showConfirm('Вернуть стандартные ранги?',async()=>{try{const d=await api('/api/admin/ranks',{reset:true});ADM().ranks=d.ranks.map(rkMap);ADM().ranksDef=true;toast('Готово','ok');render(false);}catch(e){toast(esc(e.message),'err');}});}
+
+async function adminRankImg(inp,i){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  try{
+    const url=URL.createObjectURL(f),im=new Image();im.src=url;await im.decode();
+    const k=Math.min(1,256/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));
+    cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+    let data=cv.toDataURL('image/webp',.85);if(!data.startsWith('data:image/webp'))data=cv.toDataURL('image/png');
+    const d=await api('/api/admin/image',{data});
+    const L=adminRankRead();ADM().ranks=L.map((r,j)=>{const id=j===i?d.id:r.img;return {...r,imgId:id,img:id?'/api/img/'+id.slice(4):''};});toast('Картинка загружена. Нажмите «Сохранить ранги»','ok');preserveScroll(()=>render(false));
+  }catch(e){toast(esc(e.message||'Не удалось загрузить'),'err');}
+  inp.value='';
+}
+function adminRankImgDel(i){const L=adminRankRead();ADM().ranks=L.map((r,j)=>{const id=j===i?'':r.img;return {...r,imgId:id,img:id?'/api/img/'+id.slice(4):''};});preserveScroll(()=>render(false));}
+const rkMap=r=>({...r,imgId:r.img||'',img:r.img?'/api/img/'+r.img.slice(4):''});
 async function adminLoadSched(){
   try{ADM().sched=(await api('/api/admin/sched')).list;if(!ADM().itemList)ADM().itemList=(await api('/api/admin/itemlist')).items;}catch(e){ADM().sched=ADM().sched||[];toast(esc(e.message),'err');}
   if(state.tab==='admin'&&state.adminTab==='sched')preserveScroll(()=>render(false));
@@ -4838,6 +4901,7 @@ function startRoulette(c,results, isAllIn){
     setResBar(bar);
     renderHeader();
     renderLiveStrip(true);updateLiveDrops();
+    try{if(bestItem&&String(bestItem.id).startsWith('coin_'))coinRain(bestItem.price>=1000?70:bestItem.price>=250?45:22);}catch(_){}
     const unitP=isAllIn?paidTotal:(c.isVip&&state.vipMode?c.vipPrice:c.price);
     if(bestItem&&unitP>0&&bestItem.price>=2*unitP)bigWinFx({color:(RARITY[bestItem.rarity]||RARITY.common).color,title:'×'+(bestItem.price/unitP).toFixed(bestItem.price/unitP>=10?0:1),sub:bestItem.name});
   };
@@ -5140,7 +5204,7 @@ function kzResultHtml(){
     const it=m.itemId?itemById(m.itemId):null;
     return '<div class="kz-res"><div class="kz-tag" style="color:'+col+'">'+esc((m.zone||{}).name||'')+' ×'+Number(m.multiplier||0).toFixed(2)+'</div>'+
       (it?'<div class="kz-price">'+coin(18)+' '+fmt(it.price)+'</div><div class="kz-item">'+itemIcon(it,190)+'</div><div class="kz-name"><b>'+esc(it.name)+'</b><span>+ '+fmt(m.coins)+' монет компенсацией</span></div>'
-         :'<div class="kz-item" style="font-size:96px;">🪙</div><div class="kz-name"><b>Приз монетами</b><span>+ '+fmt(m.coins)+' монет</span></div>')+'</div>';
+         :'<div class="kz-item">'+coinImg(110)+'</div><div class="kz-name"><b>Приз монетами</b><span>+ '+fmt(m.coins)+' монет</span></div>')+'</div>';
   }
   const it=u.lastItemId?itemById(u.lastItemId):null;if(!it)return '';
   const win=u.lastResult==='win';
@@ -5343,7 +5407,7 @@ async function mysteryDo(){
       const src=pool.length>=6?pool:ITEMS.filter(i=>!i.id.startsWith('coin_')).slice(0,40);
       const N=40,WIN=33;let cells='';
       for(let k=0;k<N;k++){
-        if(k===WIN){const rit=d.result?itemById(d.result.id):null;cells+='<div class="my-fly-c win">'+(rit?itemIcon(rit,70):'<span style="font-size:52px">🪙</span>')+'</div>';}
+        if(k===WIN){const rit=d.result?itemById(d.result.id):null;cells+='<div class="my-fly-c win">'+(rit?itemIcon(rit,70):coinImg(64))+'</div>';}
         else cells+='<div class="my-fly-c">'+itemIcon(src[Math.floor(Math.random()*src.length)],70)+'</div>';
       }
       const fl=document.createElement('div');fl.id='myFly';fl.className='my-fly';fl.innerHTML='<div class="my-fly-t">'+cells+'</div><i class="my-fly-mark"></i>';w.appendChild(fl);
@@ -5396,9 +5460,9 @@ function mysteryWinShow(d,it){
     const el=document.createElement('div');el.id='myWin';el.style.setProperty('--mc',col);
     el.innerHTML='<div class="myw-card'+(good?' good':'')+'"><div class="myw-zone">'+esc((d.zone||{}).name||'Mystery')+'</div><div class="myw-mult">×'+Number(d.multiplier||0).toFixed(2)+'</div>'+
       (it?'<div class="myw-ico">'+itemIcon(it,110)+'</div><div class="myw-name">'+esc(it.name)+'</div><div class="myw-price">'+coin(18)+' '+fmt(it.price)+'</div>'+(d.coins?'<div class="myw-sub">+ '+fmt(d.coins)+' монет компенсацией</div>':''):
-        '<div class="myw-ico" style="font-size:84px">🪙</div><div class="myw-name">Приз монетами</div><div class="myw-price">+ '+fmt(d.coins)+'</div>')+'</div>';
+        '<div class="myw-ico">'+coinImg(96)+'</div><div class="myw-name">Приз монетами</div><div class="myw-price">+ '+fmt(d.coins)+'</div>')+'</div>';
     el.onclick=()=>{el.classList.add('out');setTimeout(()=>el.remove(),250);};
-    document.body.appendChild(el);
+    document.body.appendChild(el);try{if(!it&&d.coins>0)coinRain(60);}catch(_){}
     __myWinT=setTimeout(()=>{if(el.isConnected){el.classList.add('out');setTimeout(()=>el.remove(),350);}},3800);
   }catch(e){console.error(e);}
 }
@@ -5478,7 +5542,8 @@ function renderUpgrade(){
     return `<circle cx="160" cy="160" r="${R}" class="upg-dial-progress" stroke-dasharray="${Math.max(0,len-1.5).toFixed(2)} ${(C-len+1.5).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 160 160)" style="stroke:${MYSTERY_COLORS[z.id]};transition:none"/>`;}).join('');
   const legendHtml='<div style="width:100%;padding:8px 4px;">'+F.MYSTERY_ZONES.map(z=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;font-size:13px;"><span style="width:10px;height:10px;border-radius:50%;background:${MYSTERY_COLORS[z.id]};flex:none;"></span><b style="color:#fff;flex:1;">${esc(z.name)}</b><span style="color:var(--muted);">${(z.p*100).toFixed(1)}%</span><span style="color:${MYSTERY_COLORS[z.id]};font-weight:800;min-width:92px;text-align:right;">×${z.lo.toFixed(2)}–${z.hi.toFixed(2)}</span></div>`).join('')+'<div style="color:var(--muted);font-size:11px;padding:8px;line-height:1.5;">Приз = ставка × множитель: предмет + остаток монетами. Среднее ×0.90. Чтобы вернуться к обычному апгрейду, выберите цель, x2/x5/x10 или %.</div></div>';
   const selItems=state.upgrade.froms.map(u=>{const inv=state.inventory.find(x=>x.uid===u);return inv?{uid:u,item:itemById(inv.itemId)}:null;}).filter(Boolean);
-  const selLeftHtml=selItems.map(it=>`<div class="upg-item-card" style="cursor:default;--rc:${rc(it.item)}"><div class="upg-item-img">${itemIcon(it.item,70)}</div><div class="upg-item-name">${esc(it.item.name)}</div><div class="upg-item-price">${coin(12)} ${fmt(it.item.price)}</div></div>`).join('');
+  const jn=state.upgrade.justAdded,isNew=u=>jn&&jn.uid===u&&Date.now()-jn.t<700;
+  const selLeftHtml=selItems.length===1?(it=>`<div class="upg-solo${isNew(it.uid)?' pop-new':''}" style="--rc:${rc(it.item)}"><div class="upg-solo-glow"></div><div class="upg-solo-img">${itemIcon(it.item,138)}</div><div class="upg-solo-name">${esc(it.item.name)}</div><div class="upg-solo-price">${coin(14)} ${fmt(it.item.price)}</div></div>`)(selItems[0]):selItems.map(it=>`<div class="upg-item-card${isNew(it.uid)?' pop-new':''}" style="cursor:default;--rc:${rc(it.item)}"><div class="upg-item-img">${itemIcon(it.item,70)}</div><div class="upg-item-name">${esc(it.item.name)}</div><div class="upg-item-price">${coin(12)} ${fmt(it.item.price)}</div></div>`).join('');
   const selRightHtml=ti?`<div class="upg-target-glow"></div><div class="upg-item-card" style="cursor:default;background:transparent;border:none;z-index:2;width:100%;"><div class="upg-item-img" style="height:160px;margin-bottom:20px;filter:drop-shadow(0 0 30px rgba(251,191,36,0.3));">${itemIcon(ti,150)}</div><div style="font-size:18px;font-weight:900;color:#fff;text-shadow:0 2px 5px #000;">${esc(ti.name)}</div><div style="font-size:16px;font-weight:900;color:var(--gold);margin-top:8px;display:flex;justify-content:center;align-items:center;gap:6px;">${coin(16)} ${fmt(ti.price)}</div></div>`:'';
   const canM=totalVal>0&&!state.upgrade.animating;
   const multX=upgMultList().map(m=>`<button class="upg-x${(state.upgrade.sel&&state.upgrade.sel.k==='x'&&state.upgrade.sel.v===m)?' on':''}" ${!canM?'disabled':''} onclick="upgMult(${m})"><b>x${m}</b><small>${Math.round(100/m)}%</small></button>`).join('');
@@ -5560,13 +5625,13 @@ function renderUpgrade(){
             Fair
           </button>
         </div>
-        ${my?'':`<div class="upg-jp-legend">${jackpotLegend(jp,!!ti)}</div>`}
+        
         <div class="upg-dial-wrapper${state.upgrade.jpOn&&!state.upgrade.animating?' jp-on':''}${!state.upgrade.animating&&lrr==='lose'?' lose':!state.upgrade.animating&&(lrr==='win'||lrr==='mystery'&&((state.upgrade.lastMystery||{}).multiplier||0)>=1)?' won':''}">
           ${my?'':`<div class="upg-jp-fx" id="upgJpFx" style="${jp>0?'':'display:none'}"><div class="upg-jp-glow"></div><div class="upg-jp-rays"></div><div class="upg-jp-rays r2"></div><div class="upg-jp-box">?</div></div>`}
           <svg class="upg-dial-svg" viewBox="0 0 320 320">
             <defs><radialGradient id="upgWheelCore" cx="48%" cy="38%" r="72%"><stop offset="0%" stop-color="#17243a"/><stop offset="62%" stop-color="#0b1424"/><stop offset="100%" stop-color="#060b14"/></radialGradient></defs>
             <circle cx="160" cy="160" r="${R}" class="upg-dial-bg"/>
-            ${my?zoneArcs:`<circle id="upgDialCircle" cx="160" cy="160" r="${R}" class="upg-dial-progress" stroke-dasharray="${(state.upgrade._fromLen!=null&&!state.upgrade.animating?state.upgrade._fromLen:winLen).toFixed(2)} ${C.toFixed(2)}" data-to="${winLen.toFixed(2)}" data-c="${C.toFixed(2)}" style="stroke:var(--accent);transform:rotate(${(90-((state.upgrade._fromLen!=null&&!state.upgrade.animating?state.upgrade._fromLen:winLen)/C*100)*1.8).toFixed(2)}deg);transform-origin:160px 160px;transition:stroke-dasharray .3s ease,transform .3s ease"/><circle id="upgJackpotArc" cx="160" cy="160" r="${R}" class="upg-dial-progress upg-jp-arc" stroke-dasharray="${(C*jp).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-(winLen-C*jp)/2).toFixed(2)}" style="transform:rotate(${(90-ch*1.8).toFixed(2)}deg);transform-origin:160px 160px;transition:stroke-dasharray .3s ease,transform .3s ease;stroke:#ffd45c;filter:drop-shadow(0 0 7px #ffc94a) drop-shadow(0 0 16px #ff9d00);${jp>0?'':'display:none'}"/>`}
+            ${my?zoneArcs:`<circle id="upgDialCircle" cx="160" cy="160" r="${R}" class="upg-dial-progress" stroke-dasharray="${(state.upgrade._fromLen!=null&&!state.upgrade.animating?state.upgrade._fromLen:winLen).toFixed(2)} ${C.toFixed(2)}" data-to="${winLen.toFixed(2)}" data-c="${C.toFixed(2)}" style="stroke:var(--accent);transform:rotate(${(90-((state.upgrade._fromLen!=null&&!state.upgrade.animating?state.upgrade._fromLen:winLen)/C*100)*1.8).toFixed(2)}deg);transform-origin:160px 160px;transition:stroke-dasharray .3s ease,transform .3s ease"/><circle id="upgJackpotArc" cx="160" cy="160" r="${R}" class="upg-dial-progress upg-jp-arc" stroke-dasharray="${(C*jp).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-(winLen-C*jp)/2).toFixed(2)}" style="transform:rotate(${(90-ch*1.8).toFixed(2)}deg);transform-origin:160px 160px;transition:stroke-dasharray .3s ease,transform .3s ease;stroke:#1d4ed8;filter:drop-shadow(0 0 7px #3b82f6) drop-shadow(0 0 16px #2563eb);${jp>0?'':'display:none'}"/>`}
             ${ticks}
             <circle cx="160" cy="160" r="110" fill="#0a0e17" stroke="#1e293b" stroke-width="1"/>
           </svg>
@@ -5628,8 +5693,8 @@ function upgToggle(u){
     const l=state.upgrade.froms;
     const i=l.indexOf(u);
     if(i>=0)l.splice(i,1);
-    else if(state.upgrade.mystery){l.length=0;l.push(u);state.upgrade.sheet=null;}
-    else{if(l.length>=MAX_UPG){toast(`Максимум ${MAX_UPG} предметов`,'err');return;}l.push(u);}
+    else if(state.upgrade.mystery){l.length=0;l.push(u);state.upgrade.sheet=null;state.upgrade.justAdded={uid:u,t:Date.now()};}
+    else{if(l.length>=MAX_UPG){toast(`Максимум ${MAX_UPG} предметов`,'err');return;}l.push(u);state.upgrade.justAdded={uid:u,t:Date.now()};}
     if(!l.length)state.upgrade.balanceAmount=0;
     state.upgrade.target=null;upgReapply();
     preserveScroll(() => render(false));
