@@ -1403,6 +1403,40 @@ html.lite .myw-card{animation:none;box-shadow:none}
   .pm-inv{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
 }
 @media(max-width:360px){.pf-tabs button{font-size:11.5px;padding:9px 2px}.pf-quick .btn{font-size:12px}}
+
+.rk-box{margin-bottom:26px}
+.rk-cur{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:22px;border:1px solid color-mix(in srgb,var(--rc) 50%,transparent);background:radial-gradient(circle at 12% 30%,color-mix(in srgb,var(--rc) 22%,transparent),rgba(12,18,34,.9) 60%);margin-bottom:14px}
+.rk-cur-ico{font-size:52px;filter:drop-shadow(0 0 14px var(--rc));flex:0 0 auto}
+.rk-cur-info{flex:1;min-width:0}.rk-cur-info small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}.rk-cur-info b{font-size:24px;color:var(--rc)}
+.rk-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 6px}.rk-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--rc),#fff8);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.rk-sub{font-size:12.5px;color:var(--muted)}
+.rk-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rk-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:14px 8px 12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--rc) 35%,transparent);background:linear-gradient(180deg,rgba(18,26,44,.85),rgba(10,15,28,.92))}
+.rk-card.now{box-shadow:0 0 0 2px var(--rc),0 0 22px color-mix(in srgb,var(--rc) 45%,transparent)}
+.rk-card.lock{opacity:.6}.rk-card.lock .rk-ico{filter:grayscale(.8)}
+.rk-ico{font-size:34px}.rk-card b{color:var(--rc);font-size:15px}.rk-card small{color:var(--muted);font-size:11px}
+.rk-rw{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--gold,#fbbf24);margin-top:4px;font-size:13px}
+.rk-btn{padding:7px 10px;font-size:12px;margin-top:6px;width:100%}.rk-done{font-size:12px;color:#4ade80;margin-top:6px}.rk-lock{margin-top:6px;opacity:.7}
+.rk-badge{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;color:var(--rc);border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);background:color-mix(in srgb,var(--rc) 14%,transparent);letter-spacing:.2px}
+@media(max-width:700px){.rk-cur{padding:12px;gap:12px}.rk-cur-ico{font-size:40px}.rk-cur-info b{font-size:20px}.rk-row{grid-template-columns:repeat(2,1fr)}.profile-name-large .rk-badge{margin:4px 0 0;display:table;font-size:11px}}
+
+.bc-lock{position:absolute;left:8px;top:8px;z-index:3;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.7);color:#fbbf24;border:1px solid rgba(251,191,36,.4)}
+.rkp-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:20px;padding:26px 28px;border-radius:26px;border:1px solid color-mix(in srgb,var(--rc) 40%,transparent);background:radial-gradient(circle at 85% 40%,color-mix(in srgb,var(--rc) 30%,transparent),rgba(10,14,28,.95) 62%);margin-bottom:14px}
+.rkp-hero-t{flex:1;min-width:0;z-index:1}.rkp-hero h2{font-size:34px;line-height:1.05;font-weight:900;margin:0 0 8px;color:#fff}.rkp-hero h2 span{color:var(--rc)}
+.rkp-hero p{color:var(--muted);font-size:13.5px;margin:0 0 14px}.rkp-hero-ico{font-size:120px;filter:drop-shadow(0 0 30px var(--rc));opacity:.95;z-index:1}
+.rkp-xp{max-width:460px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}.rkp-xp .btn{margin-top:10px;width:100%}
+.rkp-xp-top{display:flex;gap:8px;align-items:baseline}.rkp-xp-top b{font-size:18px}.rkp-xp-top span{color:var(--muted);font-size:12px}.rkp-xp-top em{margin-left:auto;font-style:normal;font-weight:800;color:var(--rc)}
+.rkp-cb{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-radius:18px;background:linear-gradient(180deg,rgba(18,26,44,.85),rgba(10,15,28,.92));border:1px solid rgba(255,255,255,.07)}
+.rkp-cb small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}.rkp-cb b{font-size:22px;display:flex;align-items:center;gap:6px}.rkp-cb .btn{margin-left:auto}
+.rkp-row{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.rkp-card{padding:16px 12px;gap:6px}.rkp-xpl{font-size:11px;color:var(--muted);align-self:flex-start;display:flex;gap:4px}
+.rkp-two{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin:4px 0}.rkp-two div{padding:6px;border-radius:10px;background:rgba(255,255,255,.04)}.rkp-two small{display:block;font-size:10px;color:var(--muted)}.rkp-two b{color:#fff;font-size:14px}
+.rkp-perks{list-style:none;padding:0;margin:4px 0;width:100%;text-align:left;font-size:12px;display:grid;gap:4px}.rkp-perks li{padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.04)}.rkp-perks li.off{opacity:.45}
+.rkp-ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.rkp-exc{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:16px;border:1px solid color-mix(in srgb,var(--rc) 45%,transparent);background:linear-gradient(180deg,rgba(18,26,44,.85),rgba(10,15,28,.92));text-align:center}
+.rkp-exc.lock{opacity:.55;cursor:default}.rkp-exc.lock .rkp-exi{filter:grayscale(.7)}.rkp-exi{height:80px;display:grid;place-items:center;font-size:44px}.rkp-exi img{max-height:80px;max-width:100%;object-fit:contain}.rkp-exc small{color:var(--rc);font-size:11px}
+.rk-faq{margin-top:28px}.rk-faq details{margin:8px 0;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:0 14px}.rk-faq summary{cursor:pointer;padding:13px 0;font-weight:700}.rk-faq p{color:var(--muted);font-size:13.5px;margin:0 0 13px;line-height:1.5}
+@media(max-width:700px){.rkp-hero{padding:16px;gap:8px;border-radius:20px}.rkp-hero h2{font-size:24px}.rkp-hero-ico{font-size:64px}.rkp-row{grid-template-columns:1fr}.rkp-cb{gap:10px}.rkp-cb .btn{margin:0;width:100%}.rkp-cb b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -2493,11 +2527,12 @@ function setTab(t){
   cancelAnimations();
   state.tab=t;state.currentCase=null;state.openingView=null;
   if(t!=='upgrade') state.upgrade.lastResult = null;
-  if(t==='weekly'){loadWeekly();loadGw();}
+  if(t==='weekly'){loadWeekly();loadGw();loadRanks();}
+  if(t==='profile'||t==='ranks'||t==='cases')loadRanks();
   renderNav();render(true);window.scrollTo({top:0,behavior:'smooth'});
   haptic('light');
 }
-function openCase(id){cancelAnimations();state.currentCase=id;state.caseOpens=1;state.openingView=null;state.tab='cases';renderNav();render(true);window.scrollTo({top:0,behavior:'smooth'});}
+function openCase(id){{const cc=CASES.find(x=>x.id===id),lk=rkLocked(cc);if(lk){toast('🔒 Кейс доступен с ранга «'+lk.name+'»','err');return;}}cancelAnimations();state.currentCase=id;state.caseOpens=1;state.openingView=null;state.tab='cases';renderNav();render(true);window.scrollTo({top:0,behavior:'smooth'});}
 function backToCases(){cancelAnimations();state.currentCase=null;state.caseOpens=1;state.openingView=null;render(true);window.scrollTo({top:0,behavior:'smooth'});}
 
 function pfStatBox(ico,val,lbl,span){return `<div class="stat-box"${span?' style="grid-column:span 2;"':''}><div class="stat-icon">${ico}</div><div><div class="stat-val">${val}</div><div class="stat-lbl">${lbl}</div></div></div>`;}
@@ -2540,7 +2575,7 @@ async function showProfile(pid, itemId, nameHint){
   const st=d.stats||{},best=d.best&&itemById(d.best.itemId),fav=d.fav&&CASES.find(c=>c.id===d.fav.caseId);
   const jd=d.joined?new Date(d.joined).toLocaleDateString('ru-RU'):'—';
   $('#modal').innerHTML=`<div class="modal-head"><div class="modal-title">Профиль игрока</div><button class="modal-close" onclick="closeModal()">✕</button></div>
-  <div class="pm-head"><div class="profile-avatar-large" style="width:64px;height:64px;font-size:26px">${esc((d.name||'?')[0].toUpperCase())}</div><div><div class="pm-name">${esc(d.name)}</div><div class="profile-joined">С нами с ${jd}</div></div></div>
+  <div class="pm-head"><div class="profile-avatar-large" style="width:64px;height:64px;font-size:26px">${esc((d.name||'?')[0].toUpperCase())}</div><div><div class="pm-name">${esc(d.name)}${d.rank?'<span class="rk-badge" style="--rc:'+d.rank.color+'">'+d.rank.icon+' '+esc(d.rank.name)+'</span>':''}</div><div class="profile-joined">С нами с ${jd}</div></div></div>
   <div class="pm-grid">
     <div class="profile-card"><div class="profile-card-title">📊 СТАТИСТИКА</div><div class="profile-stats">${pfStatBox('📦',st.cases||0,'Кейсы')}${pfStatBox('📈',st.upgrades||0,'Апгрейды')}${pfStatBox('🎒',st.items||0,'Предметы')}${pfStatBox('📤',fmt(st.withdrawn||0)+' '+coin(16),'Выведено на сумму',true)}</div></div>
     <div class="profile-card"><div class="profile-card-title">⭐ ЛУЧШИЙ ДРОП</div>${best?`<div class="best-drop-item"><div class="result-ico">${itemIcon(best,80)}</div><div class="name">${esc(best.name)}</div><div class="price">${fmt(best.price)} ${coin(24)}</div></div>`:'<div class="empty-state" style="padding:16px">Пока нет</div>'}
@@ -2942,7 +2977,7 @@ async function loadOdds(){
       const o=d.odds[cc.id]; if(!o||!o.normal) continue;
       const top=o.normal.map(x=>itemById(x.id)).filter(Boolean).sort((a,b)=>b.price-a.price)[0];
       const bd=cc.badge?(typeof cc.badge==='object'?cc.badge:{text:String(cc.badge),cls:'badge-hot'}):undefined;
-      CASES.push({id:cc.id,name:cc.name,icon:cc.icon||'🎁',img:cc.img?(cc.img.charAt(0)==='/'?SERVER_URL+cc.img:cc.img):(top&&top.img)||'',desc:cc.desc||'',price:cc.price,category:cc.category||'standard',custom:true,maxOpens:cc.maxOpens||10,badge:bd,items:o.normal});
+      CASES.push({id:cc.id,name:cc.name,icon:cc.icon||'🎁',img:cc.img?(cc.img.charAt(0)==='/'?SERVER_URL+cc.img:cc.img):(top&&top.img)||'',desc:cc.desc||'',price:cc.price,category:cc.category||'standard',custom:true,minRank:cc.minRank||'',maxOpens:cc.maxOpens||10,badge:bd,items:o.normal});
     }
     if(d.rtp.games)F.setRtp(d.rtp.games);
     if(d.rtp.upgrade!==undefined)F.setUpgrade(d.rtp.upgrade,d.rtp.jackpot);
@@ -3080,6 +3115,76 @@ document.addEventListener('DOMContentLoaded',loadTopDrop);
 
 /* ---------- БОНУСЫ: еженедельные награды ---------- */
 let WK=null;
+
+// ===== Ранги =====
+let RK=null;
+const DEMO_RANKS=[['Новичок','🥚','#9ca3af',0,0,0,false],['Бронза','🥉','#cd7f32',5000,50,1,false],['Серебро','🥈','#cbd5e1',25000,250,2,false],['Золото','🥇','#fbbf24',100000,1000,3,true],['Платина','💠','#67e8f9',300000,3500,4,true],['Алмаз','💎','#60a5fa',1000000,12000,5,true],['Мастер','🔮','#c084fc',3000000,40000,6,true],['Легенда','👑','#f97316',10000000,150000,8,true]].map((r,i)=>({id:'r'+i,name:r[0],icon:r[1],color:r[2],wager:r[3],reward:r[4],cashback:r[5],vip:r[6],excl:[]}));
+let __rkLoading=false;
+async function loadRanks(){
+  if(__rkLoading)return;__rkLoading=true;setTimeout(()=>{__rkLoading=false;},400);
+  if(state.isDemo){const w=state.history.reduce((s,h)=>s+(Number(h.cost||h.price||0)||0),0);const idx=DEMO_RANKS.reduce((a,r,i)=>w>=r.wager?i:a,0);RK={demo:true,wagered:w,idx,vipUrl:'',cashback:{pct:DEMO_RANKS[idx].cashback,avail:0},ranks:DEMO_RANKS.map((r,i)=>({...r,reached:i<=idx,claimed:!(r.reward>0)}))};}
+  else{try{RK=await api('/api/ranks');}catch(e){RK=RK||{err:e.message};}}
+  if(['weekly','profile','ranks','cases'].includes(state.tab)&&!state.currentCase&&!state.openingView)preserveScroll(()=>render(false));
+}
+async function claimRank(id){
+  if(RK&&RK.demo)return toast('В демо-режиме награды за ранги недоступны','err');
+  try{const d=await api('/api/ranks/claim',{id});RK=d;state.balance=Number(d.balance);toast('+'+fmt(d.got)+' монет за ранг','ok');try{sndCash();}catch(_){}updateBalance(state.balance);render(false);}catch(e){toast(esc(e.message),'err');}
+}
+async function claimCashback(){
+  if(RK&&RK.demo)return toast('В демо-режиме кэшбэк недоступен','err');
+  try{const d=await api('/api/ranks/cashback',{});RK=d;state.balance=Number(d.balance);toast('Кэшбэк +'+fmt(d.got)+' монет','ok');try{sndCash();}catch(_){}updateBalance(state.balance);render(false);}catch(e){toast(esc(e.message),'err');}
+}
+function rkLocked(c){
+  if(!c||!c.minRank||!RK||!RK.ranks)return null;
+  const need=RK.ranks.findIndex(r=>r.id===c.minRank);if(need<=0||RK.idx>=need)return null;return RK.ranks[need];
+}
+function rankPerks(r,i){
+  const p=[];
+  if(r.cashback>0)p.push(['✅','Кэшбэк '+r.cashback+'%']);else p.push(['—','Без кэшбэка']);
+  p.push([r.reward>0?'✅':'—','Награда за ранг'+(r.reward>0?': +'+fmt(r.reward):'')]);
+  p.push([(r.excl&&r.excl.length)?'✅':'—','Эксклюзивные кейсы'+(r.excl&&r.excl.length?' ('+r.excl.length+')':'')]);
+  p.push([r.vip?'✅':'—','VIP-канал']);
+  return p;
+}
+function rankFaqHtml(){
+  const q=[['Как повысить ранг?','Ранг растёт от XP — это сумма всех ваших ставок: открытие кейсов, апгрейды и мистери. 1 монета ставки = 1 XP.'],['Что такое кэшбэк?','Процент от вашего чистого проигрыша, который можно забрать монетами. Чем выше ранг, тем больше процент. Если вы в плюсе — кэшбэк не копится.'],['Что такое эксклюзивный кейс?','Кейс, который можно открыть только с определённого ранга. Они отмечены замком, пока ранг не достигнут.'],['Как получить награду за ранг?','Когда достигаете нового ранга, на карточке появляется кнопка «Забрать». Награда выдаётся один раз.'],['Как попасть в VIP-канал?','С ранга, у которого есть пункт «VIP-канал», на этой странице появится кнопка со ссылкой.']];
+  return '<div class="rk-faq"><div class="sec-title">❓ Остались вопросы?</div>'+q.map((x,i)=>'<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>').join('')+'</div>';
+}
+function renderRanksPage(){
+  if(!RK)return '<div class="page-title">🏅 Ранги и привилегии</div><div class="admin-empty">Загрузка…</div>';
+  if(RK.err)return '<div class="page-title">🏅 Ранги</div><div class="empty-state">'+esc(RK.err)+'</div>';
+  const R=RK.ranks,cur=R[RK.idx],nx=R[RK.idx+1];
+  const pct=nx?Math.max(0,Math.min(100,(RK.wagered-cur.wager)/(nx.wager-cur.wager)*100)):100;
+  const hero='<div class="rkp-hero" style="--rc:'+cur.color+'"><div class="rkp-hero-t"><h2>Из мусора<br><span>в бриллианты</span></h2><p>Повышайте ранг — получайте кэшбэк, награды и эксклюзивные кейсы.</p>'
+   +'<div class="rkp-xp"><div class="rkp-xp-top"><b>'+fmt(RK.wagered)+' XP</b><span>'+(nx?'/ '+fmt(nx.wager)+' XP':'макс. ранг')+'</span><em>'+pct.toFixed(0)+'%</em></div><div class="rk-bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>'
+   +'<div class="rk-sub">Ваш ранг: <b style="color:'+cur.color+'">'+cur.icon+' '+esc(cur.name)+'</b>'+(nx?' · до «'+esc(nx.name)+'» ещё '+fmt(Math.max(0,nx.wager-RK.wagered))+' XP':'')+'</div>'
+   +'<button class="btn btn-accent" onclick="setTab(\'cases\')">＋ Получить XP</button></div></div><div class="rkp-hero-ico">'+cur.icon+'</div></div>';
+  const cb=RK.cashback||{pct:0,avail:0};
+  const cbBox='<div class="rkp-cb"><div><small>Кэшбэк вашего ранга</small><b>'+cb.pct+'%</b></div><div><small>Доступно к выводу</small><b>'+fmt(cb.avail)+' '+coin(16)+'</b></div><button class="btn btn-accent" '+(cb.avail>=1?'':'disabled')+' onclick="claimCashback()">Забрать кэшбэк</button></div>'
+    +(RK.vipUrl?'<a class="btn btn-ghost" style="margin-top:10px" href="'+esc(RK.vipUrl)+'" target="_blank" rel="noopener">💎 Перейти в VIP-канал</a>':'');
+  const cards=R.map((r,i)=>'<div class="rk-card rkp-card'+(i===RK.idx?' now':'')+(r.reached?'':' lock')+'" style="--rc:'+r.color+'"><div class="rkp-xpl">'+fmt(r.wager)+' XP</div><div class="rk-ico" style="font-size:46px">'+r.icon+'</div><b style="font-size:17px">'+esc(r.name)+'</b>'
+    +'<div class="rkp-two"><div><small>Бонус за ранг</small><b>'+(r.reward>0?fmt(r.reward):'—')+'</b></div><div><small>Кэшбэк</small><b>'+r.cashback+'%</b></div></div>'
+    +'<ul class="rkp-perks">'+rankPerks(r,i).map(p=>'<li class="'+(p[0]==='✅'?'on':'off')+'">'+p[0]+' '+p[1]+'</li>').join('')+'</ul>'
+    +(r.reward>0?(r.claimed?'<div class="rk-done">✓ награда получена</div>':r.reached?'<button class="btn btn-accent rk-btn" onclick="claimRank(\''+r.id+'\')">Забрать награду</button>':'<div class="rk-lock">🔒 нужно '+fmt(r.wager)+' XP</div>'):'')+'</div>').join('');
+  const ex=R.filter(r=>r.excl&&r.excl.length);
+  const exBox=ex.length?'<div class="sec-title" style="margin-top:26px">🔒 Эксклюзивные кейсы</div><div class="page-sub">Открываются только с нужного ранга.</div><div class="rkp-ex">'+ex.map(r=>r.excl.map(c=>'<div class="rkp-exc'+(r.reached?'':' lock')+'" style="--rc:'+r.color+'" onclick="'+(r.reached?'openCase(\''+c.id+'\')':'')+'"><div class="rkp-exi">'+(c.img?'<img src="'+(c.img.charAt(0)==='/'?SERVER_URL+c.img:c.img)+'" alt="" loading="lazy">':'<span>'+esc(c.icon)+'</span>')+'</div><b>'+esc(c.name)+'</b><small>'+(r.reached?'доступен':'ранг «'+esc(r.name)+'»')+'</small></div>').join('')).join('')+'</div>':'';
+  return '<div class="page-title">🏅 Ранги и привилегии</div>'+hero+cbBox+'<div class="sec-title" style="margin-top:26px">Ранги и привилегии</div><div class="rk-row rkp-row">'+cards+'</div>'+exBox+rankFaqHtml();
+}
+function rankBadge(idx){
+  const R=RK&&RK.ranks;if(!R)return '';const r=R[idx!=null?idx:RK.idx];if(!r)return '';
+  return '<span class="rk-badge" onclick="setTab(\'ranks\')" style="--rc:'+r.color+';cursor:pointer">'+r.icon+' '+esc(r.name)+'</span>';
+}
+function rankSectionHtml(){
+  if(!RK)return '<div class="rk-box"><div class="sec-title">🏅 Ранги</div><div class="admin-empty">Загрузка…</div></div>';
+  if(RK.err)return '';
+  const R=RK.ranks,cur=R[RK.idx],nx=R[RK.idx+1];
+  const pct=nx?Math.max(0,Math.min(100,(RK.wagered-cur.wager)/(nx.wager-cur.wager)*100)):100;
+  const top='<div class="rk-cur" style="--rc:'+cur.color+'"><div class="rk-cur-ico">'+cur.icon+'</div><div class="rk-cur-info"><small>Ваш ранг</small><b>'+esc(cur.name)+'</b><div class="rk-bar"><i style="width:'+pct.toFixed(1)+'%"></i></div><div class="rk-sub">'+(nx?'Поставлено '+fmt(RK.wagered)+' · до «'+esc(nx.name)+'» ещё '+fmt(Math.max(0,nx.wager-RK.wagered)):'Максимальный ранг! Поставлено '+fmt(RK.wagered))+'</div></div></div>';
+  const cards=R.map((r,i)=>'<div class="rk-card'+(i===RK.idx?' now':'')+(r.reached?'':' lock')+'" style="--rc:'+r.color+'"><div class="rk-ico">'+r.icon+'</div><b>'+esc(r.name)+'</b><small>от '+fmt(r.wager)+' ставок</small>'
+    +(r.reward>0?'<div class="rk-rw">+'+fmt(r.reward)+' '+coin(14)+'</div>':'<div class="rk-rw" style="opacity:.5">старт</div>')
+    +(r.reward>0?(r.claimed?'<div class="rk-done">✓ получено</div>':r.reached?'<button class="btn btn-accent rk-btn" onclick="claimRank(\''+r.id+'\')">Забрать</button>':'<div class="rk-lock">🔒</div>'):'')+'</div>').join('');
+  return '<div class="rk-box"><div class="sec-title">🏅 Ранги <button class="btn btn-ghost" style="margin-left:auto;font-size:12px;padding:6px 12px" onclick="setTab(\'ranks\')">Все привилегии →</button></div><div class="page-sub" style="margin-bottom:12px">Ранг растёт от суммы всех ваших ставок (XP). За ранг — награда, кэшбэк и эксклюзивные кейсы.</div>'+top+'<div class="rk-row">'+cards+'</div></div>';
+}
 async function loadWeekly(){
   loadWeekDrop();
   if(state.isDemo){WK={demo:true};if(state.tab==='weekly')render(false);return;}
@@ -3096,7 +3201,7 @@ function freeSectionHtml(){
   const fl=CASES.filter(c=>c.free||c.category==='free');if(!fl.length)return '';
   return '<div class="case-category cat-free" style="--ccr:74,222,128"><div class="sec-title">🆓 Бесплатные кейсы</div><div class="cases-grid">'+fl.map(c=>caseCardHtml(c,'free')).join('')+'</div></div>';
 }
-function renderWeekly(){return '<div class="page-title">🎁 Бонусы</div>'+gwSectionHtml()+freeSectionHtml()+renderWeekly0().replace('<div class="page-title">🎁 Бонусы</div>','').replace('<div class="page-sub">','<div class="sec-title" style="margin-top:26px">📅 Еженедельные награды</div><div class="page-sub">');}
+function renderWeekly(){return '<div class="page-title">🎁 Бонусы</div>'+rankSectionHtml()+gwSectionHtml()+freeSectionHtml()+renderWeekly0().replace('<div class="page-title">🎁 Бонусы</div>','').replace('<div class="page-sub">','<div class="sec-title" style="margin-top:26px">📅 Еженедельные награды</div><div class="page-sub">');}
 function renderWeekly0(){
   const head='<div class="page-title">🎁 Бонусы</div><div class="page-sub">Еженедельные награды: делайте ставки в кейсах, апгрейде и мистери и забирайте монеты. Неделя ставок обновляется в понедельник в 00:00 по Москве.</div>';
   if(!WK)return head+wdHtml()+'<div class="empty-state">Загрузка…</div>';
@@ -3145,8 +3250,9 @@ function catEditStart(id){const c=state.admin.cats.find(x=>x.id===id);if(!c)retu
 function catEditCancel(){state.admin.catEdit={id:'',name:'',emoji:'📦'};renderCcPane();}
 async function catSave(){const e=state.admin.catEdit;try{await api('/api/admin/category',{id:e.id||undefined,name:e.name,emoji:e.emoji});state.admin.catEdit={id:'',name:'',emoji:'📦'};toast('Категория сохранена','ok');await adminLoadCases();loadOdds();}catch(er){toast(esc(er.message),'err');}}
 function catDel(id){showConfirm('Удалить категорию? Её кейсы переедут в «Кейсы».',async()=>{try{await api('/api/admin/category/delete',{id});toast('Удалена','ok');await adminLoadCases();loadOdds();}catch(er){toast(esc(er.message),'err');}});}
-function ccNew(){state.admin.ccEdit={id:'',name:'',desc:'',icon:'🎁',img:'',category:'standard',badge:'',rtp:'',enabled:true,items:[]};renderCcPane();}
-function ccEdit(id){const c=(state.admin.cc||[]).find(x=>x.id===id);if(!c)return;const t=c.items.reduce((a,x)=>a+x.w,0)||1;state.admin.ccEdit={...c,rtp:c.rtp?Math.round(c.rtp*100):'',items:c.items.map(x=>({id:x.id,w:+(x.w/t*100).toFixed(4)}))};renderCcPane();}
+async function ccRkLoad(){if(state.admin.rkList)return;try{state.admin.rkList=(await api('/api/admin/ranks')).ranks;if(state.admin.ccEdit)renderCcPane();}catch(_){}}
+function ccNew(){ccRkLoad();state.admin.ccEdit={id:'',name:'',desc:'',icon:'🎁',img:'',category:'standard',badge:'',rtp:'',enabled:true,items:[]};renderCcPane();}
+function ccEdit(id){ccRkLoad();const c=(state.admin.cc||[]).find(x=>x.id===id);if(!c)return;const t=c.items.reduce((a,x)=>a+x.w,0)||1;state.admin.ccEdit={...c,rtp:c.rtp?Math.round(c.rtp*100):'',items:c.items.map(x=>({id:x.id,w:+(x.w/t*100).toFixed(4)}))};renderCcPane();}
 function ccCancel(){state.admin.ccEdit=null;renderCcPane();}
 function ccField(k,v){if(state.admin.ccEdit)state.admin.ccEdit[k]=v;}
 function ccEqual(items){const n=items.length;items.forEach((x,i)=>{x.w=+(100/n).toFixed(4);});if(n){const rest=100-items.slice(0,-1).reduce((a,x)=>a+x.w,0);items[n-1].w=+rest.toFixed(4);}}
@@ -3170,6 +3276,7 @@ function ccFormHtml(){
     <label>Название<input class="inp" maxlength="40" value="${esc(e.name)}" oninput="ccField('name',this.value)"></label>
     <label>Иконка (эмодзи)<input class="inp" maxlength="4" value="${esc(e.icon)}" oninput="ccField('icon',this.value)"></label>
     <label>Метка (например NEW)<input class="inp" maxlength="10" value="${esc(e.badge)}" oninput="ccField('badge',this.value)"></label>
+    <label>Эксклюзив (с ранга)<select class="inp" onchange="ccField('minRank',this.value)"><option value="">Для всех</option>${(state.admin.rkList||[]).slice(1).map(r=>`<option value="${esc(r.id)}" ${state.admin.ccEdit.minRank===r.id?'selected':''}>${esc(r.icon)} ${esc(r.name)}</option>`).join('')}</select></label>
     <label>Раздел<select class="inp" onchange="ccField('category',this.value)">${[['standard','Кейсы'],['special','Особые'],['newyear','Серийные'],['mutagen','Мутагенные']].concat((state.admin.cats||[]).map(c=>[c.id,c.emoji+' '+c.name])).map(o=>`<option value="${o[0]}" ${e.category===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
     <label>Макс. открытий за раз (1–100)<input class="inp" type="number" min="1" max="100" value="${e.maxOpens||10}" oninput="ccField('maxOpens',this.value)"></label>
     <label>Возврат (RTP), % — от него зависит цена<input class="inp" type="number" min="50" max="99" placeholder="${RTP_PCT}" value="${e.rtp}" oninput="ccField('rtp',this.value);ccLive()"></label>
@@ -3206,7 +3313,7 @@ function renderCcPane(keepScroll){
 }
 async function ccSave(){
   const e=state.admin.ccEdit;if(!e)return;
-  const body={id:e.id||undefined,exact:true,name:e.name,desc:e.desc,icon:e.icon,img:e.img,category:e.category,badge:e.badge,rtp:e.rtp?Number(e.rtp)/100:0,maxOpens:Math.max(1,Math.min(100,Math.floor(Number(e.maxOpens))||10)),enabled:e.enabled,items:e.items};
+  const body={id:e.id||undefined,exact:true,name:e.name,desc:e.desc,icon:e.icon,img:e.img,category:e.category,badge:e.badge,minRank:e.minRank||'',rtp:e.rtp?Number(e.rtp)/100:0,maxOpens:Math.max(1,Math.min(100,Math.floor(Number(e.maxOpens))||10)),enabled:e.enabled,items:e.items};
   try{const d=await api('/api/admin/case',body);toast('Кейс сохранён · цена '+fmt(d.case.price),'ok');state.admin.ccEdit=null;await adminLoadCases();loadOdds();}catch(er){toast(esc(er.message),'err');}
 }
 function ccDel(id){showConfirm('Удалить кейс?',async()=>{try{await api('/api/admin/case/delete',{id});toast('Удалён','ok');await adminLoadCases();loadOdds();}catch(er){toast(esc(er.message),'err');}});}
@@ -3615,7 +3722,7 @@ const ADM=()=>state.admin;
 
 // ===== ⚙️ Параметры / 📅 Планировщик =====
 async function adminLoadParams(){
-  try{const [p,b,s]=await Promise.all([api('/api/admin/params'),api('/api/admin/banned'),api('/api/admin/suspicious')]);ADM().params=p.cfg;ADM().banned=b.list;ADM().susp=s;}catch(e){toast(esc(e.message),'err');ADM().params=ADM().params||{};ADM().banned=ADM().banned||[];ADM().susp=ADM().susp||{};}
+  try{const [p,b,s,rk]=await Promise.all([api('/api/admin/params'),api('/api/admin/banned'),api('/api/admin/suspicious'),api('/api/admin/ranks')]);ADM().params=p.cfg;ADM().banned=b.list;ADM().susp=s;ADM().ranks=rk.ranks;ADM().ranksDef=rk.isDefault;ADM().vipUrl=rk.vipUrl||'';}catch(e){toast(esc(e.message),'err');ADM().params=ADM().params||{};ADM().banned=ADM().banned||[];ADM().susp=ADM().susp||{};}
   if(state.tab==='admin'&&state.adminTab==='params')preserveScroll(()=>render(false));
 }
 async function adminSaveParams(){
@@ -3640,11 +3747,18 @@ function adminParamsHtml(){
   +fld('prBeta','Максимум одной бета-выдачи',p.betaMaxGrant,'Лимит монет за один раз в бета-режиме')
   +'<button class="btn btn-accent" onclick="adminSaveParams()">💾 Сохранить</button></div>'
   +'<div class="admin-card"><h3>🚫 Забаненные ('+(bn||[]).length+')</h3>'+((bn||[]).length?(bn).map(u=>'<div class="adm-row" style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div><b>'+esc(u.name)+'</b> <small>'+esc(u.id)+'</small><br><small style="color:var(--muted)">'+(u.reason?esc(u.reason)+' · ':'')+(u.until?'до '+new Date(u.until).toLocaleString('ru-RU'):'навсегда')+'</small></div><button class="btn btn-primary" onclick=\'adminUnbanId('+jq(u.id)+')\'>✅ Разбан</button></div>').join(''):'<div class="admin-empty">Никто не забанен</div>')+'</div>'
+  +'<div class="admin-card" style="grid-column:1/-1"><h3>🏅 Ранги</h3><p style="color:var(--muted);font-size:13px">Ранг зависит от суммы всех ставок игрока. Награда выдаётся один раз за каждый ранг. '+(ADM().ranksDef?'Сейчас стоят стандартные ранги.':'Ранги изменены вами.')+'</p><div style="overflow:auto"><table class="admin-table" id="rkEd"><tr><th>#</th><th>Иконка</th><th>Название</th><th>Цвет</th><th>XP (ставок) от</th><th>Награда</th><th>Кэшбэк %</th><th>VIP</th><th></th></tr>'+(ADM().ranks||[]).map((r,i)=>'<tr data-id="'+esc(r.id||'')+'"><td>'+(i+1)+'</td><td><input class="bet-input" style="width:60px" value="'+esc(r.icon)+'" data-k="icon"></td><td><input class="bet-input" style="width:130px" value="'+esc(r.name)+'" data-k="name" maxlength="20"></td><td><input type="color" value="'+esc(r.color)+'" data-k="color"></td><td><input type="number" class="bet-input" style="width:130px" value="'+r.wager+'" data-k="wager" '+(i===0?'readonly':'')+'></td><td><input type="number" class="bet-input" style="width:110px" value="'+r.reward+'" data-k="reward"></td><td><input type="number" step="0.5" min="0" max="50" class="bet-input" style="width:80px" value="'+(r.cashback||0)+'" data-k="cashback"></td><td><input type="checkbox" data-k="vip" '+(r.vip?'checked':'')+'></td><td>'+(i>0&&(ADM().ranks||[]).length>2?'<button class="btn btn-danger" onclick="adminRankDel('+i+')">✕</button>':'')+'</td></tr>').join('')+'</table></div><label style="display:block;margin-top:10px"><div style="font-size:13px;color:var(--muted)">Ссылка на VIP-канал (https://t.me/…) — видна игрокам с рангом, где включён VIP</div><input id="rkVipUrl" class="bet-input" style="width:100%" value="'+esc(ADM().vipUrl||'')+'"></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-ghost" onclick="adminRankAdd()">＋ Ранг</button><button class="btn btn-accent" onclick="adminRankSave()">💾 Сохранить ранги</button><button class="btn btn-ghost" onclick="adminRankReset()">↺ Стандартные</button></div></div>'
   +'<div class="admin-card" style="grid-column:1/-1"><h3>🕵️ Подозрительные игроки</h3><p style="color:var(--muted);font-size:13px">Только подсказки для проверки: у кого много выиграно или RTP выше нормы. Ставок от 500.</p>'
   +'<h4>Самый большой профит</h4>'+adminSuspTable(s&&s.byProfit)
   +'<h4>Высокий возврат (≥10 раундов)</h4>'+adminSuspTable(s&&s.byRatio)
   +'<h4>Профит без единого депозита</h4>'+adminSuspTable(s&&s.noDeposit)+'</div></div>';
 }
+
+function adminRankRead(){return Array.from(document.querySelectorAll('#rkEd tr')).slice(1).map(tr=>{const g=k=>tr.querySelector('[data-k="'+k+'"]').value;return {id:tr.getAttribute('data-id')||'',icon:g('icon'),name:g('name'),color:g('color'),wager:g('wager'),reward:g('reward'),cashback:g('cashback'),vip:tr.querySelector('[data-k="vip"]').checked};});}
+function adminRankAdd(){const L=adminRankRead();const last=L[L.length-1]||{wager:0};L.push({icon:'⭐',name:'Новый',color:'#a78bfa',wager:Number(last.wager)*2+1000,reward:0,cashback:0,vip:false});ADM().ranks=L;preserveScroll(()=>render(false));}
+function adminRankDel(i){const L=adminRankRead();L.splice(i,1);ADM().ranks=L;preserveScroll(()=>render(false));}
+async function adminRankSave(){try{const d=await api('/api/admin/ranks',{ranks:adminRankRead(),vipUrl:(document.getElementById('rkVipUrl')||{}).value||''});ADM().ranks=d.ranks;state.admin.rkList=null;ADM().ranksDef=d.isDefault;toast('Ранги сохранены','ok');preserveScroll(()=>render(false));}catch(e){toast(esc(e.message),'err');}}
+function adminRankReset(){showConfirm('Вернуть стандартные ранги?',async()=>{try{const d=await api('/api/admin/ranks',{reset:true});ADM().ranks=d.ranks;ADM().ranksDef=true;toast('Готово','ok');render(false);}catch(e){toast(esc(e.message),'err');}});}
 async function adminLoadSched(){
   try{ADM().sched=(await api('/api/admin/sched')).list;if(!ADM().itemList)ADM().itemList=(await api('/api/admin/itemlist')).items;}catch(e){ADM().sched=ADM().sched||[];toast(esc(e.message),'err');}
   if(state.tab==='admin'&&state.adminTab==='sched')preserveScroll(()=>render(false));
@@ -4049,7 +4163,7 @@ function renderProfile(){
     <div class="profile-avatar-large">${avatarImg}</div>
     <div>
       <div class="profile-name-large">
-        ${esc(state.user.name)} 
+        ${esc(state.user.name)} ${rankBadge()}
       </div>
       <div class="profile-joined">${state.user.username?'@'+esc(state.user.username)+' · ':''}Telegram ID: <b style="color:#fff;">${esc(state.user.id)}</b> · С нами с ${esc(state.user.joined||'—')}</div>
     </div>
@@ -4298,6 +4412,7 @@ function render(fresh){
   try {
     if(state.tab==='cases')setContent(el,renderCases(),fresh);
     else if(state.tab==='weekly')setContent(el,renderWeekly(),fresh);
+    else if(state.tab==='ranks')setContent(el,renderRanksPage(),fresh);
   else if(state.tab==='help')setContent(el,renderHelp(),fresh);
     else if(state.tab==='fuse')setContent(el,renderFuse(),fresh);
     else if(state.tab==='upgrade'||state.tab==='mystery'){if(!state.upgrade.animating&&!state.upgrade.busy)upgSetMode(state.tab==='mystery',true);el.innerHTML=renderUpgrade();upgPostRender();}
@@ -4367,7 +4482,7 @@ function caseCardHtml(c,cat){
       const sub=c.isAllIn?'весь баланс':(mx?`до ${fmt(mx)}`:'');
       const priceStr=c.isAllIn?`${coin(18)} ${fmt(state.balance)}`:c.free?(freeLeft(c)>0?`<span data-free="${c.id}">⏳ ${freeFmt(freeLeft(c))}</span>`:freeBlock(c)?'🔒 Закрыт':'🆓 Бесплатно'):`${coin(18)} ${fmt(c.price)}`;
       const bc=c.isAllIn?'#f87171':(barCol[cat]||'#58a6ff');
-      return `<div class="bc-card${c.isAllIn?' allin':''}" data-name="${esc(c.name).toLowerCase()}" style="--bar:${bc}" onclick="openCase('${c.id}')"><div class="bc-bar"></div>${c.badge?`<div class="bc-badge">${esc(c.badge.text)}</div>`:''}<div class="bc-img">${imgHtml}</div><div class="bc-name">${esc(c.name)}</div><div class="bc-sub">${sub}</div><div class="bc-price">${priceStr}</div></div>`;
+      return `<div class="bc-card${c.isAllIn?' allin':''}" data-name="${esc(c.name).toLowerCase()}" style="--bar:${bc}" onclick="openCase('${c.id}')"><div class="bc-bar"></div>${rkLocked(c)?`<div class="bc-lock">🔒 ${esc(rkLocked(c).name)}</div>`:''}${c.badge?`<div class="bc-badge">${esc(c.badge.text)}</div>`:''}<div class="bc-img">${imgHtml}</div><div class="bc-name">${esc(c.name)}</div><div class="bc-sub">${sub}</div><div class="bc-price">${priceStr}</div></div>`;
 }
 function renderCases(){
   const categories={free:'🆓 Бесплатные кейсы',newyear:'🎄 Серийные кейсы',standard:'📦 Кейсы',special:'⭐ Особые кейсы',mutagen:'🧬 Мутагенные кейсы'};
