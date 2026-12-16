@@ -746,7 +746,7 @@ body::after{background-image:radial-gradient(2.6px 2.6px at 40px 60px,rgba(255,2
 .btn-ctrl.spd{font-size:16px;min-width:40px}
 .btn-ctrl.spd.on{background:rgba(34,197,94,.2)!important;border-color:#22c55e!important;color:#4ade80!important;box-shadow:0 0 14px rgba(34,197,94,.45)}
 .upg-jp-arc{animation:jpPulse 1.6s ease-in-out infinite}
-.upg-jp-fx{position:absolute;inset:0;z-index:24;pointer-events:none;opacity:0;transition:opacity .8s ease}
+.upg-jp-fx{position:absolute;inset:0;z-index:19;pointer-events:none;opacity:0;transition:opacity .8s ease}
 .upg-dial-wrapper.jp-on .upg-jp-fx{opacity:1}
 .upg-jp-rays{position:absolute;left:50%;top:90%;width:62%;aspect-ratio:1;margin:-31% 0 0 -31%;border-radius:50%;pointer-events:none;z-index:2;
   background:repeating-conic-gradient(from 0deg,rgba(255,214,90,.75) 0 4deg,rgba(255,214,90,0) 4deg 30deg);filter:blur(1.2px);
@@ -1380,6 +1380,29 @@ html.lite .myw-card{animation:none;box-shadow:none}
  #nav.topnav.cmp3 .nav-item .lbl{display:none!important}
  .topbar.cmpb .brand img{height:40px!important}.topbar.cmpb{gap:6px!important;padding:0 12px!important}.topbar.cmpb .top-right{gap:6px}.topbar.cmpb .top-right .btn-gold{padding-left:12px!important;padding-right:12px!important}
 }
+
+/* ===== профиль на телефоне ===== */
+@media(max-width:700px){
+  .profile-header{gap:12px;padding:14px;margin-bottom:14px;border-radius:20px;flex-wrap:wrap}
+  .profile-header .profile-back{width:40px!important;height:40px!important;border-radius:12px!important;flex:0 0 auto}
+  .profile-avatar-large{width:56px;height:56px;font-size:22px;flex:0 0 auto}
+  .profile-header>div:last-child{flex:1 1 0;min-width:0}
+  .profile-name-large{font-size:20px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .profile-joined{font-size:12px;line-height:1.45;word-break:break-word}
+  .pf-quick{padding:12px;gap:8px;margin-bottom:14px;border-radius:16px}
+  .pf-bal b{font-size:20px}
+  .pf-quick .btn{flex:1 1 calc(50% - 4px);padding:11px 8px;font-size:13px;white-space:nowrap}
+  .pf-stats{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+  .pf-stats div{padding:11px 8px;border-radius:14px}
+  .pf-stats b{font-size:19px}
+  .pf-best{padding:12px;gap:12px;margin-bottom:14px;border-radius:16px}
+  .pf-best b{font-size:16px}
+  .pf-tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;overflow:visible}
+  .pf-tabs button{padding:10px 4px;font-size:12.5px;text-align:center}
+  .pm-head{gap:12px}.pm-name{font-size:20px}
+  .pm-inv{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+}
+@media(max-width:360px){.pf-tabs button{font-size:11.5px;padding:9px 2px}.pf-quick .btn{font-size:12px}}
 </style>
 </head>
 <body>
@@ -1987,10 +2010,16 @@ async function demoApi(path, body) {
 }
 function addHist(list){ if(Array.isArray(list)) list.forEach(h => state.history.push(h)); if(state.history.length>500) state.history=state.history.slice(-500); }
 
+function pfApplyLife(d){
+  if(!d)return;
+  if(d.life)state.life=d.life;
+  if(d.joined&&state.user){state.joinedTs=d.joined;state.user.joined=new Date(d.joined).toLocaleDateString('ru-RU');}
+}
 function applyServerState(d){
   if(d && d.balance != null) state.balance = Number(d.balance);
   if(d && Array.isArray(d.inventory)) state.inventory = d.inventory;
   if(d && d.best) state.best = d.best;
+  pfApplyLife(d);
   updateBalance(state.balance);
 }
 
@@ -2005,6 +2034,7 @@ async function apiSync() {
     if(!(__pendingCase&&!__pendingCase.settled))state.balance = data.balance || 0;
     state.inventory = data.inventory || [];
     if (data.best) state.best = data.best;
+    pfApplyLife(data);
     if (data.hideLive !== undefined) state.settings.hideLive = !!data.hideLive;
     if (data.beta !== undefined) state.beta = !!data.beta;
     if (data.site && JSON.stringify(data.site) !== JSON.stringify(SITE)) applySite(data.site);
@@ -3996,10 +4026,11 @@ function renderAdmin(){
 function setPfTab(t){state.pfTab=t;preserveScroll(()=>render(false));}
 function renderProfile(){
   if(!state.user)return '<div class="empty-state">Сначала войдите</div>';
-  const casesOpened=state.history.filter(h=>h.type==='case').length;
-  const upgradesDone=state.history.filter(h=>h.type==='upgrade_win'||h.type==='upgrade_lose').length;
-  const itemsCount=state.inventory.length;
-  const totalWithdrawn=histWithdrawn(state.history);
+  const LF=state.life||{};
+  const casesOpened=Math.max(LF.cases||0,state.history.filter(h=>h.type==='case').length);
+  const upgradesDone=Math.max(LF.upgrades||0,state.history.filter(h=>h.type==='upgrade_win'||h.type==='upgrade_lose').length);
+  const itemsCount=Math.max(LF.items||0,state.inventory.length);
+  const totalWithdrawn=Math.max(LF.withdrawn||0,histWithdrawn(state.history));
   let bestDropItem=null,maxPrice=0;
   state.history.filter(h=>h.type==='case').forEach(h=>{const it=itemById(h.itemId);if(it&&it.price>maxPrice){maxPrice=it.price;bestDropItem=it;}});
   const caseCounts={};state.history.filter(h=>h.type==='case').forEach(h=>{caseCounts[h.caseId]=(caseCounts[h.caseId]||0)+1;});
