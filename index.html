@@ -1454,7 +1454,8 @@ html.lite .coin-rain img{filter:brightness(1.45)}
 .upg-left-body .upg-item-card{animation:none}
 .upg-left-body .upg-item-card.pop-new{animation:upgIn .6s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes upgIn{0%{opacity:0;translate:0 -34px;scale:.45;rotate:-8deg;filter:brightness(2.2)}55%{opacity:1;filter:brightness(1.4)}100%{opacity:1;translate:0 0;scale:1;rotate:0deg;filter:none}}
-.upg-left-body:has(.upg-solo){display:flex!important;align-items:center;justify-content:center;padding:10px!important}
+@media(min-width:701px){.upg-left-body:has(.upg-solo){display:flex!important;align-items:center;justify-content:center;padding:10px!important}}
+@media(max-width:700px){.upg-left-body:has(.upg-solo),.upg-solo{display:none!important}}
 .upg-solo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;width:100%;height:100%;min-width:0}
 .upg-solo-glow{position:absolute;left:50%;top:44%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 42%,transparent),transparent 68%);pointer-events:none;animation:soloGlow 3.2s ease-in-out infinite}
 .upg-solo-img{position:relative;z-index:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55)) drop-shadow(0 0 18px color-mix(in srgb,var(--rc) 45%,transparent));animation:soloFloat 3.6s ease-in-out infinite}
@@ -1465,27 +1466,101 @@ html.lite .coin-rain img{filter:brightness(1.45)}
 @keyframes soloFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes soloGlow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
 html.lite .upg-solo-img,html.lite .upg-solo-glow{animation:none}
+
+/* ===== Mystery: оформление ===== */
+.upg-layout.is-my{position:relative;isolation:isolate}
+.upg-layout.is-my::before{content:"";position:absolute;inset:-30px -10px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 22%,rgba(168,85,247,.20),transparent 70%),radial-gradient(ellipse 40% 30% at 12% 70%,rgba(59,130,246,.10),transparent 70%),radial-gradient(ellipse 40% 30% at 88% 70%,rgba(232,121,249,.10),transparent 70%)}
+.upg-layout.is-my .upg-panel{border-color:rgba(168,85,247,.22);background:linear-gradient(180deg,rgba(24,18,48,.88),rgba(10,14,28,.92));box-shadow:0 10px 34px rgba(0,0,0,.4),inset 0 0 26px rgba(124,58,237,.10)}
+.upg-layout.is-my .upg-panel-header{color:#e9d5ff;font-weight:900;letter-spacing:.3px;border-bottom:1px solid rgba(168,85,247,.2)}
+.upg-layout.is-my .upg-logo-top{color:#d8b4fe;text-shadow:0 0 14px rgba(168,85,247,.7)}
+.upg-layout.is-my .upg-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed rgba(168,85,247,.35);border-radius:16px;width:100%;height:100%;box-sizing:border-box;color:#c4b5fd!important;font-size:15px!important;font-weight:800;line-height:1.35!important;background:rgba(124,58,237,.06)}
+.upg-layout.is-my .upg-empty small{font-size:12px;font-weight:600;color:#8b7bb8}
+.my-empty-ic{font-size:44px;animation:soloFloat 3s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(168,85,247,.7))}
+.upg-layout.is-my .upg-left-body:has(.upg-empty){padding:12px!important}
+/* зоны */
+.myz{width:100%;display:flex;flex-direction:column;gap:9px;padding:12px 10px;box-sizing:border-box}
+.myz-row{padding:9px 12px 10px;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--zc) 14%,transparent),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--zc) 28%,transparent);transition:transform .2s,border-color .2s}
+.myz-row:hover{transform:translateX(3px);border-color:var(--zc)}
+.myz-top{display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}
+.myz-top b{flex:1;color:#fff}
+.myz-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--zc);box-shadow:0 0 10px var(--zc)}
+.myz-x{font-weight:900;color:var(--zc);text-shadow:0 0 12px color-mix(in srgb,var(--zc) 60%,transparent)}
+.myz-bar{position:relative;margin-top:7px;height:6px;border-radius:99px;background:rgba(255,255,255,.07)}
+.myz-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--zc) 55%,#000),var(--zc));box-shadow:0 0 10px color-mix(in srgb,var(--zc) 60%,transparent)}
+.myz-p{font-size:11px;font-weight:700;color:#94a3b8;min-width:34px;text-align:right}
+.myz-x{min-width:0;text-align:right;font-size:12px}
+.upg-layout.is-my .upg-top-row .slider-container{display:none!important}
+.upg-layout.is-my .upg-left-body{height:auto!important;min-height:300px!important;max-height:none!important;flex:1!important}
+.myz-note{font-size:11px;line-height:1.55;color:#8b94b3;padding:4px 4px 0;text-align:center}
+/* кнопка по центру */
+@media(min-width:701px){.upg-layout.is-my .upg-ctrl-row{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 16px!important;background:radial-gradient(ellipse 70% 120% at 50% 0%,rgba(168,85,247,.16),transparent 70%),rgba(15,23,42,.9);border-color:rgba(168,85,247,.25)}}
+.upg-layout.is-my .upg-do{width:100%;display:flex;justify-content:center}
+.upg-layout.is-my .upg-do .btn-upg-main{width:min(420px,100%);height:62px;font-size:18px;letter-spacing:1.5px;background:linear-gradient(135deg,#6d28d9,#a855f7 55%,#e879f9)!important;box-shadow:0 8px 30px rgba(168,85,247,.45),inset 0 1px 0 rgba(255,255,255,.35);animation:myBtnGlow 2.6s ease-in-out infinite;position:relative;overflow:hidden}
+.upg-layout.is-my .upg-do .btn-upg-main::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:myBtnShine 3.4s ease-in-out infinite}
+.upg-layout.is-my .upg-do .btn-upg-main:disabled{animation:none;box-shadow:none;background:linear-gradient(135deg,#312e4f,#3b3560)!important;color:#8b86b0}
+.upg-layout.is-my .upg-do .btn-upg-main:disabled::after{display:none}
+.upg-layout.is-my .upg-ctrl-right{justify-content:center;flex-wrap:wrap}
+@keyframes myBtnGlow{0%,100%{box-shadow:0 8px 28px rgba(168,85,247,.4),inset 0 1px 0 rgba(255,255,255,.35)}50%{box-shadow:0 10px 42px rgba(232,121,249,.65),inset 0 1px 0 rgba(255,255,255,.35)}}
+@keyframes myBtnShine{0%,55%{left:-80px}100%{left:110%}}
+html.lite .upg-layout.is-my .upg-do .btn-upg-main,html.lite .upg-layout.is-my .upg-do .btn-upg-main::after{animation:none}
+/* заголовок страницы */
+.upg-head:has(+ .is-my) .page-title,.upg-head .page-title:where(:has(~ *)){}
+@media(max-width:700px){
+ .upg-layout.is-my .upg-ctrl-row{padding:12px!important}
+ .upg-layout.is-my .upg-do .btn-upg-main{height:54px;font-size:16px}
+ .myz{padding:10px}
+}
+
+/* ===== экран загрузки ===== */
+#loginScreen{overflow:hidden}
+.lg-aurora{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(ellipse 45% 35% at 30% 30%,rgba(47,129,247,.28),transparent 70%),radial-gradient(ellipse 40% 35% at 72% 68%,rgba(168,85,247,.22),transparent 70%),radial-gradient(ellipse 30% 25% at 60% 20%,rgba(56,189,248,.16),transparent 70%);animation:lgAur 9s ease-in-out infinite alternate}
+@keyframes lgAur{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,2%) scale(1.08)}}
+.lg-coins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lg-coins i{position:absolute;bottom:-60px;background-size:contain;background-repeat:no-repeat;opacity:0;filter:brightness(1.7) drop-shadow(0 0 10px rgba(96,165,250,.9));animation:lgUp var(--du) linear var(--dl) infinite}
+@keyframes lgUp{0%{transform:translateY(0) rotate(var(--r0));opacity:0}12%{opacity:.75}85%{opacity:.6}100%{transform:translateY(-112vh) rotate(var(--r1));opacity:0}}
+.login-card{backdrop-filter:blur(8px);animation:lgIn .6s cubic-bezier(.2,.9,.3,1) both}
+@keyframes lgIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.lg-orbit{position:relative;width:148px;height:148px;margin:0 auto 14px;display:grid;place-items:center}
+.lg-orbit .login-logo{width:96px;height:96px;border-radius:26px}
+.lg-orbit .login-logo img{width:74px;height:74px}
+.lg-orbit .login-logo{margin:0;animation:lgBob 3s ease-in-out infinite;box-shadow:0 10px 40px rgba(47,129,247,.5)}
+@keyframes lgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.lg-ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:#58a6ff;border-right-color:rgba(88,166,255,.35);animation:lgSpin 1.3s linear infinite}
+.lg-ring.r2{inset:8px;border-top-color:transparent;border-bottom-color:#a855f7;border-left-color:rgba(168,85,247,.35);animation-duration:1.9s;animation-direction:reverse}
+@keyframes lgSpin{to{transform:rotate(360deg)}}
+.login-title{background:linear-gradient(90deg,#fff,#93c5fd,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lgShine 3.5s linear infinite}
+@keyframes lgShine{to{background-position:-200% 0}}
+#loginLoading{margin-top:6px}
+.lg-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:0 auto;max-width:260px}
+.lg-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#2f81f7,#58a6ff,#a855f7);box-shadow:0 0 14px rgba(88,166,255,.7);animation:lgBar 1.3s ease-in-out infinite}
+@keyframes lgBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+.lg-tip{margin-top:16px;font-size:13px;line-height:1.5;color:#8b9cc4;min-height:40px;transition:opacity .35s}
+#tgErrorBox{margin-top:6px;border-radius:18px;padding:18px 16px;background:linear-gradient(180deg,rgba(248,113,113,.12),rgba(248,113,113,.05));border:1px solid rgba(248,113,113,.3);text-align:center}
+.lg-err-ic{font-size:34px;line-height:1;margin-bottom:6px;animation:lgBob 2.4s ease-in-out infinite}
+.lg-err-title{font-weight:900;font-size:17px;color:#fca5a5;margin-bottom:6px}
+.lg-err-msg{color:#cbd5e1;font-size:14px;line-height:1.5}
+.lg-err-auto{margin-top:10px;font-size:12px;color:#8b9cc4;min-height:16px}
+@media(prefers-reduced-motion:reduce){.lg-aurora,.lg-coins i,.lg-ring,.lg-bar i,.login-title,.lg-orbit .login-logo{animation:none!important}}
+html.lite .lg-coins{display:none}
 </style>
 </head>
 <body>
 <div id="betaBar">🧪 БЕТА-РЕЖИМ · проект в разработке, возможны ошибки и сбросы данных</div>
 
 <div id="loginScreen" class="show">
+  <div class="lg-aurora"></div><div class="lg-coins" id="lgCoins"></div>
   <div class="login-card">
-    <div class="login-logo"><img src="logo-badge.png" alt="BR" onerror="this.parentElement.textContent='🧠'"></div>
+    <div class="lg-orbit"><span class="lg-ring"></span><span class="lg-ring r2"></span>
+      <div class="login-logo"><img src="logo-badge.png" alt="BR" onerror="this.parentElement.textContent='🧠'"></div></div>
     <div class="login-title">Brainrot Rush</div>
-    <div class="login-sub">Инициализация сессии...</div>
-    <div id="loginLoading" style="display:none;">
-      <div class="spinner"></div>
-      <div style="color:var(--accent); font-size:12px; font-weight:800; margin-top:12px; text-transform:uppercase; letter-spacing:1px;">Подключение...</div>
-    </div>
-    
-    <div id="tgErrorBox" style="display:none; background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.3); border-radius:16px; padding:20px; margin-top:16px; text-align:left;">
-      <div style="color:var(--red); font-weight:900; margin-bottom:10px; font-size:16px;">⚠️ Ошибка подключения</div>
-      <div id="tgErrorMessage" style="color:#cbd5e1; font-size:14px; line-height:1.5;">
-        Не удалось связаться с сервером. Проверьте, запущен ли бэкенд на Bonto.
-      </div>
-      <button class="btn btn-primary" style="margin-top:16px; width:100%;" onclick="location.reload()">Повторить попытку</button>
+    <div class="login-sub" id="loginStatus">Инициализация сессии…</div>
+    <div id="loginLoading"><div class="lg-bar"><i></i></div><div class="lg-tip" id="loginTip"></div></div>
+    <div id="tgErrorBox" style="display:none">
+      <div class="lg-err-ic">📡</div>
+      <div class="lg-err-title">Нет связи с сервером</div>
+      <div id="tgErrorMessage" class="lg-err-msg">Не удалось связаться с сервером.</div>
+      <div class="lg-err-auto" id="lgAuto"></div>
+      <button class="btn btn-primary" style="margin-top:14px;width:100%" onclick="location.reload()">Повторить попытку</button>
     </div>
   </div>
 </div>
@@ -2632,7 +2707,23 @@ async function showProfile(pid, itemId, nameHint){
 
 function closeModal(){ try{$('#modal').classList.remove('dep-wide');}catch(e){}  if(__depositTimerInt){clearInterval(__depositTimerInt); __depositTimerInt=null;} if(__depositPollingInterval){clearInterval(__depositPollingInterval); __depositPollingInterval=null;} $('#overlay').classList.remove('open'); }
 
+// ===== экран загрузки =====
+const LG_TIPS=['💡 Чем больше предметов в апгрейде — тем выше итоговый шанс','🎰 Джекпот в апгрейде: ×1.3…×5 к призу','🎲 В Mystery множитель решает случай — выбери один брейнрот','🏆 Ранги растут от оборота и дают кэшбэк и эксклюзивные кейсы','🛡 Каждый бросок можно проверить в разделе Fair','🎁 Заходи в бонусы — там раздачи и награды'];
+let __lgTip=0,__lgTimer=null;
+function setLoginStatus(t){const e=document.getElementById('loginStatus');if(e)e.textContent=t;}
+function initLoginFx(){
+  try{
+    const c=document.getElementById('lgCoins');
+    if(c&&!c.children.length&&typeof COIN_SRC==='string'){
+      let h='';for(let i=0;i<9;i++){const z=26+Math.round(Math.random()*26);h+='<i style="left:'+(Math.random()*96).toFixed(1)+'%;width:'+Math.round(z*.78)+'px;height:'+z+'px;background-image:url('+COIN_SRC+');--du:'+(9+Math.random()*7).toFixed(1)+'s;--dl:'+(-Math.random()*12).toFixed(1)+'s;--r0:'+Math.round(Math.random()*60-30)+'deg;--r1:'+Math.round(Math.random()*200-100)+'deg"></i>';}
+      c.innerHTML=h;
+    }
+    const tip=document.getElementById('loginTip');
+    if(tip){tip.textContent=LG_TIPS[0];clearInterval(__lgTimer);__lgTimer=setInterval(()=>{const el=document.getElementById('loginTip'),ls=document.getElementById('loginScreen');if(!el||!ls||!ls.classList.contains('show')){clearInterval(__lgTimer);return;}el.style.opacity=0;setTimeout(()=>{__lgTip=(__lgTip+1)%LG_TIPS.length;el.textContent=LG_TIPS[__lgTip];el.style.opacity=1;},350);},3200);}
+  }catch(_){}
+}
 async function initTelegramLogin(){
+  initLoginFx();
   const tg = window.Telegram?.WebApp;
   
   if (!tg || !tg.initData) {
@@ -2654,11 +2745,21 @@ async function initTelegramLogin(){
       document.getElementById('loginLoading').style.display = 'block';
       
       try {
-        const response = await fetch(`${SERVER_URL}/api/auth/telegram`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ initData: initData })
-        });
+        setLoginStatus('Подключаемся к серверу…');
+        let response = null;
+        for (let i = 0; i < 5; i++) { // сервер мог перезапускаться: пробуем ещё несколько раз
+          try {
+            response = await fetch(`${SERVER_URL}/api/auth/telegram`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ initData: initData })
+            });
+            if (response.status < 500) break;
+          } catch (e) { response = null; }
+          if (i < 4) { setLoginStatus('Сервер просыпается… попытка ' + (i + 2) + ' из 5'); await new Promise(r => setTimeout(r, 1800 * (i + 1))); }
+        }
+        if (!response) throw new Error('network');
+        setLoginStatus('Проверяем аккаунт…');
         
         if (response.status === 403) { try { const j = await response.clone().json(); if (j && j.banned) { showBan(j.reason); return; } } catch (e) {} }
         if (!response.ok) throw new Error('Сервер отклонил авторизацию');
@@ -2679,7 +2780,7 @@ async function initTelegramLogin(){
         }
       } catch (error) {
         console.error(error);
-        showLoginError('Ошибка авторизации. Сервер отклонил запрос или недоступен.');
+        showLoginError('Не получилось подключиться. Сервер недоступен или перезапускается.', true);
       }
     } 
     
@@ -2690,11 +2791,13 @@ async function initTelegramLogin(){
   }, 500);
 }
 
-function showLoginError(msg) {
+function showLoginError(msg, auto) {
    document.getElementById('loginLoading').style.display = 'none';
+   setLoginStatus('Что-то пошло не так');
    const errorBox = document.getElementById('tgErrorBox');
    errorBox.style.display = 'block';
    document.getElementById('tgErrorMessage').innerHTML = msg;
+   if (auto) { let n = 12; const au = document.getElementById('lgAuto'); const tick = () => { if (!au || !document.getElementById('loginScreen').classList.contains('show')) return; au.textContent = 'Повторим автоматически через ' + n + ' с'; if (n-- <= 0) { location.reload(); return; } setTimeout(tick, 1000); }; tick(); }
    
    if (!document.getElementById('demoFallbackBtn')) {
      const demoBtn = document.createElement('button');
@@ -3604,7 +3707,7 @@ function adminRefHtml(){
   <div class="admin-card" style="margin-top:16px"><h4>🏅 Топ приглашающих</h4><div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Игрок</th><th>Друзей</th><th>Их пополнения</th><th>Заработал</th></tr></thead><tbody>${d.top.map(x=>`<tr><td><b>${esc(x.name)}</b><br><small style="color:var(--muted)">${esc(x.id)}</small></td><td>${x.n}</td><td>${fmt(x.dep)}</td><td>${fmt(x.earned)}</td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--muted)">Пока никого</td></tr>'}</tbody></table></div></div>
   <div class="admin-card" style="margin-top:16px;color:var(--muted);font-size:13px;line-height:1.6">Ссылка игрока: <code>https://t.me/ИМЯ_БОТА?startapp=ref_ID</code>. Чтобы она открывала игру, в BotFather у бота должно быть настроено Mini App (Main App). Если у приложения есть short name — добавьте переменную <code>APP_SHORT_NAME</code> на сервере. Имя бота подтягивается само (или задайте <code>BOT_USERNAME</code>).</div>`;
 }
-function setAdminTab(t){state.adminTab=t;render(false);if(t==='tools')adminLoadTools();if(t==='dashboard'||t==='economy')adminLoadStats();if(t==='audit')adminLoadAudit();if(t==='queue')adminLoadQueue();if(t==='msg')adminBcStatus();if(t==='cases')adminLoadCases();if(t==='users')adminLoadUsers();if(t==='stats')adminLoadS2();if(t==='codes')adminLoadCodes();if(t==='ref')adminLoadRef();if(t==='site'){state.admin.site=null;}if(t==='gw')adminLoadGw();if(t==='more')adminLoadMore();if(t==='params')adminLoadParams();if(t==='sched')adminLoadSched();}
+function setAdminTab(t){state.adminTab=t;render(false);if(t==='tools')adminLoadTools();if(t==='dashboard'||t==='economy')adminLoadStats();if(t==='audit')adminLoadAudit();if(t==='queue')adminLoadQueue();if(t==='msg')adminBcStatus();if(t==='cases')adminLoadCases();if(t==='users')adminLoadUsers();if(t==='stats')adminLoadS2();if(t==='codes')adminLoadCodes();if(t==='ref')adminLoadRef();if(t==='site'){state.admin.site=null;}if(t==='gw')adminLoadGw();if(t==='more')adminLoadMore();if(t==='params')adminLoadParams();if(t==='sched')adminLoadSched();if(t==='sys')adminLoadSys();}
 state.admin.requests=[];state.admin.pending=0;state.admin.reqFilter='pending';state.admin.bc=null;
 async function adminLoadQueue(){
   try{const d=await api('/api/admin/requests?status='+state.admin.reqFilter);state.admin.requests=d.requests||[];state.admin.pending=d.pending||0;if(state.tab==='admin')render(false);}catch(e){toast(esc(e.message),'err');}
@@ -3768,9 +3871,72 @@ setInterval(()=>{if(!state.isDemo&&!document.hidden)loadGw();},60000);
 /* ===== РОЗЫГРЫШИ и доп. инструменты (админ) ===== */
 const ADM=()=>state.admin;
 
+// ===== 🖥 Система =====
+async function adminLoadSys(){
+  try{ADM().sys=(await api('/api/admin/system')).sys;}catch(e){ADM().sys=null;ADM().sysErr=e.message;}
+  if(state.tab==='admin'&&state.adminTab==='sys')preserveScroll(()=>render(false));
+}
+async function adminBackup(){
+  try{
+    const res=await secureFetch(SERVER_URL+'/api/admin/backup');
+    if(!res.ok)throw new Error('Ошибка '+res.status);
+    const b=await res.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);
+    a.download='brainrot-backup-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);toast('Бэкап скачан','ok');
+  }catch(e){toast(esc(e.message||'Не удалось скачать'),'err');}
+}
+function adminSysHtml(){
+  const S=ADM().sys;
+  if(!S)return '<div class="admin-card"><h3>🖥 Система</h3><div class="admin-empty">'+esc(ADM().sysErr||'Загрузка…')+'</div><button class="btn btn-accent" onclick="adminLoadSys()">Обновить</button></div>';
+  const dur=s=>{s=Math.max(0,Math.round(s));if(s<60)return s+' сек';const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return (d?d+' д ':'')+(h?h+' ч ':'')+m+' мин';};
+  const ago=t=>t?dur((S.now-t)/1000)+' назад':'—';
+  const bad=S.fails>0;
+  const row=(k,v)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="color:#94a3b8">'+k+'</span><b>'+v+'</b></div>';
+  const C=S.counts||{};
+  return '<div class="admin-card"><h3>🖥 Состояние сервера</h3>'
+   +(bad?'<div style="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);border-radius:10px;padding:10px;margin-bottom:10px;font-size:13px">⚠️ Были неудачные сохранения базы: <b>'+S.fails+'</b>. Последняя ошибка ('+ago(S.lastErrAt)+'):<br><code>'+esc(S.lastErr)+'</code></div>':'<div style="background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);border-radius:10px;padding:10px;margin-bottom:10px;font-size:13px">✅ Ошибок сохранения нет</div>')
+   +row('Копия сервера (ID)','<code>'+esc(S.instance)+'</code>')
+   +row('Работает без перезапуска',dur(S.uptimeSec))
+   +row('Хранилище',esc(S.storage)+(S.env?' · '+esc(S.env):''))
+   +row('Версия базы',S.ver)
+   +row('Последнее сохранение',ago(S.lastSaveAt)+(S.lastSaveMs?' ('+S.lastSaveMs+' мс)':''))
+   +row('Сохранений с запуска',S.saves)
+   +row('Размер базы',S.dbKB+' КБ')
+   +row('Память (RSS / heap)',S.rssMB+' / '+S.heapMB+' МБ')
+   +row('Node',esc(S.node))
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-accent" onclick="adminLoadSys()">🔄 Обновить</button><button class="btn" style="background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)" onclick="adminBackup()">💾 Скачать бэкап базы</button></div>'
+   +'<div style="margin-top:10px;font-size:12px;color:#8b94b3;line-height:1.5">Если «Копия сервера» меняется между обновлениями или «Без перезапуска» постоянно маленькое, то сервер перезапускается или запущено несколько копий с одной базой — отсюда потеря последних минут данных. Бэкап не содержит токены сессий.</div></div>'
+   +adminResetHtml()
+   +'<div class="admin-card"><h3>📊 Что в базе</h3>'
+   +row('Игроков',fmt(C.users))+row('Предметов в инвентарях',fmt(C.items))+row('Записей истории',fmt(C.history))+row('Журнал баланса',fmt(C.ledger))+row('Журнал действий',fmt(C.audit))+row('Сессий',fmt(C.sessions))+row('Загруженных картинок',fmt(C.images))+row('Промокодов',fmt(C.codes))+'</div>';
+}
+async function adminResetGo(){
+  const g=id=>document.getElementById(id);
+  const what=['balance','inventory','history','stats','weekly'].filter(k=>g('rs_'+k).checked);
+  const all=g('rsScope').value==='all';
+  if(!what.length){toast('Выбери, что сбросить','err');return;}
+  const body={scope:all?'all':'user',what,balanceTo:g('rsBal').value||0,keepAdmin:g('rsKeep').checked,confirm:g('rsConf').value,userId:g('rsUser').value};
+  if(all&&body.confirm.trim().toUpperCase()!=='СБРОС'){toast('Введи слово СБРОС','err');return;}
+  if(!all&&!body.userId.trim()){toast('Укажи игрока','err');return;}
+  showConfirm((all?'Сбросить ВСЕХ игроков':'Сбросить игрока '+body.userId)+'? ('+what.join(', ')+'). Это нельзя отменить.',async()=>{
+    try{const d=await api('/api/admin/reset',body);toast('Готово: сброшено аккаунтов — '+d.count,'ok');g('rsConf').value='';}catch(e){toast(esc(e.message),'err');}
+  });
+}
+function adminResetHtml(){
+  const cb=(k,t,on)=>'<label style="display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0"><input type="checkbox" id="rs_'+k+'"'+(on?' checked':'')+'> '+t+'</label>';
+  return '<div class="admin-card" style="border-color:rgba(239,68,68,.4)"><h3>☢️ Сброс аккаунтов</h3>'
+   +'<div style="font-size:12px;color:#8b94b3;line-height:1.5;margin-bottom:10px">Обнуляет выбранное у игроков. Отменить нельзя — перед сбросом скачай бэкап выше.</div>'
+   +'<div><select id="rsScope" class="bet-input" style="width:100%" onchange="document.getElementById(\'rsOne\').style.display=this.value===\'all\'?\'none\':\'block\';document.getElementById(\'rsAll\').style.display=this.value===\'all\'?\'block\':\'none\'"><option value="all">Все игроки</option><option value="user">Один игрок</option></select></div>'
+   +'<div id="rsOne" style="display:none;margin-top:8px"><input id="rsUser" class="bet-input" style="width:100%" placeholder="ID или @username игрока"></div>'
+   +'<div style="margin-top:10px">'+cb('balance','Баланс (до значения ниже)',true)+cb('inventory','Предметы в инвентаре',true)+cb('history','История ставок и счётчики профиля',true)+cb('stats','Статистика: оборот, выигрыш, ранги, кэшбэк',true)+cb('weekly','Недельный дроп',false)+'</div>'
+   +'<div style="margin-top:8px"><label style="font-size:13px;color:#94a3b8">Баланс после сброса</label><input id="rsBal" class="bet-input" style="width:100%;margin-top:4px" type="number" min="0" value="0"></div>'
+   +'<label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px"><input type="checkbox" id="rsKeep" checked> Не трогать мой аккаунт (админ)</label>'
+   +'<div id="rsAll" style="margin-top:10px"><input id="rsConf" class="bet-input" style="width:100%" placeholder="Для сброса всех введи: СБРОС"></div>'
+   +'<button class="btn" style="margin-top:12px;background:#dc2626;color:#fff" onclick="adminResetGo()">☢️ Сбросить</button></div>';
+}
 // ===== ⚙️ Параметры / 📅 Планировщик =====
 async function adminLoadParams(){
-  try{const [p,b,s,rk]=await Promise.all([api('/api/admin/params'),api('/api/admin/banned'),api('/api/admin/suspicious'),api('/api/admin/ranks')]);ADM().params=p.cfg;ADM().banned=b.list;ADM().susp=s;ADM().ranks=rk.ranks.map(rkMap);ADM().ranksDef=rk.isDefault;ADM().vipUrl=rk.vipUrl||'';}catch(e){toast(esc(e.message),'err');ADM().params=ADM().params||{};ADM().banned=ADM().banned||[];ADM().susp=ADM().susp||{};}
+  try{const [p,b,s,rk,rt]=await Promise.all([api('/api/admin/params'),api('/api/admin/banned'),api('/api/admin/suspicious'),api('/api/admin/ranks'),api('/api/admin/rtp')]);ADM().rtpc=rt;ADM().params=p.cfg;ADM().banned=b.list;ADM().susp=s;ADM().ranks=rk.ranks.map(rkMap);ADM().ranksDef=rk.isDefault;ADM().vipUrl=rk.vipUrl||'';}catch(e){toast(esc(e.message),'err');ADM().params=ADM().params||{};ADM().banned=ADM().banned||[];ADM().susp=ADM().susp||{};}
   if(state.tab==='admin'&&state.adminTab==='params')preserveScroll(()=>render(false));
 }
 async function adminSaveParams(){
@@ -3783,12 +3949,20 @@ function adminSuspTable(rows,mode){
   if(!rows||!rows.length)return '<div class="admin-empty">Пусто</div>';
   return '<div style="overflow:auto"><table class="admin-table"><tr><th>Игрок</th><th>Ставок</th><th>Выиграл</th><th>Профит</th><th>×</th><th>Депозит</th><th></th></tr>'+rows.map(r=>'<tr><td>'+esc(r.name)+'<br><small>'+esc(r.id)+'</small></td><td>'+fmt(r.wag)+'</td><td>'+fmt(r.won)+'</td><td style="color:'+(r.profit>0?'#4ade80':'#f87171')+'">'+fmt(r.profit)+'</td><td>'+r.ratio.toFixed(2)+'</td><td>'+fmt(r.dep)+'</td><td style="white-space:nowrap"><button class="btn btn-ghost" onclick=\'adminOpenUser('+jq(r.id)+')\'>👁</button> <button class="btn btn-danger" onclick=\'adminBan24('+jq(r.id)+',24)\'>24ч</button></td></tr>').join('')+'</table></div>';
 }
+async function adminSaveJackpot(){
+  try{await api('/api/admin/rtp',{jackpot:document.getElementById('jpOn').checked,jackpotFund:document.getElementById('jpFund').checked});toast('Джекпот сохранён','ok');adminLoadParams();}catch(e){toast(esc(e.message),'err');}
+}
 function adminParamsHtml(){
   const p=ADM().params,bn=ADM().banned,s=ADM().susp;
   if(!p)return '<div class="admin-empty">Загрузка…</div>';
+  const rc=ADM().rtpc||{};
   const fld=(id,l,v,h)=>'<label style="display:block;margin:8px 0"><div style="font-size:13px;color:var(--muted)">'+l+'</div><input type="number" id="'+id+'" class="bet-input" value="'+v+'" style="width:100%"><small style="color:var(--muted)">'+h+'</small></label>';
   const now=Date.now();
   return '<div class="admin-grid">'
+  +'<div class="admin-card"><h3>🎰 Джекпот в апгрейде</h3>'
+  +'<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="jpOn"'+(rc.jackpot!==false?' checked':'')+'> Джекпот включён (каждая 5-я победа, ×1.3…×5)</label>'
+  +'<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="checkbox" id="jpFund"'+(rc.jackpotFund!==false?' checked':'')+' style="margin-top:3px"> <span>Оплачивать джекпот из шанса (рекомендуется). Без этого возврат игрокам в апгрейде ≈114% — они выигрывают у тебя в плюс.</span></label>'
+  +'<button class="btn btn-accent" onclick="adminSaveJackpot()">Сохранить</button></div>'
   +'<div class="admin-card"><h3>⚙️ Игровые параметры</h3>'
   +fld('prStart','Стартовый баланс новых игроков',p.startBalance,'Сколько монет получает новый аккаунт (0 — ничего)')
   +fld('prUpg','Максимальный шанс апгрейда, %',p.upgMaxChance,'От 10 до 95 (по умолчанию 75). Игроки не смогут поставить шанс выше')
@@ -4005,6 +4179,7 @@ function renderAdmin(){
     <div class="admin-tab ${state.adminTab==='site'?'active':''}" onclick="setAdminTab('site')">🎨 Сайт</div>
     <div class="admin-tab ${state.adminTab==='params'?'active':''}" onclick="setAdminTab('params')">⚙️ Параметры</div>
     <div class="admin-tab ${state.adminTab==='sched'?'active':''}" onclick="setAdminTab('sched')">📅 Планировщик</div>
+    <div class="admin-tab ${state.adminTab==='sys'?'active':''}" onclick="setAdminTab('sys')">🖥 Система</div>
     <div class="admin-tab ${state.adminTab==='tools'?'active':''}" onclick="setAdminTab('tools')">🛠 Инструменты</div>
     <div class="admin-tab ${state.adminTab==='audit'?'active':''}" onclick="setAdminTab('audit')">🧾 Журнал</div>
   </div>`;
@@ -4174,6 +4349,7 @@ function renderAdmin(){
   else if(state.adminTab==='site'){c=adminSiteHtml();}
   else if(state.adminTab==='params'){c=adminParamsHtml();}
   else if(state.adminTab==='sched'){c=adminSchedHtml();}
+  else if(state.adminTab==='sys'){c=adminSysHtml();}
   else if(state.adminTab==='tools'){
     const x=state.admin.tools;
     if(!x)c='<div class="admin-card">Загрузка…</div>';
@@ -5540,13 +5716,13 @@ function renderUpgrade(){
   let zAcc=0;
   const zoneArcs=F.MYSTERY_ZONES.map(z=>{const len=z.p*C;const off=-zAcc;zAcc+=len;
     return `<circle cx="160" cy="160" r="${R}" class="upg-dial-progress" stroke-dasharray="${Math.max(0,len-1.5).toFixed(2)} ${(C-len+1.5).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 160 160)" style="stroke:${MYSTERY_COLORS[z.id]};transition:none"/>`;}).join('');
-  const legendHtml='<div style="width:100%;padding:8px 4px;">'+F.MYSTERY_ZONES.map(z=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;font-size:13px;"><span style="width:10px;height:10px;border-radius:50%;background:${MYSTERY_COLORS[z.id]};flex:none;"></span><b style="color:#fff;flex:1;">${esc(z.name)}</b><span style="color:var(--muted);">${(z.p*100).toFixed(1)}%</span><span style="color:${MYSTERY_COLORS[z.id]};font-weight:800;min-width:92px;text-align:right;">×${z.lo.toFixed(2)}–${z.hi.toFixed(2)}</span></div>`).join('')+'<div style="color:var(--muted);font-size:11px;padding:8px;line-height:1.5;">Приз = ставка × множитель: предмет + остаток монетами. Среднее ×0.90. Чтобы вернуться к обычному апгрейду, выберите цель, x2/x5/x10 или %.</div></div>';
+  const legendHtml='<div class="myz">'+F.MYSTERY_ZONES.map(z=>`<div class="myz-row" style="--zc:${MYSTERY_COLORS[z.id]}"><div class="myz-top"><span class="myz-dot"></span><b>${esc(z.name)}</b><span class="myz-p">${(z.p*100).toFixed(1)}%</span><span class="myz-x">×${z.lo.toFixed(2)}–${z.hi.toFixed(2)}</span></div><div class="myz-bar"><i style="width:${Math.max(3,Math.min(100,z.p*100*2.4)).toFixed(1)}%"></i></div></div>`).join('')+'<div class="myz-note">Приз = ставка × множитель: предмет + остаток монетами. Среднее ×0.90. Чтобы вернуться к обычному апгрейду, выберите цель, x2/x5/x10 или %.</div></div>';
   const selItems=state.upgrade.froms.map(u=>{const inv=state.inventory.find(x=>x.uid===u);return inv?{uid:u,item:itemById(inv.itemId)}:null;}).filter(Boolean);
   const jn=state.upgrade.justAdded,isNew=u=>jn&&jn.uid===u&&Date.now()-jn.t<700;
   const selLeftHtml=selItems.length===1?(it=>`<div class="upg-solo${isNew(it.uid)?' pop-new':''}" style="--rc:${rc(it.item)}"><div class="upg-solo-glow"></div><div class="upg-solo-img">${itemIcon(it.item,138)}</div><div class="upg-solo-name">${esc(it.item.name)}</div><div class="upg-solo-price">${coin(14)} ${fmt(it.item.price)}</div></div>`)(selItems[0]):selItems.map(it=>`<div class="upg-item-card${isNew(it.uid)?' pop-new':''}" style="cursor:default;--rc:${rc(it.item)}"><div class="upg-item-img">${itemIcon(it.item,70)}</div><div class="upg-item-name">${esc(it.item.name)}</div><div class="upg-item-price">${coin(12)} ${fmt(it.item.price)}</div></div>`).join('');
   const selRightHtml=ti?`<div class="upg-target-glow"></div><div class="upg-item-card" style="cursor:default;background:transparent;border:none;z-index:2;width:100%;"><div class="upg-item-img" style="height:160px;margin-bottom:20px;filter:drop-shadow(0 0 30px rgba(251,191,36,0.3));">${itemIcon(ti,150)}</div><div style="font-size:18px;font-weight:900;color:#fff;text-shadow:0 2px 5px #000;">${esc(ti.name)}</div><div style="font-size:16px;font-weight:900;color:var(--gold);margin-top:8px;display:flex;justify-content:center;align-items:center;gap:6px;">${coin(16)} ${fmt(ti.price)}</div></div>`:'';
   const canM=totalVal>0&&!state.upgrade.animating;
-  const multX=upgMultList().map(m=>`<button class="upg-x${(state.upgrade.sel&&state.upgrade.sel.k==='x'&&state.upgrade.sel.v===m)?' on':''}" ${!canM?'disabled':''} onclick="upgMult(${m})"><b>x${m}</b><small>${Math.round(100/m)}%</small></button>`).join('');
+  const multX=upgMultList().map(m=>`<button class="upg-x${(state.upgrade.sel&&state.upgrade.sel.k==='x'&&state.upgrade.sel.v===m)?' on':''}" ${!canM?'disabled':''} onclick="upgMult(${m})"><b>x${m}</b><small>${Math.round(F.upgradeParams(1,m).chance*100)}%</small></button>`).join('');
   const multBtnsHtml=state.settings.multipliers.map(m=>`<button class="btn-ctrl${(state.upgrade.sel&&state.upgrade.sel.k==='x'&&state.upgrade.sel.v===m)?' xon':''}" ${!canM?'disabled':''} onclick="upgMult(${m})">x${m}</button>`).join('');
   const pctBtnsHtml=state.settings.percentages.map(p=>Math.min(Number(p)||5,UPG_MAX_CH)).map(p=>`<button class="btn-ctrl${(state.upgrade.sel&&state.upgrade.sel.k==='p'&&state.upgrade.sel.v===p)?' xon':''}" ${!canM?'disabled':''} onclick="upgMultPct(${p})">${p}%</button>`).join('');
   let ticks='';
@@ -5602,8 +5778,8 @@ function renderUpgrade(){
     <div class="upm-back" onclick="upgSheet('')"></div>
     <div class="upg-top-row">
       <div class="upg-panel">
-        <div class="upg-panel-header">Предметы и/или баланс</div>
-        <div class="upg-left-body">${selLeftHtml||`<div class="upg-empty" style="color:#6b7a99;font-size:13px;width:100%;text-align:center;grid-column:1/-1">${state.upgrade.mystery?'Выбери один брейнрот из инвентаря ниже':'Выбери предметы из инвентаря ниже или добавь баланс'}</div>`}</div>
+        <div class="upg-panel-header">${my?'🎲 Твой брейнрот':'Предметы и/или баланс'}</div>
+        <div class="upg-left-body">${selLeftHtml||`<div class="upg-empty" style="color:#6b7a99;font-size:13px;width:100%;text-align:center;grid-column:1/-1">${state.upgrade.mystery?'<div class="my-empty-ic">🎲</div>Выбери один брейнрот<br><small>из инвентаря ниже</small>':'Выбери предметы из инвентаря ниже или добавь баланс'}</div>`}</div>
         <div class="slider-container">
           <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
             <span style="font-weight:700;font-size:12px;color:#cbd5e1;">Добавить баланс${noItem?` <small style="color:#64748b;font-weight:600">${state.upgrade.mystery?'· недоступно в Mystery':'· сначала выбери брейнрот'}</small>`:''}</span>
@@ -5619,7 +5795,7 @@ function renderUpgrade(){
       </div>
       <div class="upg-center-panel">
         <div class="upg-logo-top" style="display:flex;justify-content:space-between;width:100%;">
-          <span>🦅 АПГРЕЙД</span>
+          <span>${my?'🎲 MYSTERY':'🦅 АПГРЕЙД'}</span>
           <button class="btn-ctrl" style="padding:2px 8px;font-size:11px;display:flex;gap:4px;align-items:center;border-color:var(--green);color:var(--green);" onclick="openFairnessModal()">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             Fair
@@ -5644,7 +5820,7 @@ function renderUpgrade(){
       </div>
       <div class="upg-panel">
         <div class="upg-panel-header" style="justify-content:space-between;">
-          <span>${my?'Зоны Mystery':'Предмет для апгрейда'}</span>
+          <span>${my?'✨ Зоны и множители':'Предмет для апгрейда'}</span>
           ${ti&&!my?`<button class="btn-ctrl" style="padding:4px 8px;font-size:11px;" onclick="upgPick('')">Очистить</button>`:''}
         </div>
         <div class="upg-right-body" ${showRes?'style="padding:0"':''}>${showRes?kzResultHtml():my?legendHtml:(selRightHtml||'<div style="color:#555;font-size:13px;text-align:center;">Выберите предмет справа</div>')}</div>
