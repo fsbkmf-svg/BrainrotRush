@@ -1733,6 +1733,74 @@ button,.btn,.nav-item,.tab,[onclick]{-webkit-tap-highlight-color:transparent}
 }
 @media(max-width:380px){.rkp-hero-ico{font-size:82px}.rkp-hero-ico .rk-img{width:82px;height:82px}.rkp-card .rk-ico .rk-img{width:100px;height:100px}}
 
+
+/* ===== simplified profile & bonuses v72 ===== */
+.pf-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 18px;align-items:start}
+.pf-more .pf-extra{display:contents}
+.pf-fold{padding:0!important;overflow:hidden}
+.pf-fold>.pf-box-t{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;cursor:pointer;user-select:none;margin:0}
+.pf-fold>.pf-box-t:hover{background:rgba(88,166,255,.06)}
+.pf-fold>*:not(.pf-box-t){margin-left:16px;margin-right:16px}
+.pf-fold>*:last-child{margin-bottom:16px}
+.pf-chev{font-style:normal;color:var(--accent,#58a6ff);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.pf-fold.open{grid-column:1/-1}.pf-fold.open .pf-chev{transform:rotate(180deg)}
+.pf-fold:not(.open)>*:not(.pf-box-t){display:none}
+.inv-bar{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.inv-sel{appearance:none;-webkit-appearance:none;padding:12px 38px 12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2358a6ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:#e8f0ff;font:700 14px inherit;font-family:inherit;cursor:pointer;min-width:170px}
+.inv-sel option{background:#0b1220;color:#e8f0ff}
+.inv-q{flex:1 1 200px;min-width:170px}
+.inv-sell{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.inv-below{display:inline-flex;gap:6px;align-items:center}.inv-below .bet-input{width:110px}
+@media(max-width:700px){.inv-sel{flex:1 1 calc(50% - 5px);min-width:0}.inv-sell .btn-danger{flex:1 1 100%}.inv-below{flex:1 1 100%}.inv-below .bet-input{flex:1;width:auto}}
+.bn-nav{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.bn-nav button{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#e8f0ff;font:700 14px inherit;font-family:inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.bn-nav button:hover{background:rgba(88,166,255,.14);border-color:rgba(88,166,255,.4)}.bn-nav button:active{transform:scale(.96)}
+#bn-rank,#bn-free,#bn-week{scroll-margin-top:20px}
+@media(min-width:1001px){#bn-rank,#bn-free,#bn-week{scroll-margin-top:170px}}
+.rk-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:14px 0 10px;padding:12px;border-radius:14px;border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.03);color:#cbd9f2;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.rk-toggle:hover{background:rgba(88,166,255,.08);border-color:rgba(88,166,255,.4)}
+.rk-dot{background:#22c55e;color:#04210f;border-radius:99px;padding:2px 9px;font-size:12px}
+.rk-row.rk-hide{display:none!important}
+
+/* ===== item source badge v73 ===== */
+.item-card>.src-chip{position:absolute;top:9px;left:9px;right:9px;z-index:3;display:flex;align-items:center;gap:6px;width:fit-content;max-width:calc(100% - 18px);padding:3px 10px 3px 3px;border-radius:999px;background:rgba(6,11,22,.72);border:1px solid color-mix(in srgb,var(--rc) 45%,rgba(255,255,255,.12));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:11px;font-weight:800;color:#dbe7ff;line-height:1}
+.src-ico{flex:0 0 22px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 35%,#0b1220),#0b1220);font-style:normal;font-size:13px;overflow:hidden}
+.src-ico img{width:100%;height:100%;object-fit:contain;padding:2px}
+.src-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.item-card .ico{margin-top:26px}
+@media(max-width:700px){.src-nm{max-width:64px}}
+
+/* ===== upgrade empty state v74 ===== */
+.upg-left-body>.upg-empty{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:100%;border:2px dashed rgba(120,160,230,.22);border-radius:18px;background:radial-gradient(circle at 50% 40%,rgba(88,166,255,.08),transparent 70%);font-size:14px!important;color:#8ea3c4!important;padding:12px;animation:none}
+.upg-left-body>.upg-empty::before{content:'🎒';font-size:38px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));animation:upgBob 3s ease-in-out infinite}
+@keyframes upgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.upg-left-body>.upg-empty::before{animation:none}}
+
+/* ===== category walls v75 ===== */
+.case-category{border:0!important;border-radius:26px!important;padding:24px 22px 26px!important;margin:0 0 26px!important;background:linear-gradient(180deg,rgba(var(--ccr),.075),rgba(8,13,26,.5) 40%),rgba(8,13,26,.42)!important;box-shadow:inset 0 0 0 1px rgba(var(--ccr),.2),inset 0 1px 0 rgba(255,255,255,.07),0 20px 54px rgba(0,0,0,.42)!important}
+.case-category::before{background:radial-gradient(620px 230px at 0 0,rgba(var(--ccr),.26),transparent 70%),radial-gradient(460px 280px at 100% 100%,rgba(var(--ccr),.13),transparent 70%)!important}
+.case-category::after{content:'';position:absolute;left:26px;top:0;width:84px;height:3px;border-radius:0 0 6px 6px;background:rgb(var(--ccr));box-shadow:0 0 18px 1px rgb(var(--ccr));pointer-events:none}
+.case-category .sec-title{display:flex;align-items:center;gap:10px;margin:0 0 18px!important;font-size:22px;font-weight:900;letter-spacing:-.01em}
+.case-category .sec-title::after{height:2px!important;border-radius:2px;background:linear-gradient(90deg,rgba(var(--ccr),.7),rgba(var(--ccr),.12) 55%,transparent)!important}
+.case-category .cases-grid{gap:16px}
+.case-category .case-card{box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)!important}
+@media(max-width:700px){.case-category{border-radius:20px!important;padding:18px 12px 18px!important;margin-bottom:18px!important}.case-category::after{left:18px;width:64px}.case-category .sec-title{font-size:18px;margin-bottom:14px!important}.case-category .cases-grid{gap:10px}}
+
+.case-category .case-card{background:linear-gradient(180deg,rgba(var(--ccr),.11),rgba(10,16,32,.96) 62%)!important;border-color:rgba(var(--ccr),.22)!important}
+.case-category .case-card:hover{border-color:rgba(var(--ccr),.6)!important;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 42px rgba(var(--ccr),.28)!important}
+.case-category .case-img{background:radial-gradient(circle at 50% 56%,rgba(var(--ccr),.34),rgba(var(--ccr),.08) 55%,transparent 74%)!important}
+
+/* ===== case cards tint v75b ===== */
+.bc-card{--cc:var(--ccr,88,166,255);background:linear-gradient(180deg,rgba(var(--cc),.14),rgba(10,16,28,.97) 62%)!important;border-color:rgba(var(--cc),.22)!important;box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .35s!important}
+.bc-card::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.10) 50%,transparent 62%);transform:translateX(-130%);transition:transform .8s ease;pointer-events:none}
+.bc-card:hover{transform:translateY(-6px)!important;border-color:rgba(var(--cc),.6)!important;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 42px rgba(var(--cc),.28)!important}
+.bc-card:hover::after{transform:translateX(130%)}
+.bc-card:active{transform:translateY(-2px) scale(.985)!important}
+.bc-img{background:radial-gradient(closest-side at 50% 58%,rgba(var(--cc),.34),rgba(var(--cc),.08) 60%,transparent 100%)}
+.bc-img img{animation:bcFloat 4.8s ease-in-out infinite}
+.bc-card:nth-child(2n) .bc-img img{animation-delay:-1.6s}.bc-card:nth-child(3n) .bc-img img{animation-delay:-3.2s}
+@keyframes bcFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media(prefers-reduced-motion:reduce){.bc-img img{animation:none}.bc-card::after{display:none}}
 </style>
 </head>
 <body>
@@ -2179,7 +2247,7 @@ async function demoApi(path, body) {
   const money = x => Math.round(x * 100) / 100;
   const ok = extra => Object.assign({ success: true, balance: state.balance, inventory: state.inventory }, extra);
   const isCoin = id => id.indexOf('coin_') === 0;
-  const give = itemId => { if (isCoin(itemId)) { const ci = itemById(itemId); state.balance = money(state.balance + ci.price); return { uid: null, date: Date.now(), auto: true }; } const e = { uid: uuid(), itemId, date: Date.now() }; state.inventory.push(e); return e; };
+  const give = (itemId, src) => { if (isCoin(itemId)) { const ci = itemById(itemId); state.balance = money(state.balance + ci.price); return { uid: null, date: Date.now(), auto: true }; } const e = { uid: uuid(), itemId, date: Date.now() }; if (src) e.src = src; state.inventory.push(e); return e; };
   const owned = (uids, allowCoins) => {
     if (!Array.isArray(uids) || !uids.length) throw new Error('Выберите предметы');
     if (new Set(uids).size !== uids.length) throw new Error('Повторяющиеся предметы');
@@ -2198,7 +2266,7 @@ async function demoApi(path, body) {
     const results = [], hist = []; let charged = 0;
     if (c.free) {
       const f = (state.free || {})[c.id]; if (f && f.next > Date.now()) throw new Error('Бесплатный кейс ещё недоступен');
-      const it = itemById(F.pickWeighted(c.items, rnd()).id), e = give(it.id), nxt = Date.now() + (c.cooldownH || 24) * 3600e3;
+      const it = itemById(F.pickWeighted(c.items, rnd()).id), e = give(it.id, c.id), nxt = Date.now() + (c.cooldownH || 24) * 3600e3;
       (state.free = state.free || {})[c.id] = { next: nxt };
       results.push({ id: it.id, uid: e.uid, date: e.date, price: it.price, rarity: it.rarity, auto: !!e.auto });
       hist.push({ type: 'case', caseId: c.id, caseName: c.name, itemId: it.id, uid: e.uid, date: e.date, paid: 0, itemPrice: it.price, rarity: it.rarity });
@@ -2210,7 +2278,7 @@ async function demoApi(path, body) {
       if (bet > F.ALLIN_MAX) throw new Error('ALL IN доступен до ' + F.ALLIN_MAX + ' монет');
       state.balance = money(state.balance - bet); charged = bet;
       const pick = F.pickItemForTarget(PRICE_LIST, bet * F.allInMultiplier(rnd(), rnd()), rnd(), rnd());
-      const it = itemById(pick.id), e = give(it.id);
+      const it = itemById(pick.id), e = give(it.id, c.id);
       results.push({ id: it.id, uid: e.uid, date: e.date, price: it.price, rarity: it.rarity, auto: !!e.auto });
       hist.push({ type: 'case', caseId: c.id, caseName: c.name, itemId: it.id, uid: e.uid, date: e.date, paid: bet, itemPrice: it.price, rarity: it.rarity });
     } else {
@@ -2223,7 +2291,7 @@ async function demoApi(path, body) {
       state.balance = money(state.balance - total); charged = total;
       const pool = c.isVip ? (vip ? c.vipItems : c.normalItems) : c.items;
       for (let k = 0; k < count; k++) {
-        const it = itemById(F.pickWeighted(pool, rnd()).id), e = give(it.id);
+        const it = itemById(F.pickWeighted(pool, rnd()).id), e = give(it.id, c.id);
         results.push({ id: it.id, uid: e.uid, date: e.date, price: it.price, rarity: it.rarity, auto: !!e.auto });
         hist.push({ type: 'case', caseId: c.id, caseName: c.name, itemId: it.id, uid: e.uid, date: e.date, paid: unit, itemPrice: it.price, rarity: it.rarity });
       }
@@ -2257,8 +2325,8 @@ async function demoApi(path, body) {
     if (jackpot) {
       const total = money(target.price * jpMult), pk = F.pickItemAtMost(PRICE_LIST, total);
       jpItem = pk ? ITEMS.find(i => i.id === pk.id) : null; jpCoins = money(total - (jpItem ? jpItem.price : 0));
-      item = jpItem ? give(jpItem.id) : null; if (jpCoins) state.balance = money(state.balance + jpCoins); bonus = money(total - target.price);
-    } else if (win) item = give(target.id);
+      item = jpItem ? give(jpItem.id, 'upgrade') : null; if (jpCoins) state.balance = money(state.balance + jpCoins); bonus = money(total - target.price);
+    } else if (win) item = give(target.id, 'upgrade');
     const h = { type: win ? 'upgrade_win' : 'upgrade_lose', id: uuid(), fromId: items.length ? items[0].id : 'coins', toId: target.id, stake: value, date: Date.now(), jackpot, jpMult, bonus, chance: Math.round(chance*10000)/100 };
     return ok({ win, roll, chance, jp: UP.jp, item, jackpot, jpMult, bonus, jpItem: jpItem ? { id: jpItem.id, price: jpItem.price } : null, jpCoins, hist: [h] });
   }
@@ -2277,7 +2345,7 @@ async function demoApi(path, body) {
     const result = pick ? itemById(pick.id) : null;
     const coins = money(target - (result ? result.price : 0));
     state.balance = money(state.balance - bal + coins); drop(uids);
-    const item = result ? give(result.id) : null;
+    const item = result ? give(result.id, 'mystery') : null;
     return ok({ roll: zroll, zone: { id: zone.id, name: zone.name }, multiplier, target, item, result, coins, stake: value,
       hist: [{ type: 'mystery', id: uuid(), zoneId: zone.id, multiplier, stake: value, itemId: result ? result.id : null, itemPrice: result ? result.price : 0, coins, date: Date.now() }] });
   }
@@ -2290,7 +2358,7 @@ async function demoApi(path, body) {
     const multiplier = F.fuseMultiplier(rnd());
     const pick = F.pickItemForTarget(PRICE_LIST, total * multiplier, rnd(), rnd());
     const res = itemById(pick.id); drop(uids);
-    const item = give(res.id);
+    const item = give(res.id, 'fuse');
     return ok({ item, result: res, total, multiplier, hist: [{ type: 'fuse', itemId: res.id, totalValue: total, date: Date.now() }] });
   }
   const g = state.demoMines;
@@ -2579,6 +2647,7 @@ function loadSavedState(){
     if(typeof s.vipMode!=='undefined')state.vipMode=s.vipMode;
     if(s.inventorySort)state.inventorySort=s.inventorySort;
     if(s.inventoryFilter)state.inventoryFilter=s.inventoryFilter;
+    if(state.isDemo){state.history=[];return false;}   /* демо: старые сохранённые данные игнорируем */
     state.history=Array.isArray(s.history)?s.history.slice(-500):[];
     if(state.isDemo){
       if(!s.user||typeof s.user!=='object')return false;
@@ -2594,8 +2663,8 @@ let __saveT=0;
 function saveLocalState(){clearTimeout(__saveT);__saveT=setTimeout(saveLocalNow,500);}
 function saveLocalNow(){
   clearTimeout(__saveT);try{
-    const data={settings:state.settings,vipMode:state.vipMode,inventorySort:state.inventorySort,inventoryFilter:state.inventoryFilter,history:state.history.slice(-500)};
-    if(state.isDemo){data.balance=state.balance;data.inventory=state.inventory;data.user=state.user;data.demoMines=state.demoMines||null;}
+    const data={settings:state.settings,vipMode:state.vipMode,inventorySort:state.inventorySort,inventoryFilter:state.inventoryFilter,history:state.isDemo?[]:state.history.slice(-500)};
+    /* демо-режим: баланс, инвентарь, история и профиль НЕ сохраняются — каждый вход начинается с нуля; сохраняются только настройки */
     localStorage.setItem(getSaveKey(),JSON.stringify(data));
   }catch(e){}
 }
@@ -2795,12 +2864,16 @@ function dropletFor(c,actSel,key,cls,bar){
   c.classList.add('has-blob');
   const to=bar?{l:a.offsetLeft,t:a.offsetTop+a.offsetHeight-2,w:a.offsetWidth,h:2}:{l:a.offsetLeft,t:a.offsetTop,w:a.offsetWidth,h:a.offsetHeight};
   const prev=__dp[key],now=Date.now();
-  let from=prev?prev.to:to,t0=now;
-  if(prev&&now-prev.t<700&&prev.to.l===to.l&&prev.to.w===to.w){from=prev.from;t0=prev.t;}   /* повторный рендер во время движения — не телепортируем */
+  let from=prev?prev.to:to,t0=now,cont=false;
+  if(prev&&prev.to.l===to.l&&prev.to.w===to.w){
+    const el=now-prev.t;
+    if(el<600&&prev.from.l!==prev.to.l){const k=Math.min(1,el/550),e=1-Math.pow(1-k,3);from={l:prev.from.l+(prev.to.l-prev.from.l)*e,t:to.t,w:prev.from.w+(prev.to.w-prev.from.w)*e,h:to.h};cont=true;}
+    else from=to;
+  }   /* повторный рендер во время движения — продолжаем с текущей точки, а не с начала */
   const set=o=>{b.style.left=o.l+'px';b.style.top=o.t+'px';b.style.width=o.w+'px';b.style.height=o.h+'px';};
   b.style.transition='none';set(from);void b.offsetWidth;b.style.transition='';set(to);
-  if(from.l!==to.l){b.classList.remove('go');void b.offsetWidth;b.classList.add('go');}
-  __dp[key]={to,from,t:from.l!==to.l?t0:now};
+  if(from.l!==to.l&&!cont){b.classList.remove('go');void b.offsetWidth;b.classList.add('go');}
+  __dp[key]=cont?{to,from:prev.from,t:prev.t}:{to,from,t:now};
 }
 function dropletInit(){
   try{dropletFor(document.querySelector('.upg-mults'),'.upg-x.on','upx','blob-chip');
@@ -3542,7 +3615,7 @@ function freeSectionHtml(){
   const fl=CASES.filter(c=>c.free||c.category==='free');if(!fl.length)return '';
   return '<div class="case-category cat-free" style="--ccr:74,222,128"><div class="sec-title">🆓 Бесплатные кейсы</div><div class="cases-grid">'+fl.map(c=>caseCardHtml(c,'free')).join('')+'</div></div>';
 }
-function renderWeekly(){return '<div class="page-title">🎁 Бонусы</div>'+rankSectionHtml()+gwSectionHtml()+freeSectionHtml()+renderWeekly0().replace('<div class="page-title">🎁 Бонусы</div>','').replace('<div class="page-sub">','<div class="sec-title" style="margin-top:26px">📅 Еженедельные награды</div><div class="page-sub">');}
+function renderWeekly(){return '<div class="page-title">🎁 Бонусы</div>'+'<div class="bn-nav"><button onclick="bnGo(\'bn-rank\')">🏅 Ранги</button><button onclick="bnGo(\'bn-free\')">🆓 Бесплатные кейсы</button><button onclick="bnGo(\'bn-week\')">📅 Еженедельные</button></div>'+bonusRankHtml()+gwSectionHtml()+freeSectionHtml().replace('<div class="case-category cat-free"','<div id="bn-free" class="case-category cat-free"')+renderWeekly0().replace('<div class="page-title">🎁 Бонусы</div>','').replace('<div class="page-sub">','<div class="sec-title" id="bn-week" style="margin-top:26px">📅 Еженедельные награды</div><div class="page-sub">');}
 function renderWeekly0(){
   const head='<div class="page-title">🎁 Бонусы</div><div class="page-sub">Еженедельные награды: делайте ставки в кейсах, апгрейде и мистери и забирайте монеты. Неделя ставок обновляется в понедельник в 00:00 по Москве.</div>';
   if(!WK)return head+wdHtml()+'<div class="empty-state">Загрузка…</div>';
@@ -4567,7 +4640,7 @@ function renderAdmin(){
   return `<div class="page-title">🛠️ Админ-панель</div><div class="page-sub">Все действия выполняются на сервере и проверяются по вашему Telegram ID</div>${tabs}<div class="admin-panel">${c}</div>`;
 }
 
-function setPfTab(t){state.pfTab=t;preserveScroll(()=>render(false));}
+function setPfTab(t){if((state.pfTab||'inv')===t)return;state.pfTab=t;preserveScroll(()=>render(false));}
 function renderProfile(){
   if(!state.user)return '<div class="empty-state">Сначала войдите</div>';
   const LF=state.life||{};
@@ -4610,7 +4683,7 @@ function renderProfile(){
     <div><b>${fmt(totalWithdrawn)}</b><small>Выведено</small></div>
   </div>
   ${(()=>{const b=state.best&&itemById(state.best.itemId)?{it:itemById(state.best.itemId),date:state.best.date}:(bestDropItem?{it:bestDropItem,date:null}:null);if(!b)return '';const col=(RARITY[b.it.rarity]||RARITY.common).color;return `<div class="pf-best" style="--rc:${col}"><div class="pf-best-ico">${itemIcon(b.it,64)}</div><div><small>⭐ Лучший дроп за всё время</small><b>${esc(b.it.name)}</b><span>${coin(16)} ${fmt(b.it.price)}${b.date?' · '+new Date(b.date).toLocaleDateString('ru-RU'):''}</span></div></div>`;})()}
-  ${pfExtrasHtml()}
+  ${pfMoreHtml()}
   <div class="pf-tabs">${[['inv','🎒 Инвентарь'],['drops','🏆 Дропы'],['ops','🧾 Операции']].map(t=>`<button class="${(state.pfTab||'inv')===t[0]?'on':''}" onclick="setPfTab('${t[0]}')">${t[1]}</button>`).join('')}</div>
   <div class="pf-section">${(state.pfTab||'inv')==='inv'?renderInventory():state.pfTab==='drops'?dropHistoryHtml(histToDrops(state.history,60)):renderHistory()}</div>`;
 }
@@ -5035,7 +5108,7 @@ function patchCaseDetail(sels){
   const h=root.querySelector('.cd-hero2'),h2=t.querySelector('.cd-hero2');if(h&&h2)h.style.cssText=h2.style.cssText;
   root.__html=null;saveLocalState();return true;
 }
-function setCaseOpens(n){if(!leaveStage())return;state.caseOpens=n;state.lastOpens=n;if(!patchCaseDetail(['.cd-tabs','.cd-open','.cd-bgreel']))render(false);}
+function setCaseOpens(n){if(n===state.caseOpens&&!state.openingView)return;if(!leaveStage())return;state.caseOpens=n;state.lastOpens=n;if(!patchCaseDetail(['.cd-tabs','.cd-open','.cd-bgreel']))render(false);}
 function toggleCaseFast(){state.settings.spinType=state.settings.spinType==='fast'?'normal':'fast';saveLocalState();if(!patchCaseDetail(['.cd-fast'])){const b=document.querySelector('.cd-fast');if(b)b.classList.toggle('on',state.settings.spinType==='fast');}}
 document.addEventListener('keydown',e=>{
   const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -6391,7 +6464,7 @@ function renderInventory(){
   
   const cards = items.map(i=>{
     const color = RARITY[i.item.rarity]?.color || '#94a3b8';
-    return `<div class="item-card" style="--rc:${color};border-color:${color}30;background:linear-gradient(180deg,${color}10,rgba(15,23,42,.95));">
+    return `<div class="item-card" style="--rc:${color};border-color:${color}30;background:linear-gradient(180deg,${color}10,rgba(15,23,42,.95));">${srcChipHtml(i)}
       <div class="ico">${itemIcon(i.item,60)}</div>
       <div class="nm">${esc(i.item.name)}</div>
       <div class="pr">${coin(16)} ${fmt(i.item.price)}</div>
@@ -6404,20 +6477,14 @@ function renderInventory(){
   }).join('') || '<div class="empty-state" style="grid-column:1/-1"><div class="es-ico">📦</div>Инвентарь пуст</div>';
   
   return `<div class="page-title">🎒 Инвентарь</div><div class="page-sub">${state.inventory.length} предметов · стоимость ${coin(18)} ${fmt(t)}</div>
-  <div class="inv-controls">
-    <span class="inv-label">Сортировка:</span>
-    <button class="inv-sort-btn ${sort==='price_desc'?'active':''}" onclick="setInventorySort('price_desc')">↓ Цена</button>
-    <button class="inv-sort-btn ${sort==='price_asc'?'active':''}" onclick="setInventorySort('price_asc')">↑ Цена</button>
-    <button class="inv-sort-btn ${sort==='date_desc'?'active':''}" onclick="setInventorySort('date_desc')">↓ Новые</button>
-    <button class="inv-sort-btn ${sort==='date_asc'?'active':''}" onclick="setInventorySort('date_asc')">↑ Старые</button>
-    <span class="inv-label" style="margin-left:16px;">Фильтр:</span>
-    <button class="inv-sort-btn ${state.inventoryFilter==='all'?'active':''}" onclick="setInventoryFilter('all')">Все</button>
-    ${['common','rare','epic','legendary','mythic','god'].map(r=>`<button class="inv-sort-btn ${state.inventoryFilter===r?'active':''}" onclick="setInventoryFilter('${r}')" style="${state.inventoryFilter===r?'border-color:'+RARITY[r].color+';color:'+RARITY[r].color:''}">${RARITY[r].label}</button>`).join('')}
+  <div class="inv-bar">
+    <select class="inv-sel" onchange="setInventorySort(this.value)" aria-label="Сортировка">${[['price_desc','↓ Сначала дорогие'],['price_asc','↑ Сначала дешёвые'],['date_desc','↓ Сначала новые'],['date_asc','↑ Сначала старые']].map(o=>`<option value="${o[0]}" ${sort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+    <select class="inv-sel" onchange="setInventoryFilter(this.value)" aria-label="Редкость"><option value="all" ${(!state.inventoryFilter||state.inventoryFilter==='all')?'selected':''}>Все редкости</option>${['common','rare','epic','legendary','mythic','god'].map(r=>`<option value="${r}" ${state.inventoryFilter===r?'selected':''}>${RARITY[r].label}</option>`).join('')}</select>
+    <input class="bet-input inv-q" placeholder="🔎 Поиск по названию" value="${esc(state.invQ||'')}" onchange="setInvQ(this.value)">
   </div>
-  <div style="margin-bottom:32px;display:flex;gap:16px;flex-wrap:wrap;">
+  <div class="inv-sell">
     <button class="btn btn-danger" onclick="sellAll()" ${!items.length?'disabled':''}>${(state.inventoryFilter&&state.inventoryFilter!=='all')||state.invQ?'Продать показанное ('+items.length+')':'Продать всё'} за ${coin(16)} ${fmt(t)}</button>
-    <span style="display:inline-flex;gap:6px;align-items:center"><input class="bet-input" inputmode="numeric" placeholder="дешевле…" value="${state.invBelow||''}" onchange="setInvBelow(this.value)" style="width:110px"><button class="btn btn-ghost" onclick="sellBelow()">Продать дешевле</button></span>
-    <input class="bet-input" placeholder="🔎 Поиск по названию" value="${esc(state.invQ||'')}" onchange="setInvQ(this.value)" style="min-width:170px">
+    <span class="inv-below"><input class="bet-input" inputmode="numeric" placeholder="цена до…" value="${state.invBelow||''}" onchange="setInvBelow(this.value)"><button class="btn btn-ghost" onclick="sellBelow()">Продать дешевле</button></span>
   </div>
   <div class="inv-grid">${cards}</div>`;
 }
@@ -7017,6 +7084,47 @@ document.addEventListener('click',e=>{
   new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(t.classList&&t.classList.contains('landed')&&t.classList.contains('roulette-item'))burst(t)}})
     .observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
+
+
+
+/* simplified profile & bonuses v72 */
+function pfMoreHtml(){
+  let h=pfExtrasHtml();
+  h=h.replace(/<div class="pf-box"([^>]*)><div class="pf-box-t">([^<]*)<\/div>/g,(m,a,t)=>{
+    const k=t.replace(/[^\wа-яё]+/gi,'').slice(0,20);const o=(state.pfOpen||{})[k]?' open':'';
+    return '<div class="pf-box pf-fold'+o+'"'+a+'><div class="pf-box-t" onclick="pfFold(this,\''+k+'\')">'+t+'<i class="pf-chev">▾</i></div>';});
+  return '<div class="pf-more">'+h+'</div>';
+}
+function pfFold(el,k){const b=el.parentElement;b.classList.toggle('open');state.pfOpen=state.pfOpen||{};state.pfOpen[k]=b.classList.contains('open');}
+function rkToggle(){state.rkAll=!state.rkAll;preserveScroll(()=>render(false));}
+function bnGo(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}
+function bonusRankHtml(){
+  let h=rankSectionHtml();
+  const can=/claimRank\(/.test(h),open=state.rkAll||can;
+  h=h.replace('<div class="rk-box">','<div class="rk-box" id="bn-rank">');
+  h=h.replace('<div class="rk-row">','<button class="rk-toggle" onclick="rkToggle()">'+(open?'Скрыть остальные ранги ▴':'Показать все ранги ▾')+(can?' <b class="rk-dot">есть награда!</b>':'')+'</button><div class="rk-row'+(open?'':' rk-hide')+'">');
+  return h;
+}
+
+
+
+/* item source badge v73 */
+function itemSrc(inv){
+  try{
+    let k=inv&&inv.src;
+    if(!k&&inv){const h=(state.history||[]).find(x=>x.type==='case'&&x.uid&&x.uid===inv.uid);if(h)k=h.caseId;}
+    if(!k)return null;
+    const c=CASES.find(x=>x.id===k);
+    if(c)return {k:'case',name:c.name,img:c.img||'',icon:c.icon||'📦'};
+    const m={upgrade:['📈','Апгрейд'],mystery:['🎲','Mystery'],fuse:['⚗️','Слияние']}[k];
+    return m?{k:k,icon:m[0],name:m[1]}:null;
+  }catch(_){return null}
+}
+function srcChipHtml(inv){
+  const s=itemSrc(inv);if(!s)return '';
+  const ico=s.img?`<img loading="lazy" decoding="async" src="${esc(s.img)}" alt="" onerror="this.replaceWith(document.createTextNode('${s.icon}'))">`:`<span>${s.icon}</span>`;
+  return `<div class="src-chip src-${s.k}" title="${s.k==='case'?'Выпал из кейса «'+esc(s.name)+'»':'Получен: '+esc(s.name)}"><i class="src-ico">${ico}</i><span class="src-nm">${esc(s.name)}</span></div>`;
+}
 
 </script>
 </body>
