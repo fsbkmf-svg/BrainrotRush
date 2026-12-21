@@ -1828,6 +1828,32 @@ button,.btn,.nav-item,.tab,[onclick]{-webkit-tap-highlight-color:transparent}
 @media(max-width:700px){.rkp-hero{background-position:62% center}.rkp-hero-ico{opacity:.82}.rkp-card{background-position:center 42%}}
 @media(prefers-reduced-motion:reduce){.rkp-card,.rkp-card:hover{transition:none;transform:none}}
 
+/* ===== player profile v76 ===== */
+.pp .profile-header{gap:16px;padding:18px;margin-bottom:14px;border-radius:22px;flex-wrap:nowrap}
+.pp .profile-avatar-large{width:64px;height:64px;font-size:26px;flex:0 0 auto}
+.pp .pp-who{min-width:0}
+.pp .profile-name-large{font-size:24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere;white-space:normal}
+.pp .pf-stats{margin-bottom:14px}
+.pp .pf-best{margin-bottom:14px}
+.pp-fav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:var(--muted);font-size:13px}
+.pp-fav b{color:#fff}
+.pp .pf-tabs{margin-top:4px}
+.pp-sum{color:var(--muted);font-size:13px;margin:10px 0}
+.pp-sum b{color:var(--gold)}
+.pp .inv-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.pp .item-card{padding:12px 10px}
+.pp .item-card .ico{margin:8px 0 10px}
+.pp .item-card .pr{margin-bottom:0}
+.pp-n{position:absolute!important;top:8px;right:8px;font-size:11px;background:rgba(6,11,22,.75);border-radius:8px;padding:2px 7px;z-index:2}
+@media(max-width:700px){.pp .profile-header{padding:14px}.pp .profile-name-large{font-size:19px}.pp .inv-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.pp .item-card .nm{font-size:12px}.pp .item-card .pr{font-size:13px}}
+#modal .pp .inv-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+@media(max-width:700px){#modal .pp .inv-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#modal .pp .item-card{padding:10px 6px}#modal .pp .inv-bar{display:grid;grid-template-columns:1fr;gap:8px}#modal .pp .inv-sel{width:100%}#modal.dep-wide .modal-head .modal-title{font-size:18px;white-space:nowrap}}
+
+/* ===== feel v77 ===== */
+.roulette-item.near-marker{transform:scale(1.07)!important;background:color-mix(in srgb,var(--rc,#58a6ff) 14%,transparent)!important;transition:transform .09s ease,background .09s ease!important}
+.roulette-wrap.rs-live{box-shadow:inset 0 0 46px color-mix(in srgb,var(--rc,#58a6ff) 26%,transparent)!important;border-color:color-mix(in srgb,var(--rc,#58a6ff) 65%,transparent)!important;transition:box-shadow .18s,border-color .18s}
+html.lite .roulette-wrap.rs-live{box-shadow:none!important}
+.roulette-marker{transition:opacity .4s}.roulette-wrap:has(.roulette-item.landed) .roulette-marker{opacity:.22}
 </style>
 </head>
 <body>
@@ -2052,7 +2078,7 @@ function knock(freq,vol,dur){ // «тук»: короткий шум через 
 }
 let __tickN=0;
 function sndClick(){knock(1900,0.42,0.025);}
-function sndTick(){if(state.settings.tickSnd===false)return;__tickN++;knock(__tickN%2?1250:1500,0.5,0.03);}
+function sndTick(slow){if(state.settings.tickSnd===false)return;__tickN++;if(slow)knock(950,0.66,0.05);else knock(__tickN%2?1250:1500,0.5,0.03);}
 function sndWinRarity(rarity){if(state.settings.fxSnd===false)return;
   if(!aReady())return;
   const sc=[523.25,659.25,783.99,987.77,1174.66,1318.51,1567.98,1975.53,2349.32]; // C-мажор + 7 -> светлее
@@ -2075,6 +2101,7 @@ document.addEventListener('click',e=>{
   const btn=e.target.closest('.btn,.btn-gold,.btn-blue,.btn-dark,.open-opt,.mult-btn,.upg-inv-item,.case-card,.bc-card,.nav-item,.dep-card,.profile-back,.tab,.btn-allin-go,.settings-close,.btn-save-settings,.settings-link,.btn-ctrl,.upg-item-card,.fair-copy-btn,.inv-sort-btn,.dep-sum-remove,.history-tab');
   if(!btn)return;
   if(!e.target.closest('.btn-ghost')||e.target.closest('.btn-ghost').id!=='soundToggle')sndClick();
+  if(!btn.disabled)feelTick();
 });
 
 const rc=it=>(RARITY[it&&it.rarity]||RARITY.common).color;
@@ -2968,6 +2995,15 @@ function histWithdrawn(hist){
   const byName={};ITEMS.forEach(i=>byName[i.name]=i.price);
   return (hist||[]).filter(h=>h.type==='withdraw').reduce((s,h)=>s+(h.value!=null?Number(h.value):(h.items||[]).reduce((a,n)=>a+(byName[String(n).replace(/ \(x\d+\)$/,'')]||0),0)),0);
 }
+function demoBest(){
+  let b=null;state.inventory.forEach(i=>{const it=itemById(i.itemId);if(it&&(!b||it.price>b.price))b=it;});
+  return b?{itemId:b.id}:null;
+}
+function demoInv(){
+  const m={};let v=0;
+  state.inventory.forEach(i=>{const it=itemById(i.itemId);if(!it)return;m[i.itemId]=(m[i.itemId]||0)+1;v+=it.price;});
+  return {total:state.inventory.length,value:v,items:Object.keys(m).map(id=>({id:id,n:m[id]}))};
+}
 async function showProfile(pid, itemId, nameHint){
   $('#modal').classList.add('dep-wide');
   $('#modal').innerHTML='<div class="modal-head"><div class="modal-title">Профиль игрока</div><button class="modal-close" onclick="closeModal()">✕</button></div><div class="empty-state" style="padding:40px">Загрузка…</div>';
@@ -2975,7 +3011,7 @@ async function showProfile(pid, itemId, nameHint){
   let d=null;
   try{if(pid&&!state.isDemo){const r=await fetch(SERVER_URL+'/api/profile/'+encodeURIComponent(pid),{cache:'no-store'});if(r.ok)d=await r.json();}}catch(e){}
   if(!d&&pid===''&&state.isDemo&&nameHint){ // демо: считаем из локальной истории
-    d={name:nameHint,joined:Date.now(),stats:{cases:state.history.filter(h=>h.type==='case').length,upgrades:state.history.filter(h=>h.type.startsWith('upgrade_')).length,items:state.inventory.length,withdrawn:histWithdrawn(state.history)},best:null,fav:null,drops:histToDrops(state.history,30)};
+    d={name:nameHint,joined:Date.now(),stats:{cases:state.history.filter(h=>h.type==='case').length,upgrades:state.history.filter(h=>h.type.startsWith('upgrade_')).length,items:state.inventory.length,withdrawn:histWithdrawn(state.history)},best:demoBest(),fav:null,drops:histToDrops(state.history,30),inv:demoInv()};
   }
   const it=itemById(itemId);
   if(!d){ // старый дроп без профиля — показываем хотя бы предмет
@@ -2983,17 +3019,53 @@ async function showProfile(pid, itemId, nameHint){
     $('#modal').innerHTML=`<div class="modal-head"><div class="modal-title">Профиль игрока</div><button class="modal-close" onclick="closeModal()">✕</button></div><div style="text-align:center;padding:20px 0;"><div style="font-size:22px;font-weight:900;color:#fff;margin-bottom:6px;">${esc(nameHint||'Игрок')}</div><div style="color:var(--muted);margin-bottom:20px;font-size:14px;">Подробный профиль недоступен для этого дропа</div>${it?`<div style="background:rgba(88,166,255,.06);border:1px solid rgba(88,166,255,.3);border-radius:20px;padding:24px;"><div style="display:flex;justify-content:center;margin-bottom:12px">${itemIcon(it,90)}</div><div style="font-size:18px;font-weight:900;color:#fff">${esc(it.name)}</div><div style="font-size:22px;font-weight:900;color:var(--gold);margin-top:6px">${coin(22)} ${fmt(it.price)}</div></div>`:''}</div>`;
     return;
   }
+  renderPlayer(d);
+}
+/* чужой профиль: выглядит как свой, но только просмотр — без баланса, продажи, вывода и операций */
+function renderPlayer(d){
   const st=d.stats||{},best=d.best&&itemById(d.best.itemId),fav=d.fav&&CASES.find(c=>c.id===d.fav.caseId);
   const jd=d.joined?new Date(d.joined).toLocaleDateString('ru-RU'):'—';
+  const bc=best?(RARITY[best.rarity]||RARITY.common).color:'';
+  state.pp={d:d,tab:'inv',sort:'price_desc',f:'all'};
   $('#modal').innerHTML=`<div class="modal-head"><div class="modal-title">Профиль игрока</div><button class="modal-close" onclick="closeModal()">✕</button></div>
-  <div class="pm-head"><div class="profile-avatar-large" style="width:64px;height:64px;font-size:26px">${esc((d.name||'?')[0].toUpperCase())}</div><div><div class="pm-name">${esc(d.name)}${d.rank?'<span class="rk-badge" style="--rc:'+d.rank.color+'">'+rkIco(d.rank)+' '+esc(d.rank.name)+'</span>':''}</div><div class="profile-joined">С нами с ${jd}</div></div></div>
-  <div class="pm-grid">
-    <div class="profile-card"><div class="profile-card-title">📊 СТАТИСТИКА</div><div class="profile-stats">${pfStatBox('📦',st.cases||0,'Кейсы')}${pfStatBox('📈',st.upgrades||0,'Апгрейды')}${pfStatBox('🎒',st.items||0,'Предметы')}${pfStatBox('📤',fmt(st.withdrawn||0)+' '+coin(16),'Выведено на сумму',true)}</div></div>
-    <div class="profile-card"><div class="profile-card-title">⭐ ЛУЧШИЙ ДРОП</div>${best?`<div class="best-drop-item"><div class="result-ico">${itemIcon(best,80)}</div><div class="name">${esc(best.name)}</div><div class="price">${fmt(best.price)} ${coin(24)}</div></div>`:'<div class="empty-state" style="padding:16px">Пока нет</div>'}
-      ${fav?`<div style="margin-top:12px;color:var(--muted);font-size:13px">Любимый кейс: <b style="color:#fff">${esc(fav.name)}</b> · открыт ${d.fav.count} раз</div>`:''}</div>
+  <div class="pp">
+  <div class="profile-header">
+    <div class="profile-avatar-large">${esc((d.name||'?')[0].toUpperCase())}</div>
+    <div class="pp-who"><div class="profile-name-large">${esc(d.name)} ${d.rank?'<span class="rk-badge" style="--rc:'+d.rank.color+'">'+rkIco(d.rank)+' '+esc(d.rank.name)+'</span>':''}</div><div class="profile-joined">С нами с ${jd}</div></div>
   </div>
-  ${d.inv&&d.inv.total?`<div class="profile-card" style="margin-top:14px"><div class="profile-card-title">🎒 ИНВЕНТАРЬ · ${d.inv.total} шт · ${coin(14)} ${fmt(d.inv.value)}</div><div class="pm-inv">${d.inv.items.map(x=>{const it=itemById(x.id);if(!it)return '';return `<div class="pm-inv-i" style="--rc:${(RARITY[it.rarity]||RARITY.common).color}">${x.n>1?`<b class="pm-n">×${x.n}</b>`:''}<div class="pm-ic">${itemIcon(it,46)}</div><div class="pm-nm">${esc(it.name)}</div><div class="pm-pr">${fmt(it.price)}</div></div>`;}).join('')}</div>${d.inv.total>d.inv.items.reduce((t,x)=>t+x.n,0)?`<div style="color:var(--muted);font-size:12px;margin-top:8px">Показаны самые ценные предметы</div>`:''}</div>`:`<div class="profile-card" style="margin-top:14px"><div class="profile-card-title">🎒 ИНВЕНТАРЬ</div><div style="color:var(--muted)">Пока пусто</div></div>`}
-  <div class="profile-card" style="margin-top:14px"><div class="profile-card-title">🕘 ИСТОРИЯ ДРОПОВ</div>${dropHistoryHtml(d.drops)}</div>`;
+  <div class="pf-stats">
+    <div><b>${fmt(st.cases||0)}</b><small>Кейсов</small></div>
+    <div><b>${fmt(st.upgrades||0)}</b><small>Апгрейдов</small></div>
+    <div><b>${fmt(st.items||0)}</b><small>Предметов</small></div>
+    <div><b>${fmt(st.withdrawn||0)}</b><small>Выведено</small></div>
+  </div>
+  ${best?`<div class="pf-best" style="--rc:${bc}"><div class="pf-best-ico">${itemIcon(best,64)}</div><div><small>⭐ Лучший дроп за всё время</small><b>${esc(best.name)}</b><span>${coin(16)} ${fmt(best.price)}</span></div></div>`:''}
+  ${fav?`<div class="pp-fav"><span>${fav.icon||'📦'}</span> Любимый кейс: <b>${esc(fav.name)}</b> · открыт ${Number(d.fav.count)||0} раз</div>`:''}
+  <div class="pf-tabs">${[['inv','🎒 Инвентарь'],['drops','🏆 Дропы']].map((t,i)=>`<button data-t="${t[0]}" class="${i?'':'on'}" onclick="ppSet('tab','${t[0]}')">${t[1]}</button>`).join('')}</div>
+  <div id="ppSec">${ppSection()}</div>
+  </div>`;
+}
+function ppSet(k,v){
+  const p=state.pp;if(!p||p[k]===v)return;p[k]=v;
+  if(k==='tab')document.querySelectorAll('#modal .pp .pf-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===v));
+  const e=document.getElementById('ppSec');if(e)e.innerHTML=ppSection();
+}
+function ppSection(){
+  const p=state.pp,d=p.d;
+  if(p.tab==='drops')return dropHistoryHtml(d.drops);
+  const inv=d.inv;
+  if(!inv||!inv.total)return '<div class="empty-state" style="padding:24px">🎒 Инвентарь пуст</div>';
+  const all=(inv.items||[]).map(x=>({it:itemById(x.id),n:Number(x.n)||1})).filter(x=>x.it);
+  const list=all.filter(x=>p.f==='all'||x.it.rarity===p.f).sort((a,b)=>p.sort==='price_asc'?a.it.price-b.it.price:b.it.price-a.it.price);
+  const shown=all.reduce((t,x)=>t+x.n,0);
+  const opt=(o,cur)=>o.map(x=>`<option value="${x[0]}" ${cur===x[0]?'selected':''}>${x[1]}</option>`).join('');
+  return `<div class="pp-sum">${fmt(inv.total)} шт · на ${coin(14)} <b>${fmt(inv.value)}</b></div>
+  <div class="inv-bar">
+    <select class="inv-sel" aria-label="Сортировка" onchange="ppSet('sort',this.value)">${opt([['price_desc','↓ Сначала дорогие'],['price_asc','↑ Сначала дешёвые']],p.sort)}</select>
+    <select class="inv-sel" aria-label="Редкость" onchange="ppSet('f',this.value)">${opt([['all','Все редкости']].concat(['common','rare','epic','legendary','mythic','god'].map(r=>[r,RARITY[r].label])),p.f)}</select>
+  </div>
+  ${list.length?`<div class="inv-grid">${list.map(x=>{const c=(RARITY[x.it.rarity]||RARITY.common).color;return `<div class="item-card" style="--rc:${c};border-color:${c}30;background:linear-gradient(180deg,${c}10,rgba(15,23,42,.95));">${x.n>1?`<b class="pp-n">×${x.n}</b>`:''}<div class="ico">${itemIcon(x.it,60)}</div><div class="nm">${esc(x.it.name)}</div><div class="pr">${coin(16)} ${fmt(x.it.price)}</div></div>`;}).join('')}</div>`:'<div class="empty-state" style="padding:24px">Нет предметов такой редкости</div>'}
+  ${inv.total>shown?'<div class="pp-sum" style="margin-top:10px">Показаны самые ценные предметы</div>':''}`;
 }
 
 function closeModal(){ try{$('#modal').classList.remove('dep-wide');}catch(e){}  if(__depositTimerInt){clearInterval(__depositTimerInt); __depositTimerInt=null;} if(__depositPollingInterval){clearInterval(__depositPollingInterval); __depositPollingInterval=null;} $('#overlay').classList.remove('open'); }
@@ -5204,12 +5276,33 @@ function reelFiller(c,isAllIn,bet){
   return F.pickWeighted(raw,Math.random()).id;
 }
 
+/* отклик прокрутки */
+function feelTick(){try{const h=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback;if(h&&h.selectionChanged)h.selectionChanged();}catch(_){}}
+function feelNear(r,i){
+  const prev=r.near,el=r.items[i];
+  if(prev)prev.classList.remove('near-marker');
+  r.near=el;if(!el)return;
+  el.classList.add('near-marker');
+  r.wrap.style.setProperty('--rc',el.style.getPropertyValue('--rc')||'#58a6ff');
+  const m=r.wrap.querySelector('.roulette-marker');
+  if(m&&m.animate&&!document.documentElement.classList.contains('lite'))m.animate([{transform:'translateX(-50%) scaleX(3)'},{transform:'translateX(-50%) scaleX(1)'}],{duration:110,easing:'ease-out'});
+}
+function feelLand(wrap,el,idx){
+  wrap.querySelectorAll('.near-marker').forEach(x=>x.classList.remove('near-marker'));
+  wrap.classList.remove('rs-live');
+  if(el.classList.contains('landed'))return;
+  el.classList.add('landed');
+  if(idx)return;
+  const big=/rarity-(legendary|mythic|god)/.test(el.className);
+  haptic(big?'heavy':'medium');
+  if(big&&wrap.animate&&!document.documentElement.classList.contains('lite'))wrap.animate([0,-7,6,-4,3,-1,0].map(y=>({transform:'translateY('+y+'px)'})),{duration:420,easing:'ease-out'});
+}
 function startRoulette(c,results, isAllIn){
   const opens=results.length;
   // каждая крутка уникальна: длина ленты, время, манера остановки и точка внутри предмета
   const fastSpin=state.settings.spinType==='fast'||opens>10;
   const MODES=['smooth'];
-  const spinCfg=results.map(()=>{const winIdx=30+Math.floor(Math.random()*10);return{winIdx,len:winIdx+14,time:fastSpin?120:7500+Math.floor(Math.random()*3500),mode:fastSpin?'smooth':MODES[Math.floor(Math.random()*MODES.length)],jitter:(Math.random()-.5)*0.7};});
+  const spinCfg=results.map(()=>{const winIdx=30+Math.floor(Math.random()*10);return{winIdx,len:winIdx+14,time:fastSpin?120:5600+Math.floor(Math.random()*1400),mode:fastSpin?'smooth':MODES[Math.floor(Math.random()*MODES.length)],jitter:(Math.random()-.5)*0.7};});
   
   let html=(isAllIn?`<button class="case-back" onclick="goBackToCase('${c.id}')">← Назад к кейсу</button>`:'')+`<div class="stage"><div class="stage-head">${esc(c.name)}</div>${isAllIn?'':`<div class="stage-case">${c.img?`<img src="${c.img}" onerror="this.style.display='none'">`:`<span>${c.icon||'🎁'}</span>`}</div>`}<div style="display:flex;flex-direction:column;gap:24px;margin-bottom:18px;">`;
   
@@ -5330,19 +5423,26 @@ function startRoulette(c,results, isAllIn){
         }
         track.style.willChange='transform';
         const anim=track.animate(kf,{duration:cfg.time,fill:'forwards'});
-        anim.onfinish=()=>{track.style.transform=T(offset);winEl.classList.add('landed');};
+        anim.onfinish=()=>{track.style.transform=T(offset);feelLand(wrap,winEl,idx);};
         rows.push({anim,track,wrap,step});
       });
-      // тики на каждом пересечении предмета маркером (быстро в начале, редко в конце)
+      // тики, вибрация и «подпрыгивание» предмета на каждом пересечении стрелки
       if(!fastSpin&&rows.length){
-        let last=-1,lastT=0;
+        let lastT=0,lastChange=performance.now();
+        const lite=document.documentElement.classList.contains('lite');
+        rows.forEach(r=>{r.items=r.track.querySelectorAll('.roulette-item');r.last=-1;r.wrap.classList.add('rs-live');});
         const loop=()=>{
           if(finished||!rows.length)return;
-          const r=rows[0];
-          const tx=new DOMMatrix(getComputedStyle(r.track).transform).m41;
-          const i=Math.floor((r.wrap.offsetWidth/2-tx)/r.step);
           const now=performance.now();
-          if(i!==last){last=i;if(now-lastT>45&&!isMuted){sndTick();lastT=now;}}
+          (lite?rows.slice(0,1):rows).forEach((r,n)=>{
+            const tx=new DOMMatrix(getComputedStyle(r.track).transform).m41;
+            const i=Math.floor((r.wrap.offsetWidth/2-tx)/r.step);
+            if(i===r.last)return;
+            feelNear(r,i);r.last=i;
+            if(n)return;
+            const slow=now-lastChange>230;lastChange=now;
+            if(now-lastT>45){lastT=now;if(!isMuted)sndTick(slow);feelTick();}
+          });
           __caseRaf=requestAnimationFrame(loop);
         };
         __caseRaf=requestAnimationFrame(loop);
@@ -5379,7 +5479,7 @@ function startRoulette(c,results, isAllIn){
       bar=note+`<div class="res-actions"><button class="btn-blue res-btn" onclick="sellResult('${inv1.uid}','${c.id}')">Продать за ${coin(18)} ${fmt(it1?it1.price:0)}</button><button class="btn-dark res-btn" onclick="goBackToCase('${c.id}')">Оставить</button>${isAllIn?'':`<button class="btn-gold res-btn" onclick="reopenCase('${c.id}')">🔁 Ещё раз</button>`}</div>`;
     }else bar=resBarHtml();
     setResBar(bar);
-    try{requestAnimationFrame(()=>{const rb=document.getElementById('resBar');if(rb){const r=rb.getBoundingClientRect();if(r.bottom>innerHeight-100)window.scrollBy({top:r.bottom-innerHeight+120,behavior:'smooth'});}});}catch(_){}
+    try{requestAnimationFrame(()=>{const rb=document.getElementById('resBar');if(rb){const r=rb.getBoundingClientRect();const w=document.querySelector('.roulette-wrap'),ls=document.getElementById('liveStrip'),top=ls&&getComputedStyle(ls).position==='fixed'?Math.max(0,ls.getBoundingClientRect().bottom):0,room=w?w.getBoundingClientRect().top-Math.max(top,84)-8:1e9;const dy=Math.min(r.bottom-innerHeight+120,room);if(Math.abs(dy)>4)window.scrollBy({top:dy,behavior:'smooth'});}});}catch(_){}
     renderHeader();
     renderLiveStrip(true);updateLiveDrops();
     try{if(bestItem&&String(bestItem.id).startsWith('coin_'))coinRain(bestItem.price>=1000?70:bestItem.price>=250?45:22);}catch(_){}
