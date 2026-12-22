@@ -1922,6 +1922,9 @@ html.lite .roulette-wrap.rs-live{box-shadow:none!important}
 .ex-foot{margin-top:12px}.ex-sum{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.ex-sum b{color:#fff}
 .ex-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);margin:8px 0 12px;overflow:hidden}.ex-bar i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#4ade80);transition:width .25s ease}
 .inv-sell .inv-below{display:flex;gap:8px;min-width:0;flex:1 1 100%}.inv-sell .inv-below input{flex:1 1 0;min-width:0;width:0}
+.wdm-row{flex-wrap:wrap}.wdm-row .wdm-ok{color:#4ade80;font-weight:800}
+.wdm-ask{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px}.wdm-ask p{flex:1 0 100%;margin:0;font-size:13px;font-weight:800;color:#fbbf24}
+.wdm-ask button{flex:1;padding:11px;border:0;border-radius:12px;font-weight:800;font-family:inherit;cursor:pointer;background:#4ade80;color:#04130a}.wdm-ask button.no{background:rgba(255,255,255,.09);color:#fff}
 </style>
 </head>
 <body>
@@ -3614,7 +3617,7 @@ function renderHelp(){
   const faq=[
    ['Как это работает?','Ты открываешь кейсы за монеты — выпавший предмет попадает в инвентарь. Его можно продать за монеты, улучшить в апгрейде или вывести. Баланс и предметы хранятся на сервере.'],
    ['Как пополнить баланс?','Кнопка «+» в шапке (работает внутри Telegram). Выбери предметы и следуй подсказкам в окне пополнения. Заявки обрабатываются вручную — если ответа долго нет, напиши в поддержку.'],
-   ['Как вывести предмет?','В «Профиле → Инвентарь» у Гарамов и Драгонов есть кнопка 📤. Выводим только их: остальные предметы обменяй на них кнопкой 🔁 (сдача придёт монетами). Выдаём по субботам с 11:30 до 22:30 МСК: время назначается само и видно в профиле в блоке «Мои выводы». Монеты-предметы выводить нельзя — их можно только тратить или менять.'],
+   ['Как вывести предмет?','В «Профиле → Инвентарь» у Гарамов и Драгонов есть кнопка 📤. Выводим только их: остальные предметы обменяй на них кнопкой 🔁 (сдача придёт монетами). Выдаём по субботам с 11:30 до 22:30 МСК: время назначается само и видно в профиле в блоке «Мои выводы». За 5 минут бот спросит, сможешь ли забрать: если ответить «Нет» или молчать 5 минут, заявка отменится и предметы вернутся. На приём трейда 3 минуты. Монеты-предметы выводить нельзя — их можно только тратить или менять.'],
    ['Это честно? Как проверить?','Каждый результат считается заранее по открытому алгоритму (provably fair): сервер заранее показывает хеш своего сида, а после броска ты можешь пересчитать результат сам в окне Fair. Подменить результат после броска нельзя.'],
    ['Что такое RTP ${RTP_PCT}%?'.replace('${RTP_PCT}',typeof RTP_PCT!=='undefined'?RTP_PCT:'—'),'Это доля ставок, которая возвращается игрокам в долгосрочной перспективе. На коротких сериях возможны и большие выигрыши, и проигрыши — это азартная игра, играй только теми деньгами, которые не жалко потерять.'],
    ['Как работает апгрейд?','Выбираешь свои предметы и цель дороже. Чем больше множитель, тем ниже шанс. Шанс показан на колесе до запуска; результат определяет сервер, нажатие кнопки на него не влияет.'],
@@ -7187,6 +7190,11 @@ function cancelDeposit() {
 const WD_DAYS=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
 const WD_HOURS='по субботам с 11:30 до 22:30 МСК';
 function wdWhen(at){const d=new Date(at+3*3600e3),p=n=>String(n).padStart(2,'0');return WD_DAYS[d.getUTCDay()]+' '+p(d.getUTCDate())+'.'+p(d.getUTCMonth()+1)+', '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())+' МСК';}
+function wdHM(at){return new Date(at+3*3600e3).toISOString().slice(11,16);}
+async function wdAnswer(id,yes){
+  const send=async()=>{try{await api('/api/withdraws/answer',{id:id,yes:yes});if(!yes)await apiSync();toast(yes?'Принято, ждём в Roblox':'Заявка отменена, предметы вернулись','ok');haptic('success');}catch(e){toast(esc(e.message),'err');}loadWithdraws();};
+  if(yes)send();else showConfirm('Отменить вывод? Предметы вернутся в инвентарь.',send);
+}
 function wdUntil(at){const s=Math.floor((at-Date.now()-(state.wdSkew||0))/1000);if(s<=0)return 'время выдачи наступило';const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return 'через '+(d?d+' д '+h+' ч':h?h+' ч '+m+' мин':Math.max(1,m)+' мин');}
 async function loadWithdraws(){
   if(state.isDemo||!state.user)return;
@@ -7196,14 +7204,14 @@ function wdMineHtml(){
   if(state.isDemo)return '';
   const l=(state.wdList||[]).filter(r=>r.status==='pending');
   if(!l.length)return '';
-  return '<div class="wdm"><div class="wdm-h">📤 Мои выводы <small>выдаём '+WD_HOURS+'</small></div>'+l.map(r=>'<div class="wdm-row"><div><b>'+(r.slotAt?wdWhen(r.slotAt):'Время назначается')+'</b><small>'+esc((r.items||[]).join(', '))+' · Roblox: '+esc(r.robloxName)+' · №'+esc(r.id)+'</small></div>'+(r.slotAt?'<em data-wdat="'+Number(r.slotAt)+'">'+wdUntil(r.slotAt)+'</em>':'')+'</div>').join('')+'</div>';
+  return '<div class="wdm"><div class="wdm-h">📤 Мои выводы <small>выдаём '+WD_HOURS+'</small></div>'+l.map(r=>'<div class="wdm-row"><div><b>'+(r.slotAt?wdWhen(r.slotAt):'Время назначается')+'</b><small>'+esc((r.items||[]).join(', '))+' · Roblox: '+esc(r.robloxName)+' · №'+esc(r.id)+'</small>'+(r.confirmed?'<small class="wdm-ok">✅ Подтверждено — будь в Roblox</small>':'')+'</div>'+(r.slotAt?'<em data-wdat="'+Number(r.slotAt)+'">'+wdUntil(r.slotAt)+'</em>':'')+(r.ask?'<div class="wdm-ask"><p>Сможешь забрать? Ответь до '+wdHM(r.answerBy)+' МСК</p><button onclick="wdAnswer('+jq(r.id)+',true)">✅ Да, заберу</button><button class="no" onclick="wdAnswer('+jq(r.id)+',false)">❌ Нет</button></div>':'')+'</div>').join('')+'</div>';
 }
 setInterval(()=>document.querySelectorAll('[data-wdat]').forEach(e=>{e.textContent=wdUntil(Number(e.getAttribute('data-wdat')));}),15000);
-setInterval(()=>{if(state.tab==='profile'&&!document.hidden&&(state.wdList||[]).some(r=>r.status==='pending'))loadWithdraws();},60000);
+setInterval(()=>{if(state.tab==='profile'&&!document.hidden&&(state.wdList||[]).some(r=>r.status==='pending'))loadWithdraws();},20000);
 function wdDone(name,data){
   $('#modal').innerHTML='<div class="modal-head"><div class="modal-title">Заявка принята</div><button class="modal-close" onclick="closeModal()">✕</button></div>'
     +'<div class="wdm-done"><small>'+esc(name)+' выдадим</small><b>'+(data.slotAt?wdWhen(data.slotAt):WD_HOURS)+'</b></div>'
-    +'<ol class="bn-how"><li><i>1</i><span>Зайди в Roblox в назначенное время</span></li><li><i>2</i><span>Прими трейд от нашего аккаунта</span></li><li><i>3</i><span>Время всегда видно в профиле, в блоке «Мои выводы»</span></li></ol>'
+    +'<ol class="bn-how"><li><i>1</i><span>За 5 минут бот в Telegram спросит, сможешь ли забрать. Ответь за 5 минут, иначе заявка отменится</span></li><li><i>2</i><span>В своё время зайди в Roblox и прими трейд, на это 3 минуты</span></li><li><i>3</i><span>Очередь может подвинуться вперёд. Время видно в профиле, в блоке «Мои выводы»</span></li></ol>'
     +'<button class="btn btn-accent" style="width:100%" onclick="closeModal()">Понятно</button>';
   $('#overlay').classList.add('open');
 }
