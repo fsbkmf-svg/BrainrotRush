@@ -1854,6 +1854,50 @@ button,.btn,.nav-item,.tab,[onclick]{-webkit-tap-highlight-color:transparent}
 .roulette-wrap.rs-live{box-shadow:inset 0 0 46px color-mix(in srgb,var(--rc,#58a6ff) 26%,transparent)!important;border-color:color-mix(in srgb,var(--rc,#58a6ff) 65%,transparent)!important;transition:box-shadow .18s,border-color .18s}
 html.lite .roulette-wrap.rs-live{box-shadow:none!important}
 .roulette-marker{transition:opacity .4s}.roulette-wrap:has(.roulette-item.landed) .roulette-marker{opacity:.22}
+
+/* ===== bonuses v78 ===== */
+.bn-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.bn-tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 6px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#0d1528,#080e1c);color:#cfdcf2;font-family:inherit;cursor:pointer;text-align:center}
+.bn-tab span{font-size:26px;line-height:1.2}
+.bn-tab b{font-size:14px;color:#fff}
+.bn-tab small{font-size:11px;color:var(--muted);line-height:1.25}
+.bn-tab.on{border-color:#58a6ff;background:linear-gradient(180deg,rgba(88,166,255,.28),rgba(34,211,238,.08));box-shadow:0 0 0 1px rgba(88,166,255,.35),0 8px 24px rgba(88,166,255,.16)}
+.bn-tab.ready small{color:#4ade80;font-weight:800}
+.bn-tab.ready::after{content:'';position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}
+.bn-how{list-style:none;margin:0 0 14px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;border-radius:16px;border:1px dashed rgba(88,166,255,.28);background:rgba(88,166,255,.05)}
+.bn-how li{display:flex;align-items:center;gap:10px;font-size:13px;color:#d6e2f7;line-height:1.35}
+.bn-how i{flex:0 0 22px;height:22px;display:grid;place-items:center;border-radius:50%;background:rgba(88,166,255,.22);color:#9cc8ff;font-style:normal;font-weight:800;font-size:12px}
+.bn-list{display:flex;flex-direction:column;gap:10px}
+.bn-row{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#0d1528,#080e1c)}
+.bn-row.go{border-color:rgba(74,222,128,.4);background:linear-gradient(135deg,rgba(74,222,128,.12),#080e1c 60%)}
+.bn-img{width:60px;height:60px;display:grid;place-items:center;font-size:40px}
+.bn-img img{width:100%;height:100%;object-fit:contain}
+.bn-txt b{display:block;font-size:15px;color:#fff}
+.bn-txt p{margin:3px 0 6px;font-size:12px;line-height:1.35;color:var(--muted)}
+.bn-txt em{font-style:normal;font-size:12px;font-weight:800;color:#e8f0ff}
+.bn-row.go .bn-txt em{color:#4ade80}.bn-row.wait .bn-txt em{color:#fbbf24}
+.bn-btns{display:flex;flex-direction:column;gap:6px}
+.bn-btn{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#e8f0ff;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.bn-row.go .bn-btn:not(.alt){background:linear-gradient(180deg,#4ade80,#22c55e);border-color:transparent;color:#04130a}
+@media(max-width:520px){.bn-row{grid-template-columns:50px minmax(0,1fr)}.bn-img{width:50px;height:50px;font-size:34px}.bn-btns{grid-column:1/-1;flex-direction:row}.bn-btn{flex:1}}
+
+/* ===== menus v78 ===== */
+@media(min-width:601px){#nav.topnav .nav-item .lbl{display:inline!important}}
+@media(min-width:601px) and (max-width:1420px){.topbar{flex-wrap:wrap!important;height:auto!important;padding-top:10px!important;padding-bottom:8px!important}#nav.topnav{order:3;flex:0 0 100%!important;justify-content:center}#nav.topnav .nav-item{padding:11px 16px!important;font-size:14px!important}}
+@media(max-width:600px){.mobile-nav{background:linear-gradient(180deg,rgba(16,25,46,.98),rgba(7,11,22,.99))!important;border-color:rgba(88,166,255,.22)!important;box-shadow:0 12px 32px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07)!important}
+.mobile-nav .nav-item{color:#8fa3c4!important}.mobile-nav .nav-item .ico{transition:transform .2s ease;opacity:.75}.mobile-nav .nav-item.active{color:#fff!important}.mobile-nav .nav-item.active .ico{transform:translateY(-2px) scale(1.18);opacity:1}}
+#modal .set-sec{margin:18px 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8fb8ff}
+#modal .set-row{padding:13px 14px;margin-bottom:8px;border-radius:14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+.inv-sell{flex-wrap:wrap}.inv-sell input{min-width:0;flex:1 1 120px}
+
+/* ===== выводы v79 ===== */
+.wdm{margin-bottom:14px;padding:14px;border-radius:18px;border:1px solid rgba(125,211,252,.35);background:linear-gradient(135deg,rgba(56,189,248,.12),#080e1c 70%)}
+.wdm-h{font-weight:800;color:#fff;margin-bottom:8px}.wdm-h small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+.wdm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
+.wdm-row b{display:block;color:#7dd3fc;font-size:14px}.wdm-row small{display:block;color:var(--muted);font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+.wdm-row em{font-style:normal;font-size:12px;font-weight:800;color:#fbbf24;text-align:right;flex:0 0 auto;max-width:40%}
+.wdm-done{text-align:center;margin:6px 0 16px;padding:18px;border-radius:18px;border:1px solid rgba(125,211,252,.4);background:rgba(56,189,248,.1)}
+.wdm-done small{display:block;color:var(--muted);margin-bottom:6px}.wdm-done b{font-size:20px;color:#fff}
 </style>
 </head>
 <body>
@@ -2966,6 +3010,7 @@ function setTab(t){
   state.tab=t;state.currentCase=null;state.openingView=null;
   if(t!=='upgrade') state.upgrade.lastResult = null;
   if(t==='weekly'){loadWeekly();loadGw();loadRanks();}
+  if(t==='profile')loadWithdraws();
   if(t==='profile'||t==='ranks'||t==='cases')loadRanks();
   renderNav();render(true);window.scrollTo({top:0,behavior:'smooth'});
   haptic('light');
@@ -3469,7 +3514,7 @@ function freeBlock(c){const f=(state.free||{})[c.id];return (f&&f.lock)||'';}
 function freeLeft(c){const f=(state.free||{})[c.id];const now=Date.now()+(state.freeSkew||0);return f&&f.next>now?f.next-now:0;}
 function freeFmt(ms){const t=Math.ceil(ms/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60;return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':');}
 async function loadFree(){if(state.isDemo||!state.user)return;try{const d=await api('/api/free');state.free=d.cases||{};setTimeout(navDots,0);if(d.now)state.freeSkew=d.now-Date.now();if(state.tab==='cases'||state.tab==='weekly')preserveScroll(()=>render(false));}catch(_){}}
-setInterval(()=>{document.querySelectorAll('[data-free]').forEach(el=>{const c=CASES.find(x=>x.id===el.getAttribute('data-free'));if(!c)return;const l=freeLeft(c);if(l<=0){if(state.tab==='cases')render(false);return;}const pre=el.getAttribute('data-pre')||'⏳ ';el.textContent=pre+freeFmt(l);});},1000);
+setInterval(()=>{document.querySelectorAll('[data-free]').forEach(el=>{const c=CASES.find(x=>x.id===el.getAttribute('data-free'));if(!c)return;const l=freeLeft(c);if(l<=0){if(state.tab==='cases')render(false);else if(state.tab==='weekly')preserveScroll(()=>render(false));return;}const pre=el.getAttribute('data-pre')||'⏳ ';el.textContent=pre+freeFmt(l);});},1000);
 let CUSTOM_CATS=[];
 async function loadOdds(){
   loadFree();
@@ -3537,7 +3582,7 @@ function renderHelp(){
   const faq=[
    ['Как это работает?','Ты открываешь кейсы за монеты — выпавший предмет попадает в инвентарь. Его можно продать за монеты, улучшить в апгрейде или вывести. Баланс и предметы хранятся на сервере.'],
    ['Как пополнить баланс?','Кнопка «+» в шапке (работает внутри Telegram). Выбери предметы и следуй подсказкам в окне пополнения. Заявки обрабатываются вручную — если ответа долго нет, напиши в поддержку.'],
-   ['Как вывести предмет?','В «Профиле → Инвентарь» у предмета есть кнопка 📤. Монеты-предметы выводить нельзя — их можно только тратить или менять.'],
+   ['Как вывести предмет?','В «Профиле → Инвентарь» у предмета есть кнопка 📤. Выдаём по субботам с 11:30 до 22:30 МСК: время назначается само и видно в профиле в блоке «Мои выводы». Монеты-предметы выводить нельзя — их можно только тратить или менять.'],
    ['Это честно? Как проверить?','Каждый результат считается заранее по открытому алгоритму (provably fair): сервер заранее показывает хеш своего сида, а после броска ты можешь пересчитать результат сам в окне Fair. Подменить результат после броска нельзя.'],
    ['Что такое RTP ${RTP_PCT}%?'.replace('${RTP_PCT}',typeof RTP_PCT!=='undefined'?RTP_PCT:'—'),'Это доля ставок, которая возвращается игрокам в долгосрочной перспективе. На коротких сериях возможны и большие выигрыши, и проигрыши — это азартная игра, играй только теми деньгами, которые не жалко потерять.'],
    ['Как работает апгрейд?','Выбираешь свои предметы и цель дороже. Чем больше множитель, тем ниже шанс. Шанс показан на колесе до запуска; результат определяет сервер, нажатие кнопки на него не влияет.'],
@@ -3727,13 +3772,50 @@ function freeSectionHtml(){
   const fl=CASES.filter(c=>c.free||c.category==='free');if(!fl.length)return '';
   return '<div class="case-category cat-free" style="--ccr:74,222,128"><div class="sec-title">🆓 Бесплатные кейсы</div><div class="cases-grid">'+fl.map(c=>caseCardHtml(c,'free')).join('')+'</div></div>';
 }
-function renderWeekly(){return '<div class="page-title">🎁 Бонусы</div>'+'<div class="bn-nav"><button onclick="bnGo(\'bn-rank\')">🏅 Ранги</button><button onclick="bnGo(\'bn-free\')">🆓 Бесплатные кейсы</button><button onclick="bnGo(\'bn-week\')">📅 Еженедельные</button></div>'+bonusRankHtml()+gwSectionHtml()+freeSectionHtml().replace('<div class="case-category cat-free"','<div id="bn-free" class="case-category cat-free"')+renderWeekly0().replace('<div class="page-title">🎁 Бонусы</div>','').replace('<div class="page-sub">','<div class="sec-title" id="bn-week" style="margin-top:26px">📅 Еженедельные награды</div><div class="page-sub">');}
+function bnTab(t){if(state.bnTab===t)return;state.bnTab=t;render(false);}
+function bnRankReady(){return !!(RK&&!RK.err&&RK.ranks.some(r=>r.reward>0&&r.reached&&!r.claimed));}
+function bnWeekReady(){return !!((WK&&WK.tiers&&WK.enabled&&WK.tiers.some(t=>t.reached&&!t.claimed))||(WD&&!WD.demo&&!WD.err&&WD.canClaim&&!WD.claimed));}
+function bnHow(steps){return '<ol class="bn-how">'+steps.map((t,i)=>'<li><i>'+(i+1)+'</i><span>'+t+'</span></li>').join('')+'</ol>';}
+function bnFreeRow(c){
+  const lock=freeBlock(c),left=freeLeft(c);
+  const img=c.img?'<img src="'+esc(c.img)+'" alt="" onerror="this.outerHTML=\''+(c.icon||'🎁')+'\'">':(c.icon||'🎁');
+  let st,cls='go',btn='Открыть';
+  if(lock){st='🔒 '+esc(lock);cls='lock';btn='Подробнее';}
+  else if(left>0){st='<span data-free="'+c.id+'" data-pre="⏳ Через ">⏳ Через '+freeFmt(left)+'</span>';cls='wait';btn='Посмотреть';}
+  else if(!(state.free||{})[c.id]){st='Бесплатно';cls='';}
+  else st='✅ Можно открыть'+(c.gate==='ref'&&state.free[c.id].tokens>0?' · токенов: '+state.free[c.id].tokens:'');
+  return '<div class="bn-row '+cls+'"><div class="bn-img">'+img+'</div><div class="bn-txt"><b>'+esc(c.name)+'</b><p>'+esc(c.desc||'')+'</p><em>'+st+'</em></div><div class="bn-btns"><button class="bn-btn" onclick="openCase(\''+c.id+'\')">'+btn+'</button>'+(c.gate==='ref'?'<button class="bn-btn alt" onclick="setTab(\'profile\')">Позвать друга</button>':'')+'</div></div>';
+}
+function renderWeekly(){
+  const fl=CASES.filter(c=>c.free||c.category==='free');
+  const ready={free:freeReady(),rank:bnRankReady(),week:bnWeekReady()};
+  const tab=state.bnTab||(ready.rank?'rank':ready.week?'week':'free');
+  let rankSt='Растёт от ставок';
+  if(ready.rank)rankSt='Есть награда!';
+  else if(RK&&!RK.err){const nx=RK.ranks[RK.idx+1];rankSt=nx?'Ещё '+fmt(Math.max(0,nx.wager-RK.wagered))+' ставок':'Максимальный';}
+  let weekSt='Раз в неделю';
+  if(ready.week)weekSt='Есть награда!';
+  else if(WK&&WK.tiers&&WK.enabled){const n=WK.tiers.find(t=>!t.reached);weekSt=n?'Ещё '+fmt(Math.ceil(n.wager-WK.wagered))+' ставок':'Всё набрано';}
+  const tabs=[['free','🎁','Бесплатно',ready.free?'Можно открыть!':fl.length+' кейса'],['rank','🏅','Ранг',rankSt],['week','📅','Неделя',weekSt]];
+  let body;
+  if(tab==='rank'){
+    body=bnHow(['Открывай кейсы, делай апгрейды и мистери','Все ставки складываются и поднимают ранг','Забери награду за новый ранг кнопкой «Забрать»'])+bonusRankHtml();
+  }else if(tab==='week'){
+    body=bnHow(['Делай ставки с понедельника по воскресенье','Дошёл до нужной суммы — забирай монеты','В понедельник счётчик начинается заново'])+renderWeekly0()+wdHtml();
+  }else{
+    body=bnHow(['Выбери кейс ниже','Выполни условие, оно написано под названием','Открой бесплатно и забери предмет'])+'<div class="bn-list">'+(fl.map(bnFreeRow).join('')||'<div class="empty-state">Бесплатных кейсов сейчас нет</div>')+'</div>';
+  }
+  return '<div class="page-title">🎁 Бонусы</div><div class="page-sub">Что можно получить бесплатно и что для этого сделать</div>'
+    +gwSectionHtml()
+    +'<div class="bn-tabs">'+tabs.map(t=>'<button class="bn-tab'+(tab===t[0]?' on':'')+(ready[t[0]]?' ready':'')+'" onclick="bnTab(\''+t[0]+'\')"><span>'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></button>').join('')+'</div>'
+    +'<div class="bn-body">'+body+'</div>';
+}
 function renderWeekly0(){
-  const head='<div class="page-title">🎁 Бонусы</div><div class="page-sub">Еженедельные награды: делайте ставки в кейсах, апгрейде и мистери и забирайте монеты. Неделя ставок обновляется в понедельник в 00:00 по Москве.</div>';
-  if(!WK)return head+wdHtml()+'<div class="empty-state">Загрузка…</div>';
-  if(WK.demo)return head+wdHtml()+'<div class="empty-state"><div class="es-ico">🎁</div>Доступно при подключении к серверу</div>';
-  if(WK.err)return head+wdHtml()+'<div class="empty-state"><div class="es-ico">⚠️</div>'+esc(WK.err)+'<br><button class="btn btn-accent" style="margin-top:12px" onclick="loadWeekly()">Повторить</button></div>';
-  if(!WK.enabled)return head+wdHtml()+'<div class="empty-state">Еженедельные награды сейчас отключены</div>';
+  const head='';
+  if(!WK)return head+'<div class="empty-state">Загрузка…</div>';
+  if(WK.demo)return head+'<div class="empty-state"><div class="es-ico">🎁</div>Доступно при подключении к серверу</div>';
+  if(WK.err)return head+'<div class="empty-state"><div class="es-ico">⚠️</div>'+esc(WK.err)+'<br><button class="btn btn-accent" style="margin-top:12px" onclick="loadWeekly()">Повторить</button></div>';
+  if(!WK.enabled)return head+'<div class="empty-state">Еженедельные награды сейчас отключены</div>';
   const max=Math.max(...WK.tiers.map(t=>t.wager)),pct=Math.min(100,WK.wagered/max*100);
   const next=WK.tiers.find(t=>!t.reached);
   const tiers=WK.tiers.map(t=>{
@@ -3741,7 +3823,7 @@ function renderWeekly0(){
     const btn=t.claimed?'<button class="btn btn-ghost" style="width:100%" disabled>Получено ✓</button>':t.reached?'<button class="btn btn-accent" style="width:100%" onclick="claimWeekly('+jq(t.id)+')">Забрать</button>':'<button class="btn btn-ghost" style="width:100%" disabled>Ещё '+fmt(Math.ceil(t.wager-WK.wagered))+'</button>';
     return '<div class="wk-tier '+st+'"><div class="wk-need">Ставок за неделю: '+fmt(t.wager)+'</div><div class="wk-rew">'+coin(24)+' '+fmt(t.reward)+'</div>'+btn+'</div>';
   }).join('');
-  return head+wdHtml()+'<div class="wk-head"><div class="wk-box"><b>До обновления недели</b><span id="wkTimer">'+wkLeft()+'</span></div><div class="wk-box"><b>Ваши ставки за неделю</b><span>'+coin(22)+' '+fmt(WK.wagered)+'</span><div class="wk-bar"><i style="width:'+pct+'%"></i></div><div style="font-size:12px;color:var(--muted)">'+(next?'До следующей награды: '+fmt(Math.ceil(next.wager-WK.wagered)):'Все награды недели открыты 🎉')+'</div></div></div><div class="wk-grid">'+tiers+'</div>';
+  return head+'<div class="wk-head"><div class="wk-box"><b>До обновления недели</b><span id="wkTimer">'+wkLeft()+'</span></div><div class="wk-box"><b>Ваши ставки за неделю</b><span>'+coin(22)+' '+fmt(WK.wagered)+'</span><div class="wk-bar"><i style="width:'+pct+'%"></i></div><div style="font-size:12px;color:var(--muted)">'+(next?'До следующей награды: '+fmt(Math.ceil(next.wager-WK.wagered)):'Все награды недели открыты 🎉')+'</div></div></div><div class="wk-grid">'+tiers+'</div>';
 }
 
 
@@ -4667,6 +4749,7 @@ function renderAdmin(){
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">${fb('pending','Ожидают')}${fb('approved','Одобренные')}${fb('done','Выполненные')}${fb('rejected','Отклонённые')}<button class="btn btn-dark" onclick="adminLoadQueue()">🔄</button></div>
       ${rows.length?rows.map((r,i)=>`<div class="adm-q"><div class="meta"><b>${f==='pending'?'#'+(i+1)+' · ':''}${r.type==='deposit'?'📥 Пополнение':'📤 Вывод'}</b> <small>${esc(r.id)} · ${new Date(r.createdAt).toLocaleString('ru-RU')}</small><br>
         Игрок: <b>${esc(r.username||'—')}</b> <small>(${esc(r.tgId)})</small> · Roblox: <b>${esc(r.robloxName||'—')}</b><br>
+        ${r.type==='withdraw'&&r.slotAt?`🕒 Выдать: <b style="color:#7dd3fc">${wdWhen(r.slotAt)}</b><br>`:''}
         ${r.type==='deposit'?`Начислить: <b style="color:var(--gold)">${fmt(r.amount)}</b>${r.bonus?` <small>(бонус ${fmt(r.bonus)})</small>`:''} · `:`Стоимость: <b style="color:var(--gold)">${fmt(r.value)}</b> · `}<small>${esc(r.items.map(x=>x.name+(x.count>1?' ×'+x.count:'')).join(', ')).slice(0,300)}</small>${r.status!=='pending'?`<br><small>${stl[r.status]||r.status}</small>`:''}</div>
         ${r.status==='pending'?`<div class="acts"><button class="btn btn-accent" onclick="adminReqAct('${esc(r.id)}','ok')">${r.type==='deposit'?'✅ Одобрить':'✅ Выполнено'}</button><button class="btn btn-danger" onclick="adminReqAct('${esc(r.id)}','no')">❌ Отклонить</button></div>`:''}</div>`).join(''):'<div style="color:var(--muted);padding:20px;text-align:center">Пусто</div>'}
     </div>`;
@@ -4755,6 +4838,7 @@ function renderAdmin(){
 function setPfTab(t){if((state.pfTab||'inv')===t)return;state.pfTab=t;preserveScroll(()=>render(false));}
 function renderProfile(){
   if(!state.user)return '<div class="empty-state">Сначала войдите</div>';
+  if(state.wdList===undefined&&!state.isDemo){state.wdList=null;setTimeout(loadWithdraws,0);}
   const LF=state.life||{};
   const casesOpened=Math.max(LF.cases||0,state.history.filter(h=>h.type==='case').length);
   const upgradesDone=Math.max(LF.upgrades||0,state.history.filter(h=>h.type==='upgrade_win'||h.type==='upgrade_lose').length);
@@ -4795,6 +4879,7 @@ function renderProfile(){
     <div><b>${fmt(totalWithdrawn)}</b><small>Выведено</small></div>
   </div>
   ${(()=>{const b=state.best&&itemById(state.best.itemId)?{it:itemById(state.best.itemId),date:state.best.date}:(bestDropItem?{it:bestDropItem,date:null}:null);if(!b)return '';const col=(RARITY[b.it.rarity]||RARITY.common).color;return `<div class="pf-best" style="--rc:${col}"><div class="pf-best-ico">${itemIcon(b.it,64)}</div><div><small>⭐ Лучший дроп за всё время</small><b>${esc(b.it.name)}</b><span>${coin(16)} ${fmt(b.it.price)}${b.date?' · '+new Date(b.date).toLocaleDateString('ru-RU'):''}</span></div></div>`;})()}
+  ${wdMineHtml()}
   ${pfMoreHtml()}
   <div class="pf-tabs">${[['inv','🎒 Инвентарь'],['drops','🏆 Дропы'],['ops','🧾 Операции']].map(t=>`<button class="${(state.pfTab||'inv')===t[0]?'on':''}" onclick="setPfTab('${t[0]}')">${t[1]}</button>`).join('')}</div>
   <div class="pf-section">${(state.pfTab||'inv')==='inv'?renderInventory():state.pfTab==='drops'?dropHistoryHtml(histToDrops(state.history,60)):renderHistory()}</div>`;
@@ -7058,6 +7143,31 @@ function cancelDeposit() {
   closeModal();
 }
 
+/* выводы по расписанию: суббота 11:30–22:30 МСК */
+const WD_DAYS=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const WD_HOURS='по субботам с 11:30 до 22:30 МСК';
+function wdWhen(at){const d=new Date(at+3*3600e3),p=n=>String(n).padStart(2,'0');return WD_DAYS[d.getUTCDay()]+' '+p(d.getUTCDate())+'.'+p(d.getUTCMonth()+1)+', '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())+' МСК';}
+function wdUntil(at){const s=Math.floor((at-Date.now()-(state.wdSkew||0))/1000);if(s<=0)return 'время выдачи наступило';const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return 'через '+(d?d+' д '+h+' ч':h?h+' ч '+m+' мин':Math.max(1,m)+' мин');}
+async function loadWithdraws(){
+  if(state.isDemo||!state.user)return;
+  try{const d=await api('/api/withdraws');state.wdList=d.requests||[];state.wdSkew=d.now?d.now-Date.now():0;if(state.tab==='profile')preserveScroll(()=>render(false));}catch(_){}
+}
+function wdMineHtml(){
+  if(state.isDemo)return '';
+  const l=(state.wdList||[]).filter(r=>r.status==='pending');
+  if(!l.length)return '';
+  return '<div class="wdm"><div class="wdm-h">📤 Мои выводы <small>выдаём '+WD_HOURS+'</small></div>'+l.map(r=>'<div class="wdm-row"><div><b>'+(r.slotAt?wdWhen(r.slotAt):'Время назначается')+'</b><small>'+esc((r.items||[]).join(', '))+' · Roblox: '+esc(r.robloxName)+' · №'+esc(r.id)+'</small></div>'+(r.slotAt?'<em data-wdat="'+Number(r.slotAt)+'">'+wdUntil(r.slotAt)+'</em>':'')+'</div>').join('')+'</div>';
+}
+setInterval(()=>document.querySelectorAll('[data-wdat]').forEach(e=>{e.textContent=wdUntil(Number(e.getAttribute('data-wdat')));}),15000);
+setInterval(()=>{if(state.tab==='profile'&&!document.hidden&&(state.wdList||[]).some(r=>r.status==='pending'))loadWithdraws();},60000);
+function wdDone(name,data){
+  $('#modal').innerHTML='<div class="modal-head"><div class="modal-title">📤 Заявка принята</div><button class="modal-close" onclick="closeModal()">✕</button></div>'
+    +'<div class="wdm-done"><small>'+esc(name)+' выдадим</small><b>'+(data.slotAt?wdWhen(data.slotAt):WD_HOURS)+'</b></div>'
+    +'<ol class="bn-how"><li><i>1</i><span>Зайди в Roblox в назначенное время</span></li><li><i>2</i><span>Прими трейд от нашего аккаунта</span></li><li><i>3</i><span>Время всегда видно в профиле, в блоке «Мои выводы»</span></li></ol>'
+    +'<button class="btn btn-accent" style="width:100%" onclick="closeModal()">Понятно</button>';
+  $('#overlay').classList.add('open');
+}
+
 async function withdrawItem(uid) {
     if (state.isDemo) { toast('💡 Вывод доступен только через Telegram-бота', 'warning'); return; }
     const invItem = state.inventory.find(i => i.uid === uid);
@@ -7066,7 +7176,7 @@ async function withdrawItem(uid) {
     if (!item) return;
 
     showPrompt('Введите ваш ник в Roblox для вывода:', state.user?.robloxName || '', async (robloxName) => {
-        showConfirm(`Вывести «${item.name}» в игру Roblox?\nУчтите, что вывод происходит вручную по расписанию.`, async () => {
+        showConfirm(`Вывести «${item.name}» в игру Roblox?\nВыдаём вручную ${WD_HOURS}. Время назначится само.`, async () => {
             try {
                 const response = await secureFetch(`${SERVER_URL}/api/withdraw`, {
                     method: 'POST',
@@ -7080,18 +7190,21 @@ async function withdrawItem(uid) {
                     })
                 });
 
-                if (!response.ok) throw new Error('Ошибка сервера');
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(data.error || data.message || 'Ошибка сервера');
 
                 state.inventory = state.inventory.filter(i => i.uid !== uid);
                 await apiSync();
                 saveLocalState();
                 preserveScroll(() => render(false));
-                toast(`Заявка на вывод ${item.name} создана! Ожидайте выдачи в игре.`, 'ok');
+                wdDone(item.name, data);
+                loadWithdraws();
                 haptic('success');
 
             } catch (error) {
                 console.error(error);
-                toast('Ошибка связи с сервером. Проверьте заявку в Discord.', 'err');
+                toast(esc(error.message || 'Ошибка связи с сервером'), 'err');
+                loadWithdraws();
             }
         });
     });
@@ -7237,7 +7350,7 @@ function pfMoreHtml(){
 }
 function pfFold(el,k){const b=el.parentElement;b.classList.toggle('open');state.pfOpen=state.pfOpen||{};state.pfOpen[k]=b.classList.contains('open');}
 function rkToggle(){state.rkAll=!state.rkAll;preserveScroll(()=>render(false));}
-function bnGo(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}
+
 function bonusRankHtml(){
   let h=rankSectionHtml();
   const can=/claimRank\(/.test(h),open=state.rkAll||can;
