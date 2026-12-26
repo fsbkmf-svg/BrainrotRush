@@ -1925,6 +1925,115 @@ html.lite .roulette-wrap.rs-live{box-shadow:none!important}
 .wdm-row{flex-wrap:wrap}.wdm-row .wdm-ok{color:#4ade80;font-weight:800}
 .wdm-ask{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px}.wdm-ask p{flex:1 0 100%;margin:0;font-size:13px;font-weight:800;color:#fbbf24}
 .wdm-ask button{flex:1;padding:11px;border:0;border-radius:12px;font-weight:800;font-family:inherit;cursor:pointer;background:#4ade80;color:#04130a}.wdm-ask button.no{background:rgba(255,255,255,.09);color:#fff}
+
+/* 3D-открытие кейса */
+#k3Demo{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);z-index:900;border:0;border-radius:999px;padding:11px 18px;font-weight:900;font-size:13px;white-space:nowrap;color:#3b1d00;background:linear-gradient(#ffe27a,#ffb320);box-shadow:0 6px 22px rgba(255,170,30,.45);cursor:pointer}
+.k3{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 55%,var(--s2),var(--s1) 75%);cursor:pointer;animation:k3in .25s ease both;transition:opacity .3s}
+.k3.out{opacity:0}
+.k3-world{position:absolute;inset:0;overflow:hidden;animation:k3zoom 3s ease-in-out both}
+.k3-aura{position:absolute;left:50%;top:52%;width:130vmin;height:130vmin;margin:-65vmin;border-radius:50%;background:radial-gradient(circle,var(--gl),transparent 62%);opacity:.22;transition:opacity .4s;animation:k3breathe 2.6s ease-in-out}
+.k3-spot{position:absolute;top:-15%;width:130px;height:95%;background:linear-gradient(var(--gl),transparent 85%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);opacity:.2;transform-origin:50% 0}
+.k3-spot.l{left:-5%;animation:k3spotl 5s ease-in-out both}.k3-spot.r{right:-5%;animation:k3spotr 5s ease-in-out both}
+.k3-rays{position:absolute;left:50%;top:52%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;background:repeating-conic-gradient(var(--gl) 0 4deg,transparent 4deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 55%);mask-image:radial-gradient(circle,#000 0,transparent 55%);opacity:.07;transition:opacity .4s;animation:k3spin 8s linear both}
+.k3-rays.two{animation-direction:reverse;opacity:.05}
+.k3-grid{position:absolute;left:-60%;right:-60%;bottom:-6%;height:42%;background:linear-gradient(var(--t) 2px,transparent 2px) 0 0/44px 44px,linear-gradient(90deg,var(--t) 2px,transparent 2px) 0 0/44px 44px;transform:perspective(300px) rotateX(62deg);transform-origin:50% 0;opacity:.2;-webkit-mask-image:linear-gradient(transparent,#000 50%);mask-image:linear-gradient(transparent,#000 50%)}
+.k3-float i,.k3-fount i{position:absolute;display:block;font-style:normal;font-size:18px;line-height:1;color:#fff}
+.k3-float i{bottom:-30px;opacity:0;animation:k3float var(--t) var(--d) linear infinite}
+i.p-ember{width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 10px 2px var(--gl)}
+i.p-coin{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffc21f 55%,#b36b00);box-shadow:inset 0 0 0 2px #ffe27a}
+i.p-gem{width:14px;height:14px;background:linear-gradient(135deg,#fff,#6fe6ff 45%,#146fc0);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%)}
+.k3-title{position:relative;font-size:clamp(34px,10vw,58px);font-weight:900;letter-spacing:.05em;color:#fff;text-shadow:0 0 6px var(--gl),0 0 30px var(--gl),0 4px 0 var(--b),0 6px 0 rgba(0,0,0,.45);opacity:0;z-index:4;white-space:nowrap;animation:k3title .5s .7s cubic-bezier(.2,1.8,.4,1) forwards}
+.k3-stage{transition:opacity .45s,transform .45s}
+.k3-scene{position:relative;width:320px;height:320px;perspective:900px;margin-top:40px}
+.k3-floor{position:absolute;left:-10px;right:-10px;bottom:20px;height:84px;border-radius:50%;background:radial-gradient(ellipse,var(--gl),transparent 68%);opacity:.6;animation:k3floor .8s ease both}
+.k3-ring{position:absolute;left:30px;right:30px;bottom:38px;height:54px;border-radius:50%;border:3px solid var(--t);opacity:0}
+.k3.hit .k3-ring{animation:k3ring .6s ease-out}
+.k3.hit:not(.open) .k3-stage{animation:k3quake .3s}
+.k3.open:not(.show) .k3-stage{animation:k3quake .5s}
+.k3-suck{position:absolute;left:50%;top:52%}
+.k3-suck i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px var(--gl);opacity:0;animation:k3suck .55s var(--d) ease-in}
+.k3-move{position:absolute;left:50%;top:55%;width:0;height:0;transform-style:preserve-3d;animation:k3drop .8s cubic-bezier(.3,.7,.3,1) both,k3shake 1.65s .9s linear both}
+.k3-box{position:absolute;width:250px;height:100px;left:-125px;top:-20px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-22deg);transition:transform .7s cubic-bezier(.2,.9,.3,1)}
+.k3-f{position:absolute;box-sizing:border-box;border:9px solid var(--t);border-radius:7px;background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(0,0,0,.18) 30px 33px),linear-gradient(165deg,var(--a),var(--b));box-shadow:inset 0 0 0 3px rgba(0,0,0,.45),inset 0 4px 0 3px rgba(255,255,255,.14),inset 0 0 24px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.5);backface-visibility:hidden}
+.k3-front,.k3-back{width:250px;height:100px;left:0;top:0}
+.k3-front{transform:translateZ(70px)}
+.k3-back{transform:rotateY(180deg) translateZ(70px)}
+.k3-left,.k3-right{width:140px;height:100px;left:55px;top:0}
+.k3-left{transform:rotateY(-90deg) translateZ(125px)}
+.k3-right{transform:rotateY(90deg) translateZ(125px);filter:brightness(.7)}
+.k3-bottom,.k3-ltop,.k3-glow{width:250px;height:140px;left:0}
+.k3-bottom{top:-20px;transform:rotateX(-90deg) translateZ(50px)}
+.k3-glow{position:absolute;top:-70px;transform:rotateX(90deg);background:radial-gradient(ellipse,#fff,var(--gl) 55%,var(--b));opacity:0;transition:opacity .2s}
+.k3-lid{position:absolute;left:0;top:-46px;width:250px;height:46px;transform-style:preserve-3d;transform-origin:50% 100% -70px;transition:transform .6s cubic-bezier(.25,1.6,.45,1)}
+.k3-ltop{top:-70px;transform:rotateX(90deg);backface-visibility:visible}
+.k3-lfront{width:250px;height:46px;left:0;top:0;transform:translateZ(70px);backface-visibility:visible;border-width:7px}
+.k3-lleft,.k3-lright{width:140px;height:46px;left:55px;top:0;backface-visibility:visible;border-width:7px}
+.k3-lleft{transform:rotateY(-90deg) translateZ(125px)}
+.k3-lright{transform:rotateY(90deg) translateZ(125px);filter:brightness(.7)}
+.k3-curl{position:absolute;bottom:4px;width:44px;height:44px;fill:none;stroke:var(--t);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.k3-curl.l{left:2px}.k3-curl.r{right:2px;transform:scaleX(-1)}
+.k3-ltop .k3-curl{bottom:auto;top:12px;width:56px;height:56px}
+.k3-crown{position:absolute;left:50%;top:6px;width:34px;height:24px;margin-left:-17px;fill:var(--t);filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.k3-ltop .k3-crown{top:34px;width:80px;height:56px;margin-left:-40px}
+.k3-gem{position:absolute;width:12px;height:12px;background:radial-gradient(circle at 35% 35%,#fff,var(--g) 50%,var(--b));box-shadow:0 0 0 2px var(--t),0 0 10px var(--gl);border-radius:3px}
+.k3-gem.tl{left:-7px;top:-7px}.k3-gem.tr{right:-7px;top:-7px}.k3-gem.bl{left:-7px;bottom:-7px}.k3-gem.br{right:-7px;bottom:-7px}
+.k3-ribbon{position:absolute;left:34px;right:34px;bottom:12px;height:36px;display:flex;align-items:center;justify-content:center;font-size:19px;letter-spacing:.06em;font-weight:900;color:var(--t);white-space:nowrap;background:rgba(0,0,0,.45);border:2px solid var(--t);border-radius:6px;text-shadow:0 2px 0 #000,0 0 10px var(--gl)}
+.k3-seam{position:absolute;left:-6px;right:-6px;top:-13px;height:6px;border-radius:3px;background:#fff;box-shadow:0 0 14px 5px var(--gl);opacity:0;animation:k3seam 1.55s 1s ease-in both}
+.k3-lock{position:absolute;left:50%;bottom:-16px;width:34px;height:30px;margin-left:-17px;background:var(--t);border:2px solid rgba(0,0,0,.5);border-radius:4px 4px 12px 12px;z-index:1}
+.k3-lock:after{content:'';position:absolute;left:50%;top:9px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--b)}
+.k3-burst{position:absolute;left:50%;top:172px;width:0;height:0;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.k3-core{position:absolute;left:-180px;top:-125px;width:360px;height:210px;background:radial-gradient(ellipse,#fff 0 12%,var(--gl) 30%,transparent 68%)}
+.k3-star{position:absolute;left:-280px;top:-300px;width:560px;height:560px;background:repeating-conic-gradient(#fff 0 3deg,transparent 3deg 9deg,var(--gl) 9deg 11deg,transparent 11deg 23deg);-webkit-mask-image:radial-gradient(circle,#000 6%,transparent 58%);mask-image:radial-gradient(circle,#000 6%,transparent 58%);animation:k3spin 5s linear infinite}
+.k3-wave{position:absolute;left:50%;top:170px;width:120px;height:120px;margin:-60px;border-radius:50%;border:8px solid #fff;box-shadow:0 0 30px var(--gl),inset 0 0 30px var(--gl);opacity:0}
+.k3-fount{position:absolute;left:50%;top:165px}
+.k3-fount i{opacity:0}
+.k3-hero{position:absolute;left:50%;top:54%;width:min(100vw,560px);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2;opacity:0}
+.k3-hero img{position:relative;width:104%;aspect-ratio:3/2;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 68%,transparent 100%);mask-image:radial-gradient(ellipse closest-side,#000 68%,transparent 100%)}
+.k3-halo{position:absolute;left:50%;top:40%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--gl),transparent 55%);opacity:.6}
+.k3-name{position:relative;margin-top:2px;padding:9px 26px;border-radius:999px;font-size:22px;font-weight:900;letter-spacing:.08em;color:#fff;background:linear-gradient(var(--a),var(--b));border:3px solid var(--t);box-shadow:0 0 24px var(--gl);text-shadow:0 2px 0 #000}
+.k3-confetti i{position:absolute;top:-20px;width:8px;height:14px;opacity:0}
+.k3-skip{position:relative;z-index:4;font-size:13px;font-weight:700;color:rgba(255,255,255,.65)}
+.k3-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+.k3.open .k3-lid{transform:rotateX(106deg)}
+.k3.open .k3-box{transform:rotateX(-27deg) rotateY(-8deg) scale(1.1)}
+.k3.open .k3-glow{opacity:1}
+.k3.open .k3-rays{opacity:.3}
+.k3.open .k3-aura{opacity:.65}
+.k3.open .k3-lock{opacity:0}
+.k3.open .k3-burst{animation:k3burst 1.3s ease-out forwards}
+.k3.open .k3-wave{animation:k3wave .8s ease-out}
+.k3.open .k3-wave.two{animation:k3wave 1s .18s ease-out}
+.k3.open .k3-fount i{animation:k3fount 1.7s var(--d) linear forwards}
+.k3.open .k3-confetti i{animation:k3fall 2.2s calc(var(--d) + .2s) ease-in forwards}
+.k3.open .k3-flash{animation:k3flash .45s ease-out}
+.k3.show .k3-stage{opacity:0;transform:translateY(120px) scale(.7)}
+.k3.show .k3-hero{opacity:1}
+.k3.show .k3-hero img{animation:k3hero .75s cubic-bezier(.2,1.5,.35,1) both,k3bob 1.9s .75s ease-in-out both}
+.k3.show .k3-name{animation:k3title .5s .35s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes k3in{from{opacity:0}}
+@keyframes k3zoom{0%{transform:scale(1)}82%{transform:scale(1.12)}100%{transform:scale(1.02)}}
+@keyframes k3breathe{50%{transform:scale(1.18)}}
+@keyframes k3spotl{0%{transform:rotate(-8deg)}50%{transform:rotate(-38deg)}100%{transform:rotate(-20deg)}}
+@keyframes k3spotr{0%{transform:rotate(8deg)}50%{transform:rotate(38deg)}100%{transform:rotate(20deg)}}
+@keyframes k3float{0%{opacity:0;transform:scale(var(--s))}15%,80%{opacity:.75}100%{opacity:0;transform:translate(var(--x),-105vh) rotate(280deg) scale(var(--s))}}
+.k3p-snow .k3-float i{bottom:auto;top:-30px;animation-name:k3snow}
+@keyframes k3snow{0%{opacity:0}15%,80%{opacity:.85}100%{opacity:0;transform:translate(var(--x),105vh) rotate(200deg) scale(var(--s))}}
+@keyframes k3spin{to{transform:rotate(90deg)}}
+@keyframes k3title{from{opacity:0;transform:scale(2.4)}to{opacity:1;transform:none}}
+@keyframes k3floor{from{opacity:0;transform:scale(.2)}}
+@keyframes k3ring{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes k3quake{0%,100%{transform:none}20%{transform:translate(-9px,6px)}40%{transform:translate(8px,-7px)}60%{transform:translate(-6px,-3px)}80%{transform:translate(4px,4px)}}
+@keyframes k3suck{0%{opacity:0;transform:translate(var(--x),var(--y))}40%{opacity:1}100%{opacity:0;transform:none}}
+@keyframes k3seam{0%{opacity:0;transform:scaleX(.1)}100%{opacity:1;transform:none}}
+@keyframes k3drop{0%{transform:translateY(-460px) rotateY(-360deg) scale(.6)}72%{transform:translateY(10px) rotateY(0) scale(1.2,.72)}86%{transform:translateY(-18px) scale(.92,1.12)}100%{transform:none}}
+@keyframes k3shake{0%{transform:none}9%{transform:rotateZ(-2deg)}20%{transform:rotateZ(2deg)}31%{transform:rotateZ(-3deg) scale(1.02)}42%{transform:rotateZ(3deg)}52%{transform:rotateZ(-4deg) scale(1.05)}61%{transform:rotateZ(5deg)}70%{transform:translateY(-14px) rotateZ(-6deg) scale(1.1)}78%{transform:translateY(0) rotateZ(6deg) scale(1.08)}85%{transform:translateY(-18px) rotateZ(-8deg) scale(1.15)}92%{transform:rotateZ(7deg) scale(1.18,1.02)}96%{transform:scale(1.22,.82)}100%{transform:none}}
+@keyframes k3burst{0%{opacity:0;transform:scale(.1)}20%{opacity:1;transform:scale(1.4)}55%{opacity:1;transform:scale(1.05)}100%{opacity:.6;transform:scale(1.1)}}
+@keyframes k3wave{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(6)}}
+@keyframes k3fount{0%{opacity:1;transform:scale(.3);animation-timing-function:cubic-bezier(.1,.7,.4,1)}45%{opacity:1;transform:translate(calc(var(--x)*.6),var(--u)) rotate(calc(var(--r)*.5)) scale(var(--s));animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s))}}
+@keyframes k3fall{0%{opacity:1;transform:none}100%{opacity:.9;transform:translate(var(--x),105vh) rotate(720deg)}}
+@keyframes k3flash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+@keyframes k3hero{0%{transform:translateY(90px) scale(.15) rotate(-12deg)}100%{transform:none}}
+@keyframes k3bob{50%{transform:translateY(-10px) scale(1.035)}}
 </style>
 </head>
 <body>
@@ -5387,7 +5496,10 @@ async function openCaseNow(){
       __pendingCase={case:c,opens:results.length,results,total:paid,unitPrice:paid/results.length,settled:false};
       // пока крутится — баланс показывает только списание, без выигрыша (иначе спойлер)
       if(!state.isDemo&&Number.isFinite(__b0)&&Math.abs(__finalBal-(__b0-paid))>0.009){__pendingCase.holdBal=__finalBal;state.balance=Math.max(0,__b0-paid);updateBalance(state.balance);}
-      saveLocalState();renderHeader();startRoulette(c,results,!!data.allIn);
+      saveLocalState();renderHeader();
+      // окуп больше 3x — сначала 3D-открытие кейса
+      if(paid>0&&results.reduce((s,r)=>s+((itemById(r.id)||{}).price||0),0)>3*paid){try{await caseIntro3d(c);}catch(_){}}
+      startRoulette(c,results,!!data.allIn);
     }catch(e){
       toast(esc(e.message||'Ошибка открытия кейса'),'err');haptic('error');
       try{await apiSync();}catch(_){}
@@ -5397,6 +5509,88 @@ async function openCaseNow(){
   if(c.isAllIn){showConfirm(`Вы уверены?\nСтавка: ${fmt(total)} монет.\nСредний возврат ${RTP_ALLIN_PCT}%: чаще вы получите меньше ставки.`,executeOpen);return;}
   await executeOpen();
 }
+/* 3D-открытие перед крупным выигрышем (окуп > 3x) */
+/* у каждого кейса свой сундук: a/b — корпус, t — оправа, g — камни, gl — свет, s1/s2 — фон, p — частицы */
+const K3T={
+  bronze:{n:'BRONZE',a:'#a8532a',b:'#4a1f0d',t:'#e09a5c',g:'#ffb070',gl:'#ff9a3c',s1:'#170804',s2:'#5a2612',p:'ember'},
+  silver:{n:'SILVER',a:'#8b93a8',b:'#3d4355',t:'#e8eefc',g:'#a9cdff',gl:'#d5e6ff',s1:'#080a12',s2:'#3b4563',p:'star'},
+  gold:{n:'GOLD',a:'#c4142f',b:'#5c0012',t:'#ffcb30',g:'#ff2a55',gl:'#ffd23f',s1:'#1c0204',s2:'#7a1409',p:'coin'},
+  diamond:{n:'DIAMOND',a:'#1b7fd6',b:'#08285c',t:'#ffd24a',g:'#6fe6ff',gl:'#74e8ff',s1:'#020d24',s2:'#0d4f8f',p:'gem'},
+  vip:{n:'SUPER V.I.P',a:'#47187a',b:'#16052a',t:'#ffcb30',g:'#c25bff',gl:'#e3a1ff',s1:'#0d0219',s2:'#4a1579',p:'money'},
+  secret_guest_666:{n:'SECRET 666',a:'#2b2b33',b:'#08080b',t:'#ff2b2b',g:'#ff3b3b',gl:'#ff2a2a',s1:'#000000',s2:'#4d0208',p:'ember'},
+  all_in:{n:'ALL IN',a:'#15151c',b:'#050507',t:'#ffd23f',g:'#ff3355',gl:'#ff5470',s1:'#08040a',s2:'#4a0d22',p:'coin'},
+  free_daily:{n:'FREE',a:'#1f9e55',b:'#07402a',t:'#d9ff7a',g:'#7dffb0',gl:'#8dff9e',s1:'#02140c',s2:'#0f5a3a',p:'star'},
+  nick_daily:{n:'NICK',a:'#0f9aa8',b:'#04414d',t:'#9af7ff',g:'#ffffff',gl:'#7ff3ff',s1:'#021318',s2:'#0b5560',p:'star'},
+  ref_case:{n:'FRIENDS',a:'#e0661a',b:'#6b2503',t:'#ffd76a',g:'#fff0b0',gl:'#ffb347',s1:'#190902',s2:'#7a350a',p:'coin'},
+  ny_snow:{n:'СНЕЖОК',a:'#4aa8e8',b:'#144a86',t:'#f4fbff',g:'#bfeaff',gl:'#d8f4ff',s1:'#041028',s2:'#2b6aa8',p:'snow'},
+  ny_tree:{n:'ЁЛОЧКА',a:'#14804a',b:'#04331f',t:'#ffcf40',g:'#ff3b4f',gl:'#9dffa8',s1:'#02120c',s2:'#0d5236',p:'snow'},
+  ny_gift:{n:'ПОДАРОК',a:'#d31f3c',b:'#640718',t:'#7dffb0',g:'#ffffff',gl:'#ff9aa8',s1:'#130309',s2:'#6a1026',p:'snow'},
+  ny_main:{n:'NEW YEAR',a:'#c8102e',b:'#520312',t:'#ffffff',g:'#ffd23f',gl:'#ffe59a',s1:'#030a22',s2:'#1d3f7a',p:'snow'}
+};
+function k3Theme(c){return K3T[c.id]||{n:String(c.name||'BRAINROT').slice(0,14),a:'#c4142f',b:'#5c0012',t:'#ffcb30',g:'#ff3d6e',gl:'#ffd23f',s1:'#0d1033',s2:'#3a1f66',p:'star'};}
+/* нарастающий гул и удар при открытии */
+function k3Boom(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC||isMuted)return null;
+    const x=new AC(),t=x.currentTime;
+    const tone=(type,f0,f1,at,dur,vol)=>{const o=x.createOscillator(),g=x.createGain();o.type=type;o.frequency.setValueAtTime(f0,t+at);o.frequency.exponentialRampToValueAtTime(f1,t+at+dur);g.gain.setValueAtTime(.0001,t+at);g.gain.exponentialRampToValueAtTime(vol,t+at+(f1>f0?dur*.9:.02));g.gain.exponentialRampToValueAtTime(.0001,t+at+dur+.05);o.connect(g);g.connect(x.destination);o.start(t+at);o.stop(t+at+dur+.1);};
+    tone('sawtooth',60,420,.9,1.6,.06);tone('sine',180,32,2.55,.9,.45);tone('triangle',520,1560,2.6,.5,.1);tone('triangle',660,1980,2.72,.6,.08);
+    return x;
+  }catch(_){return null;}
+}
+function caseIntro3d(c){
+  return new Promise(done=>{
+    const lite=document.documentElement.classList.contains('lite');
+    const th=k3Theme(c),R=Math.random,many=n=>lite?Math.ceil(n/4):n;
+    const rep=(n,f)=>Array.from({length:many(n)},(_,i)=>f(i)).join('');
+    const sym={snow:'❄',money:'💵',star:'✦'}[th.p]||'';
+    const curl=cls=>`<svg class="k3-curl ${cls}" viewBox="0 0 50 50"><path d="M4 46C6 26 18 8 34 8c9 0 13 7 10 13-3 7-13 6-12-1M4 46c8-4 18-3 24-11"/></svg>`;
+    const gems=['tl','tr','bl','br'].map(x=>`<u class="k3-gem ${x}"></u>`).join('');
+    const trim=curl('l')+curl('r')+gems;
+    const crown='<svg class="k3-crown" viewBox="0 0 40 28"><path d="M3 25 1 6l11 8 8-13 8 13 11-8-2 19z"/></svg>';
+    const float=rep(26,()=>`<i class="p-${th.p}" style="left:${R()*100}%;--s:${(.5+R()).toFixed(2)};--d:${(-R()*5).toFixed(2)}s;--t:${(3.5+R()*3).toFixed(2)}s;--x:${(R()-.5)*120}px">${sym}</i>`);
+    const suck=rep(30,()=>{const a=R()*6.283,d=170+R()*150;return `<i style="--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--d:${(.9+R()*1.3).toFixed(2)}s"></i>`;});
+    const fount=rep(44,()=>`<i class="p-${th.p}" style="--x:${(R()-.5)*380}px;--u:${-(150+R()*260)}px;--y:${140+R()*300}px;--r:${(R()-.5)*900}deg;--s:${(.7+R()*.9).toFixed(2)};--d:${(R()*.4).toFixed(2)}s">${sym}</i>`);
+    const col=[th.t,th.g,th.gl,'#ffffff','#49c6ff','#ff5fa2'];
+    const conf=rep(34,i=>`<i style="left:${R()*100}%;background:${col[i%col.length]};--d:${(R()*.7).toFixed(2)}s;--x:${(R()-.5)*160}px"></i>`);
+    const el=document.createElement('div');el.className='k3 k3p-'+th.p;
+    el.style.cssText=`--a:${th.a};--b:${th.b};--t:${th.t};--g:${th.g};--gl:${th.gl};--s1:${th.s1};--s2:${th.s2}`;
+    el.innerHTML=`<div class="k3-world"><div class="k3-aura"></div><div class="k3-spot l"></div><div class="k3-spot r"></div><div class="k3-rays"></div><div class="k3-rays two"></div><div class="k3-grid"></div><div class="k3-float">${float}</div></div>
+      <div class="k3-title">МЕГА ДРОП</div>
+      <div class="k3-stage"><div class="k3-scene"><div class="k3-floor"></div><div class="k3-ring"></div><div class="k3-suck">${suck}</div><div class="k3-move"><div class="k3-box">
+        <div class="k3-f k3-back"></div><div class="k3-f k3-left">${gems}</div><div class="k3-f k3-right">${gems}</div><div class="k3-f k3-bottom"></div>
+        <div class="k3-glow"></div>
+        <div class="k3-f k3-front">${trim}${crown}<div class="k3-ribbon">${esc(th.n)}</div><span class="k3-seam"></span></div>
+        <div class="k3-lid"><div class="k3-f k3-ltop">${trim}${crown}</div><div class="k3-f k3-lfront">${gems}<span class="k3-lock"></span></div><div class="k3-f k3-lleft"></div><div class="k3-f k3-lright"></div></div>
+      </div></div>
+      <div class="k3-burst"><div class="k3-star"></div><div class="k3-core"></div></div><div class="k3-wave"></div><div class="k3-wave two"></div><div class="k3-fount">${fount}</div></div></div>
+      <div class="k3-hero"><div class="k3-halo"></div><img alt=""><div class="k3-name">${esc(th.n)}</div></div>
+      <div class="k3-skip">Нажми, чтобы пропустить</div><div class="k3-confetti">${conf}</div><div class="k3-flash"></div>`;
+    document.body.appendChild(el);
+    /* картинка кейса вылетает из сундука после взрыва */
+    const art=el.querySelector('.k3-hero img');let artOk=false;
+    if(c.img){art.onload=()=>{artOk=true;};art.src=c.img;}
+    let over=false,ac=null;const timers=[];
+    const at=(ms,f)=>timers.push(setTimeout(f,ms));
+    const buzz=t=>{try{haptic(t);}catch(_){}};
+    const snd=f=>{if(!isMuted)try{f();}catch(_){}};
+    const end=()=>{if(over)return;over=true;timers.forEach(clearTimeout);el.classList.add('out');if(ac)try{ac.close();}catch(_){}setTimeout(()=>{el.remove();done();},300);};
+    el.onclick=end;
+    ac=k3Boom();
+    at(640,()=>{el.classList.add('hit');buzz('heavy');snd(()=>sndTick(true));});
+    [1000,1280,1520,1730,1910,2060,2190,2300,2400].forEach(t=>at(t,()=>{buzz('light');snd(()=>sndTick());}));
+    at(2550,()=>{el.classList.add('open');buzz('heavy');snd(()=>sndWinRarity('legendary'));});
+    at(3350,()=>{if(artOk){el.classList.add('show');buzz('medium');}});
+    at(3400,()=>{if(!artOk)at(1200,end);else at(2700,end);});
+  });
+}
+/* кнопка предпросмотра — только в демо */
+function caseIntroDemo(){const c=CASES.find(x=>x.id===state.currentCase);if(c)caseIntro3d(c);}
+setInterval(()=>{
+  const have=document.getElementById('k3Demo'),need=state.isDemo&&state.currentCase&&!state.openingView&&!document.querySelector('.k3');
+  if(need&&!have){const b=document.createElement('button');b.id='k3Demo';b.type='button';b.textContent='✨ Показать 3D-открытие';b.onclick=caseIntroDemo;document.body.appendChild(b);}
+  else if(!need&&have)have.remove();
+},400);
 function reelFiller(c,isAllIn,bet){
   if(isAllIn)return F.pickItemForTarget(PRICE_LIST,bet*F.allInMultiplier(Math.random(),Math.random()),Math.random(),Math.random()).id;
   const raw=c.isVip?(state.vipMode?c.vipItems:c.normalItems):c.items;
