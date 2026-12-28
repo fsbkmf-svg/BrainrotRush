@@ -2034,6 +2034,51 @@ i.p-gem{width:14px;height:14px;background:linear-gradient(135deg,#fff,#6fe6ff 45
 @keyframes k3flash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
 @keyframes k3hero{0%{transform:translateY(90px) scale(.15) rotate(-12deg)}100%{transform:none}}
 @keyframes k3bob{50%{transform:translateY(-10px) scale(1.035)}}
+/* множитель на карточках */
+.roulette-item,.loot-card{position:relative}
+.ri-x{position:absolute;top:6px;right:6px;z-index:2;padding:2px 7px;border-radius:999px;font-size:12px;font-weight:900;line-height:1.3;color:#c3ccdc;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.18);pointer-events:none}
+.ri-x.up{color:#4ade80;border-color:rgba(74,222,128,.6)}
+.ri-x.big{color:#1d1300;background:#ffc93c;border-color:#ffc93c}
+.roulette-item.landed .ri-x{font-size:16px;padding:3px 10px}
+.loot-card.covered .ri-x{visibility:hidden}
+/* ===== удобный вид v100 ===== */
+#betaBar{background:#0b1020!important;color:#8e9bb8!important;font-size:10px!important;font-weight:600!important;line-height:1.3!important;padding:3px 8px!important;border-bottom:1px solid rgba(255,255,255,.07)}
+#app .btn-accent,#app .bn-row button{background:linear-gradient(180deg,#5aa8ff,#2f7cf0)!important;color:#fff!important;border:0!important;border-radius:12px!important;font-weight:800!important}
+/* страница кейса */
+#app .cd-hero.cd-hero2{height:auto!important;min-height:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;padding:14px 8px 16px!important;border-radius:22px!important;background:radial-gradient(circle at 50% 36%,rgba(96,165,250,.28),transparent 62%),linear-gradient(180deg,#121d38,#0a1122)!important;border:1px solid rgba(120,160,255,.16);overflow:hidden}
+#app .cd-hero2 .cd-img.cd-front{position:relative!important;inset:auto!important;margin:0 auto!important;width:180px!important;height:170px!important;transform:none;z-index:2}
+#app .cd-hero2 .cd-front img{max-width:100%;max-height:100%;object-fit:contain}
+#app .cd-hero2 .cd-title{position:relative!important;inset:auto!important;margin:8px 0 0!important;font-size:24px!important;z-index:2;text-align:center}
+#app .cd-hero2 .cd-sub2{position:relative!important;inset:auto!important;margin:2px 0 0!important;z-index:2}
+#app .cd-hero2 .cd-bgreel{opacity:.12;top:70px!important}
+#app .cd-controls .cd-tabs{gap:6px;background:transparent!important}
+#app .cd-controls .cd-tabs>button{min-width:0!important;flex:1 1 0!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.08)!important;background:rgba(255,255,255,.04)!important;padding-left:2px!important;padding-right:2px!important}
+#app .cd-controls .cd-tabs>button.on{background:rgba(88,166,255,.22)!important;border-color:#58a6ff!important}
+#app .cd-controls .cd-tabs>i{display:none!important}
+#k3Demo{left:auto!important;right:10px!important;transform:none!important;font-size:11px!important;padding:7px 10px!important;opacity:.85}
+@media (max-width:700px){
+ /* шапка в одну строку */
+ #app .topbar{height:auto!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;padding:8px 10px!important;margin-top:6px!important;border-radius:16px!important}
+ #app .topbar .brand{flex:0 1 auto;min-width:0;margin:0!important}
+ #app .topbar .brand img{height:27px!important;width:auto!important;max-width:100%!important}
+ #app .topbar .top-right{width:auto!important;flex:0 0 auto;margin:0!important;gap:6px!important;justify-content:flex-end!important;flex-wrap:nowrap!important}
+ #app .topbar .balance{padding:4px 9px!important;height:38px;box-sizing:border-box}
+ #app .topbar .balance .coin{width:19px!important;height:24px!important}
+ #app .topbar .btn-gold{width:38px!important;min-width:38px!important;height:38px!important;padding:0!important;font-size:0!important;border-radius:12px!important}
+ #app .topbar .btn-gold::after{content:'+';font-size:26px;font-weight:800;line-height:1}
+ #app .topbar .profile-avatar{width:38px!important;height:38px!important}
+ /* нижнее меню */
+ #mobileNav .nav-item{min-width:0!important;flex:1 1 0!important;padding-left:0!important;padding-right:0!important}
+ #mobileNav .nav-item .lbl{font-size:10px!important}
+ /* профиль компактнее */
+ #app .pf-stats{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+ #app .pf-stats>div{padding:9px 2px!important;min-width:0;text-align:center}
+ #app .pf-stats>div *{font-size:10px!important;letter-spacing:0!important}
+ #app .pf-stats>div>*:first-child{font-size:19px!important}
+ #app .profile-header{padding:14px!important;margin-bottom:10px!important}
+
+ #app .bn-tabs .bn-tab{padding-top:9px!important;padding-bottom:9px!important}
+}
 </style>
 </head>
 <body>
@@ -5618,6 +5663,8 @@ function feelLand(wrap,el,idx){
   haptic(big?'heavy':'medium');
   if(big&&wrap.animate&&!document.documentElement.classList.contains('lite'))wrap.animate([0,-7,6,-4,3,-1,0].map(y=>({transform:'translateY('+y+'px)'})),{duration:420,easing:'ease-out'});
 }
+// множитель на карточке: цена предмета / цена открытия
+function xTag(it){const u=__pendingCase&&__pendingCase.unitPrice;if(!u||!it)return '';const x=it.price/u;const t=x>=100?Math.round(x):x>=10?x.toFixed(1):x.toFixed(2);return `<span class="ri-x${x>=3?' big':x>=1?' up':''}">×${t}</span>`;}
 function startRoulette(c,results, isAllIn){
   const opens=results.length;
   // каждая крутка уникальна: длина ленты, время, манера остановки и точка внутри предмета
@@ -5633,7 +5680,7 @@ function startRoulette(c,results, isAllIn){
       const itemStyle='min-width:130px;width:130px;height:130px;padding:10px;gap:8px;';
       const nameStyle='font-size:14px;white-space:normal;line-height:1.2;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;font-weight:900;';
       const rarityColor=(RARITY[it?.rarity]||RARITY.common).color;
-      return `<div class="roulette-item rarity-${it?.rarity||'common'}" style="${itemStyle}border-color:${rarityColor}66;--rc:${rarityColor};"><div style="display:flex;align-items:center;justify-content:center;flex:1;width:100%;overflow:hidden;">${itemIcon(it,100)}</div><div class="roulette-item-name" style="${nameStyle}">${esc(it.name)}</div><div class="ri-price">${coin(14)} ${fmt(it.price)}</div></div>`;
+      return `<div class="roulette-item rarity-${it?.rarity||'common'}" style="${itemStyle}border-color:${rarityColor}66;--rc:${rarityColor};">${xTag(it)}<div style="display:flex;align-items:center;justify-content:center;flex:1;width:100%;overflow:hidden;">${itemIcon(it,100)}</div><div class="roulette-item-name" style="${nameStyle}">${esc(it.name)}</div><div class="ri-price">${coin(14)} ${fmt(it.price)}</div></div>`;
   };
   results.forEach((win,idx)=>{
     if(fastSpin)return;
@@ -5655,7 +5702,7 @@ function startRoulette(c,results, isAllIn){
         
       const rarityClass = `rarity-${it?.rarity || 'common'}`;
       const rarityColor = (RARITY[it?.rarity] || RARITY.common).color;
-      return `<div class="roulette-item ${rarityClass}" style="${itemStyle}border-color:${rarityColor}66;--rc:${rarityColor};"><div style="display:flex;align-items:center;justify-content:center;flex:1;width:100%;overflow:hidden;">${itemIcon(it,iconSize)}</div><div class="roulette-item-name" style="${nameStyle}">${esc(it.name)}</div>${opens>1?'':`<div class="ri-price">${coin(14)} ${fmt(it.price)}</div>`}</div>`;
+      return `<div class="roulette-item ${rarityClass}" style="${itemStyle}border-color:${rarityColor}66;--rc:${rarityColor};">${xTag(it)}<div style="display:flex;align-items:center;justify-content:center;flex:1;width:100%;overflow:hidden;">${itemIcon(it,iconSize)}</div><div class="roulette-item-name" style="${nameStyle}">${esc(it.name)}</div>${opens>1?'':`<div class="ri-price">${coin(14)} ${fmt(it.price)}</div>`}</div>`;
     }).join('');
     
     const wrapHeight = isAllIn ? '250px' : (opens>1?'170px':'250px');
@@ -5665,7 +5712,7 @@ function startRoulette(c,results, isAllIn){
   });
   
   if(fastSpin){
-    html+='<div class="loot-grid">'+results.map((r,i)=>{const it=itemById(r.id);if(!it)return '';const col=(RARITY[it.rarity]||RARITY.common).color;return `<div class="loot-card covered rarity-${esc(it.rarity||'common')}" style="--rc:${col};animation-delay:${i*60}ms"><div class="lc-cover">❔</div><div class="lc-ic">${itemIcon(it,opens>5?64:84)}</div><div class="lc-n">${esc(it.name)}</div><div class="lc-p">${coin(14)} ${fmt(it.price)}</div></div>`;}).join('')+'</div>';
+    html+='<div class="loot-grid">'+results.map((r,i)=>{const it=itemById(r.id);if(!it)return '';const col=(RARITY[it.rarity]||RARITY.common).color;return `<div class="loot-card covered rarity-${esc(it.rarity||'common')}" style="--rc:${col};animation-delay:${i*60}ms">${xTag(it)}<div class="lc-cover">❔</div><div class="lc-ic">${itemIcon(it,opens>5?64:84)}</div><div class="lc-n">${esc(it.name)}</div><div class="lc-p">${coin(14)} ${fmt(it.price)}</div></div>`;}).join('')+'</div>';
   }
   html+=`</div><div id="spinHint"><div style="text-align:center;color:${isAllIn?'var(--red)':'var(--muted)'};font-size:${isAllIn?'24px':'16px'};font-weight:900;margin-bottom:12px">${state.settings.spinType==='fast'?'':(manualAI?'Нажми СТОП, когда захочешь':'Крутим...')}</div><div style="text-align:center"><button class="btn-dark" onclick="skipCaseAnim()">⏩ Пропустить</button></div></div><div id="resBar" class="res-bar"></div></div>`;
   const stageHtml=html.replace(/<div class="stage-case">[\s\S]*?<\/div>/,'').replace(/<div class="lc-cover">❔<\/div>/g,'').replace(/loot-card covered/g,'loot-card');
