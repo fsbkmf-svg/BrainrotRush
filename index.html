@@ -1944,17 +1944,7 @@ i.p-gem{width:14px;height:14px;background:linear-gradient(135deg,#fff,#6fe6ff 45
 /* ===== удобный вид v100 ===== */
 #betaBar{background:#0b1020!important;color:#8e9bb8!important;font-size:10px!important;font-weight:600!important;line-height:1.3!important;padding:3px 8px!important;border-bottom:1px solid rgba(255,255,255,.07)}
 #app .btn-accent,#app .bn-row button{background:linear-gradient(180deg,#5aa8ff,#2f7cf0)!important;color:#fff!important;border:0!important;border-radius:12px!important;font-weight:800!important}
-/* страница кейса */
-#app .cd-hero.cd-hero2{height:auto!important;min-height:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;padding:14px 8px 16px!important;border-radius:22px!important;background:radial-gradient(circle at 50% 36%,rgba(96,165,250,.28),transparent 62%),linear-gradient(180deg,#121d38,#0a1122)!important;border:1px solid rgba(120,160,255,.16);overflow:hidden}
-#app .cd-hero2 .cd-img.cd-front{position:relative!important;inset:auto!important;margin:0 auto!important;width:180px!important;height:170px!important;transform:none;z-index:2}
-#app .cd-hero2 .cd-front img{max-width:100%;max-height:100%;object-fit:contain}
-#app .cd-hero2 .cd-title{position:relative!important;inset:auto!important;margin:8px 0 0!important;font-size:24px!important;z-index:2;text-align:center}
-#app .cd-hero2 .cd-sub2{position:relative!important;inset:auto!important;margin:2px 0 0!important;z-index:2}
-#app .cd-hero2 .cd-bgreel{opacity:.12;top:70px!important}
-#app .cd-controls .cd-tabs{gap:6px;background:transparent!important}
-#app .cd-controls .cd-tabs>button{min-width:0!important;flex:1 1 0!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.08)!important;background:rgba(255,255,255,.04)!important;padding-left:2px!important;padding-right:2px!important}
-#app .cd-controls .cd-tabs>button.on{background:rgba(88,166,255,.22)!important;border-color:#58a6ff!important}
-#app .cd-controls .cd-tabs>i{display:none!important}
+@media(max-width:700px){#app .cd-controls .cd-tabs>button{min-width:0!important;flex:1 1 0!important}}
 #k3Demo{left:auto!important;right:10px!important;transform:none!important;font-size:11px!important;padding:7px 10px!important;opacity:.85}
 @media (max-width:700px){
  /* шапка в одну строку */
@@ -1984,38 +1974,6 @@ i.p-gem{width:14px;height:14px;background:linear-gradient(135deg,#fff,#6fe6ff 45
 .ex-qty button{height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0b1224;color:#e8f0ff;font-weight:800;font-family:inherit;cursor:pointer}
 .ex-qty button.no{opacity:.35}
 .ex-qty button.on{border-color:#fbbf24;background:rgba(251,191,36,.18);opacity:1}
-/* ===== страница кейса v101 ===== */
-#app .cd-hero.cd-hero2{padding:18px 0 0!important;isolation:isolate;background:radial-gradient(ellipse 420px 260px at 50% 30%,rgba(88,166,255,.34),transparent 70%),linear-gradient(180deg,#162447,#0a1124 70%,#080e1d)!important;border:1px solid rgba(130,175,255,.24)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.4)!important}
-#app .cd-hero2::before{content:'';position:absolute;left:50%;top:104px;width:620px;height:620px;margin:-310px 0 0 -310px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(150,195,255,.10) 0 7deg,transparent 7deg 24deg);-webkit-mask:radial-gradient(closest-side,#000 15%,transparent 100%);mask:radial-gradient(closest-side,#000 15%,transparent 100%);animation:cdSpin 60s linear infinite;pointer-events:none}
-@keyframes cdSpin{to{transform:rotate(360deg)}}
-#app .cd-hero2 .cd-img.cd-front{order:0;filter:drop-shadow(0 16px 18px rgba(0,0,0,.55))}
-#app .cd-hero2 .cd-img.cd-front::after{content:'';position:absolute;left:8px;right:8px;bottom:-14px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,185,255,.55),rgba(88,166,255,.12) 65%,transparent);z-index:-1}
-#app .cd-hero2 .cd-title{order:1;margin-top:14px!important;font-size:27px!important;font-weight:900!important;text-shadow:0 3px 14px rgba(0,0,0,.6)}
-#app .cd-hero2 .cd-sub2{order:2;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px!important}
-#app .cd-sub2 span{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:12px;font-weight:700;color:#c4d3f0}
-#app .cd-sub2 .cd-max{color:#ffd45a;background:rgba(255,196,50,.12);border-color:rgba(255,196,50,.35)}
-#app .cd-hero2 .cd-bgreel{order:3;position:relative!important;inset:auto!important;top:auto!important;width:100%;height:auto!important;opacity:1!important;margin-top:16px;padding:10px 0;gap:0;background:rgba(0,0,0,.28);border-top:1px solid rgba(255,255,255,.07);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-#app .cd-hero2 .cd-bgreel .cd-brow{height:70px!important}
-#app .cd-hero2 .cd-bgreel .cd-brow~.cd-brow{display:none}
-#app .cd-hero2 .cd-bgcard{flex:0 0 78px!important;border-radius:14px;overflow:hidden;justify-content:center}
-#app .cd-hero2 .cd-bgcard small{display:none}
-#app .cd-hero2 .cd-bgcard>*{transform:scale(.55);flex:0 0 auto}
-/* панель открытия */
-#app .cd-controls{background:linear-gradient(180deg,#111c36,#0a1122)!important;border:1px solid rgba(130,175,255,.2)!important;border-radius:22px!important;padding:10px!important;gap:10px!important;align-items:stretch}
-#app .cd-controls .cd-tabs{padding:4px;gap:4px;border-radius:16px;background:rgba(0,0,0,.35)!important}
-#app .cd-controls .cd-tabs>button{border:0!important;background:transparent!important;min-height:44px;color:#9fb2d8}
-#app .cd-controls .cd-tabs>button.on{background:linear-gradient(180deg,#3a5a94,#253f70)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.35)!important}
-#app .cd-controls .cd-open{min-height:54px;border:0!important;border-radius:16px!important;font-size:18px!important;font-weight:900!important;color:#fff!important;position:relative;overflow:hidden;background:linear-gradient(180deg,#62b1ff,#2b72ee)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #1b4ba8,0 12px 24px rgba(47,124,240,.4)!important;margin-bottom:5px}
-#app .cd-controls .cd-open:not(:disabled)::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:cdShine 3.2s ease-in-out infinite}
-@keyframes cdShine{0%,60%{left:-40%}100%{left:130%}}
-#app .cd-controls .cd-fast{border-radius:16px!important;border:1px solid rgba(255,255,255,.1)!important;background:rgba(255,255,255,.05)!important}
-#app .cd-controls .cd-fast.on{border-color:#ffd45a!important;background:rgba(255,196,50,.15)!important}
-@media(min-width:701px){#app .cd-controls .cd-tabs>button{flex:0 0 70px!important}}
-@media(prefers-reduced-motion:reduce){#app .cd-hero2::before,#app .cd-controls .cd-open::after{animation:none!important}}
-#app .cd-hero2 .cd-bgreel .cd-bgtrack,#app .cd-hero2 .cd-bgreel .cd-bgcard{height:70px!important;min-height:0!important}
-#app .cd-hero2 .cd-bgreel:empty{display:none}
-#app .cd-hero2:has(.cd-bgreel:empty){padding-bottom:18px!important}
-#app .cd-controls .cd-tabs>button{display:flex!important;flex-direction:column;align-items:center;justify-content:center}
 /* ===== большой дроп v102 ===== */
 .dr{position:fixed;inset:0;z-index:100000;overflow:hidden;cursor:pointer;transition:opacity .5s ease .35s;-webkit-tap-highlight-color:transparent}
 .dr.out{opacity:0;pointer-events:none}
@@ -2063,13 +2021,6 @@ i.p-gem{width:14px;height:14px;background:linear-gradient(135deg,#fff,#6fe6ff 45
 .lite-dr .dr-rays,.lite-dr .dr-glow,.lite-dr .dr-ico{animation:none!important}.lite-dr .dr-cracks{filter:none}
 @media(max-height:620px){.dr-card>.dr-art{height:180px}.dr-ico{width:160px;height:160px}.dr-halo{width:170px;height:170px;margin:-85px 0 0 -85px}.dr-card>.dr-ok{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.dr-glass,.dr-cracks{display:none}.dr-rays,.dr-glow,.dr-ico{animation:none!important}}
-/* ===== прокрутка кейса v102 ===== */
-.stage .stage-head{font-size:20px;font-weight:900;letter-spacing:.02em}
-.stage .stage-case{position:relative;filter:drop-shadow(0 0 22px rgba(88,166,255,.55));animation:drFloat 2.4s ease-in-out infinite}
-.stage .roulette-wrap{position:relative;background:linear-gradient(180deg,rgba(20,34,66,.72),rgba(6,10,22,.9))!important;border:1px solid rgba(130,175,255,.26)!important;border-radius:20px!important;box-shadow:inset 0 0 60px rgba(0,0,0,.6),0 16px 34px rgba(0,0,0,.45)!important}
-.stage .roulette-wrap::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:4;background:linear-gradient(90deg,rgba(6,10,22,.95),transparent 18%,transparent 82%,rgba(6,10,22,.95))}
-.stage .roulette-item{border-radius:18px!important;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--rc) 34%,transparent),rgba(8,12,24,.92) 72%)!important;box-shadow:inset 0 -4px 0 var(--rc)}
-.stage .roulette-marker{width:3px!important;border-radius:3px;background:linear-gradient(transparent,#ffd45a 18%,#fff 50%,#ffd45a 82%,transparent)!important;box-shadow:0 0 16px 3px rgba(255,200,60,.65)!important}
 /* яркий свет и падающая лента */
 .dr-scene{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c) 75%,#fff) 0,color-mix(in srgb,var(--c) 55%,#0c1330) 32%,#050916 80%)!important}
 .dr .dr-rays{opacity:.55;background:repeating-conic-gradient(rgba(255,255,255,.34) 0 5deg,transparent 5deg 18deg);animation-duration:26s}
@@ -5647,7 +5598,7 @@ function renderCaseDetail(id,stage){
   const fast=state.settings.spinType==='fast';
   const fl=c.free?freeLeft(c):0,lk=c.free?freeBlock(c):'',ftok=c.free&&c.gate==='ref'?((state.free[c.id]||{}).tokens||0):0;
   return `<button class="case-back" onclick="backToCases()">← Назад к кейсам</button>
-  ${stage?stage:`<div class="cd-hero cd-hero2" style="--rh:${heroRows(c,sortedItems).rh}px"><div class="cd-bgreel">${heroRows(c,sortedItems).html}</div><div class="cd-img cd-front">${imgHtml}</div><div class="cd-title">${esc(c.name)}</div><div class="cd-sub2"><span>${c.free?'Бесплатно раз в '+(c.cooldownH||24)+' ч':rawItems.length+' предметов'}</span><span class="cd-max">до ${coin(13)} ${fmt(Math.max(0,...rawItems.map(x=>(itemById(x.id)||{}).price||0)))}</span></div></div>`}
+  ${stage?stage:`<div class="cd-hero cd-hero2" style="--rh:${heroRows(c,sortedItems).rh}px"><div class="cd-bgreel">${heroRows(c,sortedItems).html}</div><div class="cd-img cd-front">${imgHtml}</div><div class="cd-title">${esc(c.name)}</div><div class="cd-sub2">${c.free?'Бесплатно раз в '+(c.cooldownH||24)+' ч':rawItems.length+' предметов'}</div></div>`}
   ${c.isVip ? `<div class="cd-vip"><button class="${!state.vipMode?'on':''}" onclick="if(leaveStage()){state.vipMode=false;render(false);}">Обычный (${fmt(c.price)})</button><button class="${state.vipMode?'on':''}" onclick="if(leaveStage()){state.vipMode=true;render(false);}">VIP (${fmt(c.vipPrice)})</button></div>` : ''}
   <div class="cd-controls">
     ${c.free?'':`<div class="cd-tabs">${openTabs(c).map(n=>`<button class="${state.caseOpens===n?'on':''}" onclick="setCaseOpens(${n})"><b>×${n}</b><span>${coin(14)} ${fmt(activePrice*n)}</span></button>`).join('')}</div>`}
