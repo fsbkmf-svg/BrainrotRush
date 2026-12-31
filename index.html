@@ -2304,6 +2304,32 @@ html:root:root:root #app .dz-tab{clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)
 /* большой экран: карточки растягиваются на всю ширину */
 @media(min-width:1025px){#app .cases-grid:has(>:nth-child(3)){grid-template-columns:repeat(auto-fit,minmax(max(150px,calc((100% - 80px)/6)),1fr))!important}}
 html.tg-full #app .main{padding-top:var(--tg-content-safe-area-inset-top,0px)}
+
+/* колесо крупнее и живее */
+.jp-fx.jw{background:radial-gradient(circle at 50% 45%,rgba(30,58,138,.96),rgba(3,7,20,.98) 70%)!important}
+.jw .jw-box{width:min(470px,90vw,56vh);margin-top:20px}
+.jw.done .jw-box{width:min(320px,74vw,40vh)}
+.jw-box{animation:jwIn .8s cubic-bezier(.2,1.5,.35,1) both}
+@keyframes jwIn{from{transform:scale(.25) rotate(-40deg);opacity:0}}
+.jw-box::before{content:'';position:absolute;inset:-70px;border-radius:50%;background:repeating-conic-gradient(rgba(255,212,90,.28) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 60%,transparent);mask:radial-gradient(closest-side,#000 60%,transparent);animation:drSpin 18s linear infinite}
+.jw-rim{animation:jwGlow 1.6s ease-in-out infinite}
+@keyframes jwGlow{50%{box-shadow:0 0 75px rgba(255,196,0,.95)}}
+.jw-gloss{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.38),transparent 48%),radial-gradient(closest-side,transparent 72%,rgba(0,0,0,.4))}
+.jw-dim{position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .5s}
+.jw.done .jw-dim{opacity:1}
+.jw-orbit{position:absolute;inset:-26px;pointer-events:none;animation:drSpin 7s linear infinite reverse}
+.jw-orbit i{position:absolute;width:9px;height:9px;background:#fff;box-shadow:0 0 12px 3px #ffd45a}
+.jw-orbit i:nth-child(1){left:50%;top:0}.jw-orbit i:nth-child(2){left:92%;top:24%}.jw-orbit i:nth-child(3){left:92%;top:74%}
+.jw-orbit i:nth-child(4){left:50%;top:99%}.jw-orbit i:nth-child(5){left:6%;top:74%}.jw-orbit i:nth-child(6){left:6%;top:24%}
+.jw-ptr{z-index:3;transform-origin:50% 0;top:-26px;margin-left:-20px;border-left-width:20px;border-right-width:20px;border-top-width:44px}
+.jw-hub{z-index:2}
+.jw-lb b{font-size:clamp(20px,6vw,30px)}.jw-lb.sm b{font-size:16px}
+.jw-pop{position:absolute;left:50%;top:50%;width:0;height:0;z-index:4;pointer-events:none}
+.jw-pop b{position:absolute;width:var(--s);height:var(--s);box-shadow:0 0 10px currentColor;animation:jwBit 1.3s cubic-bezier(.1,.7,.3,1) both}
+@keyframes jwBit{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(400deg) scale(.3)}}
+.jw.done .jw-box{animation:jwWin .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes jwWin{35%{transform:scale(1.14)}}
+html.lite .jw-box::before,html.lite .jw-orbit,html.lite .jw-pop{display:none}
 </style>
 </head>
 <body>
@@ -3879,12 +3905,12 @@ function jackpotFx(tgItem,mult,prizeItem,coinsAmt){
   // размер сектора = настоящий шанс этого множителя
   let a=0;const seg=MS.map(j=>{const s={m:j.m,p:j.p,a,b:a+j.p*360};a=s.b;return s;});
   const wheel='conic-gradient('+seg.map(s=>(COL[s.m]||'#2563eb')+' '+s.a+'deg '+(s.b-1.2)+'deg,#fff '+(s.b-1.2)+'deg '+s.b+'deg').join(',')+')';
-  const labels=seg.map(s=>{const it=prizeFor(s.m),big=s.b-s.a>=40;return '<div class="jw-lb'+(big?'':' sm')+'" style="transform:rotate('+((s.a+s.b)/2)+'deg)"><b>×'+s.m+'</b>'+(big&&it?itemIcon(it,44):'')+'</div>';}).join('');
+  const labels=seg.map(s=>{const it=prizeFor(s.m),big=s.b-s.a>=40;return '<div class="jw-lb'+(big?'':' sm')+'" style="transform:rotate('+((s.a+s.b)/2)+'deg)"><b>×'+s.m+'</b>'+(big&&it?itemIcon(it,62):'')+'</div>';}).join('');
   let bulbs='';for(let i=0;i<24;i++)bulbs+='<i style="transform:rotate('+i*15+'deg)"></i>';
   const win=seg.find(s=>s.m===mult)||seg[0];
   const d=document.createElement('div');d.className='jp-fx jw';
   d.innerHTML='<div class="jp-rays"></div><div class="jp-card"><div class="jp-title jw-title">'+[...'ДЖЕКПОТ'].map((ch,i)=>'<span style="--i:'+i+'">'+ch+'</span>').join('')+'</div><div class="jp-sub">Крутим колесо множителей…</div>'
-    +'<div class="jw-box"><div class="jw-rim">'+bulbs+'</div><div class="jw-wheel" style="background:'+wheel+'">'+labels+'</div><div class="jw-hub"><span>?</span></div><div class="jw-ptr"></div></div>'
+    +'<div class="jw-box"><div class="jw-rim">'+bulbs+'</div><div class="jw-wheel" style="background:'+wheel+'">'+labels+'</div><div class="jw-gloss"></div><div class="jw-dim"></div><div class="jw-orbit"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="jw-hub"><span>?</span></div><div class="jw-ptr"></div><div class="jw-pop"></div></div>'
     +'<div class="jp-res" id="jpRes"><div class="jp-x">Выпал ×'+mult+'</div>'+(prizeItem?'<div class="jp-item">'+itemIcon(prizeItem,64)+'<span>'+esc(prizeItem.name)+'</span></div>':'')+(coinsAmt>0?'<div class="jp-bonus">+<span id="jpNum">0</span> '+coin(30)+'</div>':'')+'<div class="jp-hint">нажми, чтобы закрыть</div></div></div>';
   const bonus=coinsAmt;
   d.onclick=()=>{if(d.classList.contains('done'))d.remove();};document.body.appendChild(d);
@@ -3893,12 +3919,17 @@ function jackpotFx(tgItem,mult,prizeItem,coinsAmt){
   const dur=6000+Math.random()*900;
   let last=-1,raf=0;
   const at=()=>{const m=new DOMMatrix(getComputedStyle(wh).transform);return (360-(Math.atan2(m.b,m.a)*180/Math.PI+360)%360)%360;};
-  const loop=()=>{if(!d.isConnected)return;const g=at(),s=seg.find(x=>g>=x.a&&g<x.b)||seg[0],i=Math.floor(g/15);hub.textContent='×'+s.m;hub.parentElement.style.setProperty('--h',COL[s.m]);if(i!==last){last=i;try{if(!isMuted&&state.settings.upgradeSound)sndTick();}catch(_){}}raf=requestAnimationFrame(loop);};
+  const loop=()=>{if(!d.isConnected)return;const g=at(),s=seg.find(x=>g>=x.a&&g<x.b)||seg[0],i=Math.floor(g/15);hub.textContent='×'+s.m;hub.parentElement.style.setProperty('--h',COL[s.m]);if(i!==last){last=i;const pt=d.querySelector('.jw-ptr');if(pt.animate){pt.animate([{transform:'rotate(-26deg) scale(1.1)'},{transform:'none'}],{duration:170,easing:'ease-out'});hub.parentElement.animate([{scale:'1.09'},{scale:'1'}],{duration:140});}try{if(!isMuted&&state.settings.upgradeSound)sndTick();}catch(_){}}raf=requestAnimationFrame(loop);};
   requestAnimationFrame(()=>{
-    const an=wh.animate([{transform:'rotate(0deg)'},{transform:'rotate(-30deg)',offset:.08,easing:'cubic-bezier(.3,0,.15,1)'},{transform:'rotate('+end+'deg)'}],{duration:dur,fill:'forwards'});
+    const an=wh.animate([{transform:'rotate(0deg)'},{transform:'rotate(-34deg)',offset:.08,easing:'cubic-bezier(.3,0,.12,1)'},{transform:'rotate('+(end+Math.min(6,(win.b-win.a)*.12))+'deg)',offset:.92,easing:'ease-in-out'},{transform:'rotate('+end+'deg)'}],{duration:dur,fill:'forwards'});
     raf=requestAnimationFrame(loop);
     an.onfinish=()=>{
       cancelAnimationFrame(raf);wh.style.transform='rotate('+end+'deg)';hub.textContent='×'+mult;d.classList.add('done');
+      // подсветка выпавшего сектора и салют
+      const w0=(win.a+end)%360,w1=(win.b-1.2+end)%360,span=(w1-w0+360)%360;
+      d.querySelector('.jw-dim').style.background='conic-gradient(from '+w0+'deg,transparent 0 '+span+'deg,rgba(2,6,20,.66) '+span+'deg 360deg)';
+      let bits='';for(let k=0;k<34;k++){const a=k/34*6.283+Math.random()*.2,r=130+Math.random()*190;bits+='<b style="--x:'+Math.round(Math.cos(a)*r)+'px;--y:'+Math.round(Math.sin(a)*r)+'px;--s:'+Math.round(6+Math.random()*10)+'px;background:'+(k%3?(COL[mult]||'#ffd45a'):'#fff')+'"></b>';}
+      d.querySelector('.jw-pop').innerHTML=bits;
       d.querySelector('#jpRes').classList.add('show');d.querySelector('.jp-sub').textContent='';
       const coins=coinRainHtml(document.documentElement.classList.contains('lite')?26:64,true,true);
       d.insertAdjacentHTML('afterbegin',coins);document.body.classList.add('jp-shake');setTimeout(()=>document.body.classList.remove('jp-shake'),900);
@@ -6794,12 +6825,7 @@ function mysteryWinShow(d,it){
   }catch(e){console.error(e);}
 }
 
-function jackpotLegend(){
-  const on=F.getUpgrade().jpOn;if(!on&&!state.isDemo)return '';
-  return '<div class="jpl"><div class="jpl-t">🏆 ДЖЕКПОТ <small>'+(on?'каждая 5-я победа':'сейчас выключен, включается в админке')+'</small></div><div class="jpl-row">'
-    +F.JACKPOT_MULTS.map(j=>'<div class="m'+String(j.m).replace('.','_')+'"><b>×'+j.m+'</b><small>'+Math.round(j.p*100)+'%</small></div>').join('')
-    +'</div>'+(state.isDemo?'<button type="button" class="jpl-demo" onclick="jackpotDemo()">Показать, как это выглядит</button>':'')+'</div>';
-}
+function jackpotLegend(){return '';} // плашка с множителями убрана
 function jackpotDemo(){
   const it=itemById(state.upgrade.target)||itemById('dragonc'),m=F.jackpotMultiplier(Math.random());
   const pk=F.pickItemAtMost(PRICE_LIST,Math.round(it.price*m*100)/100),pr=pk?itemById(pk.id):null;
